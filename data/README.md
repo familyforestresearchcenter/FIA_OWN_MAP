@@ -11,9 +11,9 @@ Current handoff:
 
 | Downloaded reference asset | Consumer | Prepared input/output |
 |---|---|---|
-| `nlcd_land_cover` | `transform\landcover_tcc10_asset.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
-| `tcc_primary` | `transform\landcover_tcc10_asset.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
-| `pad_us` | `transform\pad_public_fs_overlay.py` | `pad_public_fs_overlay.shp` |
+| `nlcd_land_cover` | `transform\landcover.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
+| `tcc_primary` | `transform\landcover.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
+| `pad_us` | `transform\pad.py` | `pad_public_fs_overlay.shp` |
 | `tribal_lands` | `run_state_smoke.py` and preprocessing readers | direct GeoJSON use |
 | `tcc_standard_error` | no prepared-input builder yet | downloaded reference kept for future QA / uncertainty use |
 
@@ -87,7 +87,7 @@ Stored here:
 - `data\pad_public_fs_overlay.shp`
 
 Build script (in `packages\configure_input_reference_data`):
-- `transform\pad_public_fs_overlay.py`
+- `transform\pad.py`
 
 Example:
 - `build-pad-public-fs-overlay --year 2025`
@@ -120,7 +120,7 @@ Recodes:
 All other NLCD classes remain unchanged.
 
 Build script (in `packages\configure_input_reference_data`):
-- `transform\landcover_tcc10_asset.py`
+- `transform\landcover.py`
 
 Example:
 - `build-landcover-tcc10-asset --year 2025`

@@ -22,8 +22,8 @@ test = [
 
 [project.scripts]
 configure-input-reference-data = "configure_input_reference_data.cli:main"
-build-pad-public-fs-overlay = "configure_input_reference_data.transform.pad_public_fs_overlay:main"
-build-landcover-tcc10-asset = "configure_input_reference_data.transform.landcover_tcc10_asset:main"
+build-pad-public-fs-overlay = "configure_input_reference_data.transform.pad:main"
+build-landcover-tcc10-asset = "configure_input_reference_data.transform.landcover:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
