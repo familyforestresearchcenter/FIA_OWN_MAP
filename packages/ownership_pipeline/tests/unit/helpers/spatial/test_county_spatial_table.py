@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import geopandas as gpd
@@ -13,7 +14,7 @@ from ownership_pipeline.helpers.spatial.county_spatial_table import (
 )
 
 
-INPUTS_ROOT = Path(__file__).resolve().parents[6].parent.parent / "INPUTS"
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[6] / "INPUTS"))
 COUNTY_SHP_PATH = INPUTS_ROOT / "tl_2020_us_county" / "tl_2020_us_county.shp"
 
 

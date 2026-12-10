@@ -10,7 +10,12 @@ dist/
 *.pkl
 .ipynb_checkpoints/
 outputs/
-data/
+data/*
+!data/.gitkeep
+!data/README.md
+!data/*.py
+INPUTS/
+AWS_INPUTS/
 *.log
 
 

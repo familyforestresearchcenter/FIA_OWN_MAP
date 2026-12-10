@@ -66,7 +66,7 @@ def main() -> int:
     parser.add_argument("--max-classification-workers", type=int, default=None)
     args = parser.parse_args()
 
-    archive = (relay.REPO_ROOT.parent.parent / "INPUTS" / "State_GDBs" / f"{args.year}.7z").resolve()
+    archive = (relay.INPUTS_ROOT / "State_GDBs" / f"{args.year}.7z").resolve()
     states = [s for s in relay.list_archive_states(archive) if s not in relay.SKIPPED_STATES]
     states = states[states.index(args.start_state.upper()):]
     if args.end_state:

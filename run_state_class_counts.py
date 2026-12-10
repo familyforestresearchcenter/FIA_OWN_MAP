@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 from pathlib import Path
 import sys
 
@@ -32,7 +33,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--states",
         type=Path,
-        default=Path("..") / ".." / "INPUTS" / "PADUS4_0Geodatabase" / "tl_2022_us_state.shp",
+        default=Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS")) / "PADUS4_0Geodatabase" / "tl_2022_us_state.shp",
     )
     parser.add_argument("--output-path", type=Path, default=None, help="Defaults to <input stem>_state_counts.csv beside the input.")
     parser.add_argument("--tile-size", type=int, default=4096)

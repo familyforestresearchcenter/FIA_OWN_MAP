@@ -9,7 +9,7 @@ import pytest
 from ownership_pipeline import assign_join_index, calculate_parcel_metrics, clean_parcels, preprocess_parcels_from_gdb, read_parcels
 
 
-INPUTS_ROOT = Path(__file__).resolve().parents[6].parent.parent / "INPUTS"
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[6] / "INPUTS"))
 DE_GDB_PATH = INPUTS_ROOT / "State_GDBs" / "Completed" / "DE.gdb"
 TX_GDB_PATH = INPUTS_ROOT / "State_GDBs" / "Completed" / "TX.gdb"
 

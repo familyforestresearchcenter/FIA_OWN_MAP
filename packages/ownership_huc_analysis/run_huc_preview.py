@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 
@@ -22,14 +23,14 @@ from rasterio.features import geometry_mask
 from rasterio.transform import from_bounds
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-TEST_ENV = REPO_ROOT.parent.parent
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
 PIPELINE_PACKAGE_DATA = REPO_ROOT / "packages" / "ownership_pipeline" / "src" / "ownership_pipeline" / "package_data"
-STATE_BOUNDARIES = TEST_ENV / "INPUTS" / "census_cb_2019" / "cb_2019_us_state_500k.shp"
+STATE_BOUNDARIES = INPUTS_ROOT / "census_cb_2019" / "cb_2019_us_state_500k.shp"
 LEGEND_ORDER = (
     "Family Forest", "Corporate Forest", "Federal Forest", "State Forest", "Local Forest",
     "Tribal Forest", "Unknown Forest", "Non Forest", "Water",
 )
-HUC_JSON = TEST_ENV / "INPUTS" / "State_GDBs" / "DFF_Sampling" / "USGS_HUC8_NRCS_DFF.json"
+HUC_JSON = INPUTS_ROOT / "State_GDBs" / "DFF_Sampling" / "USGS_HUC8_NRCS_DFF.json"
 HUC_FOLDER = re.compile(r"^\d{8}_")
 MAX_PIXELS = 4000
 HUC_OUTLINE_COLOR = "#d6001c"

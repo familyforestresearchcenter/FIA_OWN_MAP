@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import geopandas as gpd
@@ -20,9 +21,9 @@ from pyproj import Transformer
 from rasterio.enums import Resampling
 
 REPO_ROOT = Path(__file__).resolve().parent
-TEST_ENV = REPO_ROOT.parent.parent
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
 PACKAGE_DATA = REPO_ROOT / "packages" / "ownership_pipeline" / "src" / "ownership_pipeline" / "package_data"
-STATE_BOUNDARIES = TEST_ENV / "INPUTS" / "census_cb_2019" / "cb_2019_us_state_500k.shp"
+STATE_BOUNDARIES = INPUTS_ROOT / "census_cb_2019" / "cb_2019_us_state_500k.shp"
 LEGEND_ORDER = (
     "Family Forest", "Corporate Forest", "Federal Forest", "State Forest", "Local Forest",
     "Tribal Forest", "Unknown Forest", "Non Forest", "Water",

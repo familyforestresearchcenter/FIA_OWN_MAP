@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import geopandas as gpd
@@ -10,7 +11,7 @@ from ownership_pipeline.logging import default_structured_logger
 from ownership_pipeline.helpers.spatial.points_spatial_table import apply_points_to_parcels, read_points
 
 
-INPUTS_ROOT = Path(__file__).resolve().parents[6].parent.parent / "INPUTS"
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[6] / "INPUTS"))
 DE_GDB_PATH = INPUTS_ROOT / "State_GDBs" / "Completed" / "DE.gdb"
 
 

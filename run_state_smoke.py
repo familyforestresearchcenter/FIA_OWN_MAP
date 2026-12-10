@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -37,7 +38,7 @@ from ownership_pipeline import (  # noqa: E402
 )
 
 
-INPUTS_ROOT = REPO_ROOT.parent.parent / "INPUTS"
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
 COUNTY_PATH = INPUTS_ROOT / "tl_2020_us_county" / "tl_2020_us_county.shp"
 STATE_REFERENCE_PATH = INPUTS_ROOT / "PADUS4_0Geodatabase" / "tl_2022_us_state.shp"
 PAD_PATH = REPO_ROOT / "data" / "pad_public_fs_overlay.shp"

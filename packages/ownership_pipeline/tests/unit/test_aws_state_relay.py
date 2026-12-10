@@ -94,6 +94,7 @@ def test_extract_state_gdb_reads_real_archive_with_one_matching_pattern(tmp_path
 def test_relay_chooses_year_archive_and_rejects_empty_intake_before_contacting_aws(tmp_path: Path, monkeypatch) -> None:
     module = _load_relay()
     monkeypatch.setattr(module, "REPO_ROOT", tmp_path / "scripts" / "pipeline")
+    monkeypatch.setattr(module, "INPUTS_ROOT", tmp_path / "INPUTS")
     monkeypatch.setattr(module, "OUTPUT_ROOT", tmp_path / "outputs")
     monkeypatch.setattr(
         module, "parse_args",
@@ -380,6 +381,7 @@ def test_prepared_relay_refuses_incomplete_intake_before_any_aws_call(
     tmp_path: Path, monkeypatch, local_archive,
 ) -> None:
     module, archive = local_archive
+    monkeypatch.setenv("OWNERSHIP_AWS_KEY", "unused.pem")
     monkeypatch.setattr(module, "OUTPUT_ROOT", tmp_path / "outputs")
     monkeypatch.setattr(module.sys, "argv", [
         "run_aws_state_relay.py", "--year", "2015", "--gdb-archive", str(archive),
@@ -404,6 +406,7 @@ def test_prepared_relay_uploads_manifest_without_reextracting_or_deleting_intake
     ready = tmp_path / "ready"
     assert 0 == module.prepare_local_states(archive, ["DE"], ready, outputs, year=2015, logger=logging.getLogger("test"))
     before = (ready / "DE" / "prepared_input.json").read_bytes()
+    monkeypatch.setenv("OWNERSHIP_AWS_KEY", "unused.pem")
     monkeypatch.setattr(module, "OUTPUT_ROOT", outputs)
     monkeypatch.setattr(module, "list_archive_states", lambda path: ["DE"])
     monkeypatch.setattr(module.sys, "argv", [

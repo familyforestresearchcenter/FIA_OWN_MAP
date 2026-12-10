@@ -190,7 +190,8 @@ and overlay precedence are unchanged.
 The state-reference shapefile maps `STATEFP` to `STUSPS`; its geometry does not
 define the grid. Production accepts `--county-path` and `--state-reference-path`.
 Locally, the latter defaults to
-`..\..\INPUTS\PADUS4_0Geodatabase\tl_2022_us_state.shp`. AWS deployments also need
+`<INPUTS>\PADUS4_0Geodatabase\tl_2022_us_state.shp`, where `<INPUTS>` is the
+`OWNERSHIP_INPUTS_ROOT` environment variable or, if unset, `INPUTS\` in the repo root. AWS deployments also need
 that shapefile and its sidecars under `AWS_INPUTS\tl_2022_us_state.*`, or an
 explicit `--state-reference-path`.
 
@@ -207,8 +208,8 @@ is supplied.
 `python run_stitch_encoded_raster.py --input-dir outputs\2025 --output-path outputs\2025\stitched\US_Final_Encoded.tif`
 
 The runner masks each input to its state's county-derived boundary before the
-`max` merge. It uses `..\..\INPUTS\tl_2020_us_county\tl_2020_us_county.shp`
-for geometry and `..\..\INPUTS\PADUS4_0Geodatabase\tl_2022_us_state.shp` only
+`max` merge. It uses `<INPUTS>\tl_2020_us_county\tl_2020_us_county.shp`
+for geometry and `<INPUTS>\PADUS4_0Geodatabase\tl_2022_us_state.shp` only
 to map state FIPS identifiers to abbreviations. Override these inputs with
 `--county-path` and `--state-reference-path`.
 

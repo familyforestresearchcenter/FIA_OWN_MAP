@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import sys
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = PACKAGE_ROOT.parents[1]
-INPUTS_ROOT = REPO_ROOT.parent.parent / "INPUTS"
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in ("ownership_huc_analysis", "ownership_pipeline", "ownership_classifier", "name_matching", "ownership_shared"):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))

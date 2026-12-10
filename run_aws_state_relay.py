@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import shutil
 import subprocess
 import tempfile
@@ -15,7 +16,7 @@ from time import perf_counter
 
 REPO_ROOT = Path(__file__).resolve().parent
 OUTPUT_ROOT = REPO_ROOT / "outputs"
-DEFAULT_KEY = Path(r"C:\Users\User\AppData\Local\Temp\copilot_aws_id_rsa.pem")
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
 SEVEN_ZIP = Path(r"C:\Program Files\7-Zip\7z.exe")
 SKIPPED_STATES = {"AK", "HI"}
 
@@ -38,7 +39,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gdb-archive", type=Path, default=None, help="Defaults to INPUTS\\State_GDBs\\<year>.7z.")
     parser.add_argument("--start-state")
     parser.add_argument("--host")
-    parser.add_argument("--key", type=Path, default=DEFAULT_KEY)
+    parser.add_argument("--key", type=Path, default=os.environ.get("OWNERSHIP_AWS_KEY"), help="SSH key; defaults to OWNERSHIP_AWS_KEY.")
     parser.add_argument("--profile", default="dev")
     parser.add_argument("--region", default="us-east-1")
     parser.add_argument("--max-classification-workers", type=int, default=None)
@@ -47,7 +48,10 @@ def parse_args() -> argparse.Namespace:
         "--prepared-gdb-root", type=Path, default=None,
         help="Persistent prepared inputs: output root with --prepare-only, required ready intake otherwise.",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.key is None and not args.prepare_only:
+        parser.error("--key (or OWNERSHIP_AWS_KEY) is required unless --prepare-only is set.")
+    return args
 
 
 def run(command: str, logger: logging.Logger) -> None:
@@ -264,7 +268,7 @@ def main() -> int:
     console_handler.setFormatter(formatter)
     logger.addHandler(console_handler)
     archive_path = (
-        args.gdb_archive or REPO_ROOT.parent.parent / "INPUTS" / "State_GDBs" / f"{args.year}.7z"
+        args.gdb_archive or INPUTS_ROOT / "State_GDBs" / f"{args.year}.7z"
     ).resolve()
     if not SEVEN_ZIP.exists():
         raise FileNotFoundError(f"7-Zip was not found at {SEVEN_ZIP}")

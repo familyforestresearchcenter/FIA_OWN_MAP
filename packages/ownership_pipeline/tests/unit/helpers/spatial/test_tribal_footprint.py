@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import geopandas as gpd
@@ -8,7 +9,7 @@ from shapely.geometry import Point, Polygon
 from ownership_pipeline.helpers.spatial.tribal_footprint import apply_tribal_to_parcels, read_tribal_footprint
 
 
-INPUTS_ROOT = Path(__file__).resolve().parents[6].parent.parent / "INPUTS"
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[6] / "INPUTS"))
 TRIBAL_SHP_PATH = INPUTS_ROOT / "Indigenous_Lands_BIA_AIAN_National_LAR.shp"
 
 
