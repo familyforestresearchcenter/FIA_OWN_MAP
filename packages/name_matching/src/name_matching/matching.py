@@ -26,9 +26,6 @@ class OwnershipNameMatchingHelper:
         default_factory=KnownEntityResources.from_default_json
     )
 
-    def build_metaphone_codes(self, cleaned_owner: str) -> tuple[str, ...]:
-        return self.build_metaphone_code_set(cleaned_owner).primary_codes
-
     def build_metaphone_code_set(self, cleaned_owner: str) -> MetaphoneCodeSet:
         return _metaphone_code_set(cleaned_owner)
 
@@ -245,9 +242,6 @@ class OwnershipNameMatchingHelper:
             raw_owner_texts=raw_owner_texts,
             canonical_entity_lookup=canonical_entity_lookup,
         )
-
-    def build_unique_ownership_id(self, cleaned_owner: str, combined_address: str) -> str | None:
-        return None
 
     @staticmethod
     def _normalize_raw_owner_key(value: str) -> str:

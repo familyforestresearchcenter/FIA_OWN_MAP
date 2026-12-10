@@ -68,25 +68,6 @@ def test_acronym_keyword_matches_spaced_variants() -> None:
     assert resources.group_matches_text("federal", "LAND HELD BY U.S.A.")
 
 
-def test_keyword_group_match_mask_checks_owner_columns() -> None:
-    import pandas as pd
-
-    group = KeywordGroup(
-        name="corp",
-        keywords=(Keyword(value="CORP"),),
-    )
-    df = pd.DataFrame(
-        [
-            {"OWN1": "HARRIS FAMILY TRUST LLC", "OWN2": ""},
-            {"OWN1": "USA STEEL", "OWN2": "CORP HOLDINGS"},
-            {"OWN1": "COUNTY OF ADAIR", "OWN2": ""},
-        ]
-    )
-    resources = ClassificationKeywordResources(groups={"corp": group})
-    mask = resources.group_match_mask("corp", df)
-    assert mask.tolist() == [False, True, False]
-
-
 def test_keyword_resources_expose_required_groups() -> None:
     resources = ClassificationKeywordResources(
         groups={
@@ -530,11 +511,3 @@ def test_default_keyword_json_seed_loads() -> None:
     assert "corporate_known" in resources.groups
     assert "biz_word_drop" not in resources.groups
     assert "name_cleaner" not in resources.groups
-
-
-def test_keyword_group_can_be_extended() -> None:
-    resources = ClassificationKeywordResources(
-        groups={"government": KeywordGroup(name="government", keywords=(Keyword(value="STATE"),))}
-    )
-    extended = resources.extend_group("government", (Keyword(value="DEPARTMENT"),))
-    assert tuple(keyword.value for keyword in extended.keywords) == ("STATE", "DEPARTMENT")

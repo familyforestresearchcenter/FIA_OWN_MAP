@@ -4,9 +4,9 @@ import argparse
 from pathlib import Path
 from typing import Sequence
 
-from .downloader import download_reference_bundle
-from .logging import default_structured_logger
-from .resolve import resolve_reference_bundle
+from .helpers.downloader import download_reference_bundle
+from .helpers.logging import default_structured_logger
+from .helpers.resolve import resolve_reference_bundle
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -55,7 +55,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 def _default_output_root() -> Path:
     current_file = Path(__file__).resolve()
     for parent in current_file.parents:
-        if (parent / "pipeline_todo.py").exists() and (parent / "packages").is_dir():
+        if (parent / "run_state_production.py").exists() and (parent / "packages").is_dir():
             return parent / "data" / "reference_layers"
     return Path.cwd() / "data" / "reference_layers"
 

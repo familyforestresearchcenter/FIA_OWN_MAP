@@ -4,8 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
-from name_matching import NameMatchColumns, NameMatchInputRow
-from ownership_classifier.schemas.io import ClassificationRow
+from name_matching import NameMatchColumns
 
 _MAILING_ADDRESS_COLUMNS = ("MHSNUMB", "MPREDIR", "MSTNAME", "MMODE")
 
@@ -59,28 +58,6 @@ class OwnershipDataset:
             metadata=dict(metadata or getattr(parcel_table, "attrs", {}).get("metadata", {})),
         )
 
-    def to_classification_rows(
-        self,
-        *,
-        owner1_col: str = "owner1",
-        owner2_col: str = "owner2",
-        state_col: str = "state",
-        county_col: str = "county",
-    ) -> tuple[ClassificationRow, ...]:
-        frame = self.table.reindex(columns=[self.id_col, owner1_col, owner2_col, state_col, county_col])
-        rows: list[ClassificationRow] = []
-        for source_id, owner1, owner2, state, county in frame.itertuples(index=False, name=None):
-            rows.append(
-                ClassificationRow(
-                    source_id=str(source_id) if source_id is not None else None,
-                    owner1=_optional_text(owner1),
-                    owner2=_optional_text(owner2),
-                    state=_optional_text(state),
-                    county=_optional_text(county),
-                )
-            )
-        return tuple(rows)
-
     def classification_context_frame(
         self,
         *,
@@ -108,45 +85,6 @@ class OwnershipDataset:
             is_junior=[bool(item.features.feature_values.get("contains_junior", False)) for item in results],
         )
 
-    def to_name_match_rows(
-        self,
-        *,
-        owncd_col: str = "owncd",
-        owner1_col: str = "owner1",
-        owner2_col: str = "owner2",
-        cleaned_owner_col: str = "cleaned_owner",
-        combined_address_col: str = "combined_address",
-        is_junior_col: str = "is_junior",
-        is_unavailable_col: str = "is_unavailable",
-    ) -> tuple[NameMatchInputRow, ...]:
-        frame = self._name_match_frame(
-            owncd_col=owncd_col,
-            owner1_col=owner1_col,
-            owner2_col=owner2_col,
-            cleaned_owner_col=cleaned_owner_col,
-            combined_address_col=combined_address_col,
-            is_junior_col=is_junior_col,
-            is_unavailable_col=is_unavailable_col,
-        )
-        rows: list[NameMatchInputRow] = []
-        for source_id, owncd, owner1, owner2, cleaned_owner, combined_address, is_junior, is_unavailable in frame.itertuples(
-            index=False,
-            name=None,
-        ):
-            rows.append(
-                NameMatchInputRow(
-                    source_id=str(source_id),
-                    owncd=_optional_int(owncd),
-                    owner1=_optional_text(owner1),
-                    owner2=_optional_text(owner2),
-                    cleaned_owner=str(cleaned_owner or ""),
-                    combined_address=str(combined_address or ""),
-                    is_junior=bool(is_junior),
-                    is_unavailable=bool(is_unavailable),
-                )
-            )
-        return tuple(rows)
-
     def to_name_match_columns(
         self,
         *,
@@ -158,7 +96,6 @@ class OwnershipDataset:
         is_junior_col: str = "is_junior",
         is_unavailable_col: str = "is_unavailable",
     ) -> NameMatchColumns:
-        """Same values as to_name_match_rows, kept as columns instead of one object per parcel."""
         frame = self._name_match_frame(
             owncd_col=owncd_col,
             owner1_col=owner1_col,
@@ -225,26 +162,6 @@ class OwnershipDataset:
             ownership_seed_key=result.ownership_seed_key,
             household_id=result.household_id,
             household_seed_key=result.household_seed_key,
-        )
-
-    def with_name_match_assignments(self, assignments) -> "OwnershipDataset":
-        assignment_by_id = {assignment.source_id: assignment for assignment in assignments}
-        ownership_id = []
-        ownership_seed_key = []
-        household_id = []
-        household_seed_key = []
-        for source_id in self.table[self.id_col].astype(str):
-            assignment = assignment_by_id[source_id]
-            ownership_id.append(assignment.ownership_id)
-            ownership_seed_key.append(assignment.ownership_seed_key)
-            household_id.append(assignment.household_id)
-            household_seed_key.append(assignment.household_seed_key)
-        return self.assign(
-            stage="name_matching",
-            ownership_id=ownership_id,
-            ownership_seed_key=ownership_seed_key,
-            household_id=household_id,
-            household_seed_key=household_seed_key,
         )
 
     def keep_columns(

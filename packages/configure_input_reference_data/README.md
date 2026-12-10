@@ -1,4 +1,4 @@
-# ownership-reference-data
+# configure-input-reference-data
 
 Downloads the reference layers needed for a given year and writes a manifest under `data\reference_layers\<year>\`.
 
@@ -19,14 +19,22 @@ Downloads the reference layers needed for a given year and writes a manifest und
 ## CLI
 
 ```powershell
-python -m ownership_reference_data.cli --year 2024
+python -m configure_input_reference_data.cli --year 2024
 ```
 
-## Console script
+## Console scripts
 
 ```powershell
-ownership-reference-data --year 2024
+configure-input-reference-data --year 2024
+build-pad-public-fs-overlay --year 2024
+build-landcover-tcc10-asset --year 2024
 ```
+
+## Layout
+
+- `extract\` - resolves the NLCD, TCC, PAD and tribal source files for a year (`nlcd`, `tcc`, `pad`, `tribal`)
+- `transform\` - builds prepared inputs from the downloaded files (`pad_public_fs_overlay`, `landcover_tcc10_asset`)
+- `helpers\` - shared plumbing: bundle resolution, downloads, manifest lookup, fetch, models and logging
 
 ## Download routes
 

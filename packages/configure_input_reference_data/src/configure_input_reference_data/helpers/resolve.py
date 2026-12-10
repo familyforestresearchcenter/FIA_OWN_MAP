@@ -5,10 +5,10 @@ from time import perf_counter
 from .fetch import fetch_json, fetch_text
 from .logging import LogDefinitions, PACKAGE_NAME
 from .models import ReferenceBundle
-from .nlcd import resolve_nlcd
-from .pad import resolve_pad
-from .tcc import resolve_tcc
-from .tribal import resolve_tribal
+from ..extract.nlcd import resolve_nlcd
+from ..extract.pad import resolve_pad
+from ..extract.tcc import resolve_tcc
+from ..extract.tribal import resolve_tribal
 from ownership_shared.logging import timing_details
 
 

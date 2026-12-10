@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import PureWindowsPath
 
-from .models import ResolvedAsset
+from ..helpers.models import ResolvedAsset
 
 
 SOURCE_URL = "https://www.bia.gov/gis"

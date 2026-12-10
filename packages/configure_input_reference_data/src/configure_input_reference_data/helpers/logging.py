@@ -9,7 +9,7 @@ from ownership_shared.logging import (
 )
 
 
-PACKAGE_NAME = "ownership_reference_data"
+PACKAGE_NAME = "configure_input_reference_data"
 
 
 class LogDefinitions:

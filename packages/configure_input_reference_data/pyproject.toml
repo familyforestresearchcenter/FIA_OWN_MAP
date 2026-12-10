@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "configure-input-reference-data"
+version = "0.1.0"
+description = "Extracts and transforms reference layers into inputs for the refactored ownership pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "ownership-shared>=0.1.0",
+  "geopandas",
+  "numpy",
+  "rasterio",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+configure-input-reference-data = "configure_input_reference_data.cli:main"
+build-pad-public-fs-overlay = "configure_input_reference_data.transform.pad_public_fs_overlay:main"
+build-landcover-tcc10-asset = "configure_input_reference_data.transform.landcover_tcc10_asset:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["configure_input_reference_data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

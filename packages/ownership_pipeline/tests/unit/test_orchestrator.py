@@ -13,7 +13,6 @@ from ownership_pipeline import (
     RuntimeSettings,
     StructuredLogger,
 )
-from ownership_pipeline import orchestrator as orchestrator_module
 from ownership_pipeline.logging import MetricNames
 
 
@@ -240,26 +239,3 @@ def test_ownership_pipeline_orchestrator_applies_landcover_distributions(tmp_pat
     assert result.table.loc[1, "LC_101_PROP"] == 0.5
 
 
-def test_ownership_pipeline_orchestrator_builds_ownership_dataset(tmp_path: Path, monkeypatch) -> None:
-    orchestrator = _build_orchestrator(tmp_path)
-
-    dataset = OwnershipDataset(
-        table=pd.DataFrame(
-            {
-                "PRCLDMPID": ["1"],
-                "OWN1": ["ALPHA LLC"],
-                "COUNTY_NAME": ["Alpha"],
-            }
-        ),
-        stage="ownership_dataset",
-        id_col="PRCLDMPID",
-    )
-    monkeypatch.setattr(orchestrator_module, "build_preprocessing_dataset", lambda *args, **kwargs: dataset)
-
-    result = orchestrator.build_ownership_dataset("gdb", "county", "tribal", "pad")
-
-    assert result is dataset
-    assert result.stage == "ownership_dataset"
-    assert result.id_col == "PRCLDMPID"
-    assert result.table.loc[0, "OWN1"] == "ALPHA LLC"
-    assert result.table.loc[0, "COUNTY_NAME"] == "Alpha"

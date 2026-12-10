@@ -5,7 +5,7 @@ import urllib.request
 from typing import Any
 
 
-USER_AGENT = "ownership-reference-data/0.1.0"
+USER_AGENT = "configure-input-reference-data/0.1.0"
 
 
 def fetch_json(url: str) -> Any:

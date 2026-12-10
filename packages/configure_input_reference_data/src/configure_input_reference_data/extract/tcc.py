@@ -5,9 +5,9 @@ from pathlib import PureWindowsPath
 from time import perf_counter
 from typing import Callable
 
-from .fetch import fetch_text
-from .logging import LogDefinitions, PACKAGE_NAME
-from .models import ResolvedAsset
+from ..helpers.fetch import fetch_text
+from ..helpers.logging import LogDefinitions, PACKAGE_NAME
+from ..helpers.models import ResolvedAsset
 from ownership_shared.logging import timing_details
 
 

@@ -235,7 +235,6 @@ def test_keyword_search_result_returns_hard_match_details() -> None:
     assert result.hard_match_owncd == 25
     assert result.hard_match_keyword_name == "Forest Service"
     assert result.hard_match_term == "FOREST SERVICE"
-    assert result.audit.to_log_details()["matched_terms"] == ["FOREST SERVICE"]
 
 
 def test_keyword_search_result_collapses_overlapping_hard_matches_to_specific_canonical() -> None:

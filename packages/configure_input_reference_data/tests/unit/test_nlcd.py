@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from ownership_reference_data.logging import default_structured_logger
-from ownership_reference_data.nlcd import resolve_nlcd
+from configure_input_reference_data.helpers.logging import default_structured_logger
+from configure_input_reference_data.extract.nlcd import resolve_nlcd
 
 
 def test_resolve_nlcd_emits_structured_events_on_success(tmp_path) -> None:

@@ -158,18 +158,6 @@ class LogDefinitions:
         "trace",
         "State geodatabase prep skipped an unreadable range while salvaging a layer.",
     )
-    GDB_PREP_ROW_SKIPPED = LogDefinition(
-        "GDB_PREP_ROW_SKIPPED",
-        DEBUG,
-        "trace",
-        "State geodatabase prep skipped an unreadable row while salvaging a layer.",
-    )
-    GDB_PREP_LAYER_COMPLETED = LogDefinition(
-        "GDB_PREP_LAYER_COMPLETED",
-        DEBUG,
-        "trace",
-        "State geodatabase prep finished writing a layer.",
-    )
     GDB_PREP_COMPLETED = LogDefinition(
         "GDB_PREP_COMPLETED",
         DEBUG,

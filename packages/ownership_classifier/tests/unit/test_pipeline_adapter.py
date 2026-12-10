@@ -139,6 +139,40 @@ def test_linear_classifier_inference_scores_loaded_logistic_bundle(tmp_path: Pat
     assert result.scores[0].score > result.scores[1].score
 
 
+def test_model_assets_validate_exists_reports_why_a_bundle_cannot_score(tmp_path: Path) -> None:
+    expected_valid: tuple[str, ...] = ()
+    expected_empty_errors = {
+        "feature_schema is required",
+        "class_order is required",
+        "class_coefficients are required",
+        "class_intercepts are required",
+        "model_path is required",
+    }
+
+    got_valid = ClassificationModelAssets.from_default_bundle().validate_exists()
+    got_empty = set(ClassificationModelAssets.empty().validate_exists())
+
+    bundle_path = tmp_path / "bundle.json"
+    bundle_path.write_text(
+        json.dumps(
+            {
+                "feature_schema": ["feature_one", "feature_two"],
+                "label_map": {"25": "federal"},
+                "class_order": [25],
+                "class_coefficients": [[1.0]],
+                "class_intercepts": [0.0, 1.0],
+            }
+        ),
+        encoding="utf-8",
+    )
+    got_misaligned = ClassificationModelAssets.from_json(bundle_path).validate_exists()
+
+    assert got_valid == expected_valid
+    assert got_empty == expected_empty_errors
+    assert "class_coefficients must align with feature_schema" in got_misaligned
+    assert "class_order and class_intercepts must be the same length" in got_misaligned
+
+
 def test_pipeline_adapter_uses_default_logistic_bundle() -> None:
     adapter = ClassificationPipelineAdapter(
         keyword_resources=ClassificationKeywordResources.from_default_json(),

@@ -8,10 +8,9 @@ import rasterio
 from rasterio.enums import Resampling
 from rasterio.vrt import WarpedVRT
 
-from reference_manifest import reference_asset_path, resolve_reference_year
+from ..helpers.reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
 
 
-ROOT = Path(__file__).resolve().parents[1]
 TCC_THRESHOLD = 10
 TCC_EXCLUDED_VALUES = {254, 255}
 RECODE_MAP = {
@@ -45,7 +44,7 @@ def _tif_in_zip(zip_path: Path) -> str:
 
 
 def _default_output_path(year: int) -> Path:
-    return ROOT / "data" / f"landcover_nlcd{year}_tcc{year}_forest10.tif"
+    return REPO_ROOT / "data" / f"landcover_nlcd{year}_tcc{year}_forest10.tif"
 
 
 def main() -> int:

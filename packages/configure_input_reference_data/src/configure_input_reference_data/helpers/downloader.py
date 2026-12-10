@@ -154,7 +154,3 @@ def _validate_download_preview(
 def _validate_staged_asset(asset: ResolvedAsset, path: Path) -> None:
     with path.open("rb") as handle:
         _validate_download_preview(asset, handle.read(4096), content_type=None)
-
-
-def _download_url(asset: ResolvedAsset) -> str:
-    return asset.url

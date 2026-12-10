@@ -156,8 +156,8 @@ def test_bundled_default_distribution_is_normalized_and_sampling_respects_the_ca
     distribution = load_size_distribution(None)
     rng = np.random.default_rng(0)
 
-    areas = [distribution.sample_area(rng, 50) for _ in range(500)]
+    areas = distribution.sample_patch_sizes(rng, 500, 50)[1]
 
     assert "bundled_default" == distribution.source
     assert 1.0 == pytest.approx(float(distribution.pixel_share.sum()))
-    assert 1 <= min(areas) and max(areas) <= 50
+    assert 1 <= areas.min() and areas.max() <= 50

@@ -533,7 +533,7 @@ def _assignment_columns(rows: tuple[NameMatchInputRow, ...], *, max_workers: int
     orchestrator = NameMatchingOrchestrator()
     by_rows = orchestrator.run(rows, max_workers=max_workers)
     by_columns = orchestrator.run_columns(_as_columns(rows), max_workers=max_workers)
-    # The pipeline has always read run() output by source id (with_name_match_assignments).
+    # Compare by source id rather than by position.
     by_id = {a.source_id: a for a in by_rows.assignments}
     ordered = [by_id[row.source_id] for row in rows]
     expected = (

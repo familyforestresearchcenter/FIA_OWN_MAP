@@ -8,7 +8,7 @@ This repository contains the refactored ownership mapping pipeline.
 - `packages\ownership_classifier` - ownership classification
 - `packages\name_matching` - name matching
 - `packages\ownership_shared` - shared logging and utilities
-- `packages\ownership_reference_data` - yearly reference-layer resolution and downloads
+- `packages\configure_input_reference_data` - yearly reference-layer download (extract) and prepared-input builds (transform)
 
 ## Legacy production reference
 
@@ -230,6 +230,17 @@ When replacing an existing national raster, use a separate staging output and
 validate it before replacing the final TIFF and log. Remove obsolete `.ovr` and
 `.aux.xml` sidecars and regenerate previews; these files are not refreshed by
 rewriting the TIFF.
+
+## Research map
+
+`python make_research_map.py [--raster <US_Final_Encoded.tif>] [--output-dir <dir>] [--dpi 1000]`
+
+Renders the national encoded layer as a research map (PNG and PDF, no logos) in
+Albers (EPSG:5070) with graticule, scale bar and legend, using the curated
+symbology colors in `ownership_pipeline` `package_data`. Defaults read
+`outputs\2025\stitched\US_Final_Encoded.tif` and write to
+`outputs\2025\stitched\research_map\`. State outlines come from
+`<INPUTS>\census_cb_2019\cb_2019_us_state_500k.shp`.
 
 ## AWS relay runner
 

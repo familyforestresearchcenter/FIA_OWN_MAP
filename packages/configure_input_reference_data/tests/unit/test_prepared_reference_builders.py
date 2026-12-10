@@ -1,4 +1,3 @@
-import importlib
 import json
 from pathlib import Path
 import zipfile
@@ -11,12 +10,13 @@ import rasterio
 from rasterio.transform import from_origin
 from shapely.geometry import box
 
+from configure_input_reference_data.helpers import reference_manifest
+from configure_input_reference_data.transform import landcover_tcc10_asset, pad_public_fs_overlay
+
 
 @pytest.mark.parametrize("relative_path", [True, False])
 def test_landcover_builder_opens_relative_and_absolute_zip_paths(tmp_path: Path, monkeypatch, relative_path: bool) -> None:
-    project_root = Path(__file__).resolve().parents[4]
-    monkeypatch.syspath_prepend(str(project_root / "data"))
-    builder = importlib.import_module("build_landcover_tcc10_asset")
+    builder = landcover_tcc10_asset
     monkeypatch.chdir(tmp_path)
     source_root = tmp_path / "reference assets"
     source_root.mkdir()
@@ -40,10 +40,7 @@ def test_landcover_builder_opens_relative_and_absolute_zip_paths(tmp_path: Path,
 
 @pytest.mark.parametrize("source_format", ["codes", "names", "no_public_land"])
 def test_pad_builder_handles_source_codes_names_and_empty_results(tmp_path: Path, monkeypatch, source_format: str) -> None:
-    project_root = Path(__file__).resolve().parents[4]
-    monkeypatch.syspath_prepend(str(project_root / "data"))
-    builder = importlib.import_module("build_pad_public_fs_overlay")
-    reference_manifest = importlib.import_module("reference_manifest")
+    builder = pad_public_fs_overlay
     monkeypatch.chdir(tmp_path)
     rows = [
         (" fed ", "", "", 25),
@@ -86,7 +83,7 @@ def test_pad_builder_handles_source_codes_names_and_empty_results(tmp_path: Path
     )
     monkeypatch.setattr(reference_manifest, "REFERENCE_DOWNLOAD_ROOT", reference_root)
     output = tmp_path / "prepared" / "pad.shp"
-    monkeypatch.setattr("sys.argv", ["build_pad_public_fs_overlay.py", "--year", "2015", "--output-path", str(output)])
+    monkeypatch.setattr("sys.argv", ["pad_public_fs_overlay.py", "--year", "2015", "--output-path", str(output)])
     if source_format == "no_public_land":
         output.parent.mkdir()
         output.write_bytes(b"existing overlay must remain untouched")

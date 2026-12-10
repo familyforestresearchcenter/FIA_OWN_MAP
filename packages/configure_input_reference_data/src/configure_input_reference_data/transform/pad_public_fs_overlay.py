@@ -7,11 +7,10 @@ from pathlib import Path
 
 import geopandas as gpd
 
-from reference_manifest import reference_asset_path, resolve_reference_year
+from ..helpers.reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
 
 
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_PATH = ROOT / "data" / "pad_public_fs_overlay.shp"
+OUTPUT_PATH = REPO_ROOT / "data" / "pad_public_fs_overlay.shp"
 
 
 def parse_args() -> argparse.Namespace:

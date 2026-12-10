@@ -5,10 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from ownership_reference_data.models import ReferenceBundle, ResolvedAsset
-from ownership_reference_data.logging import default_structured_logger
-from ownership_reference_data.downloader import (
-    _download_url,
+from configure_input_reference_data.helpers.models import ReferenceBundle, ResolvedAsset
+from configure_input_reference_data.helpers.logging import default_structured_logger
+from configure_input_reference_data.helpers.downloader import (
     _validate_download_preview,
     download_reference_bundle,
 )
@@ -154,22 +153,6 @@ def test_download_reference_bundle_rejects_existing_invalid_zip(tmp_path: Path) 
 
     with pytest.raises(ValueError, match="HTML instead of a zip archive"):
         download_reference_bundle(bundle, tmp_path, downloader=lambda *_: 0)
-
-
-def test_download_url_returns_asset_url() -> None:
-    asset = ResolvedAsset(
-        dataset_key="nlcd_land_cover",
-        category="nlcd",
-        description="Annual NLCD land cover zip bundle",
-        requested_year=2025,
-        source_version="C1V2",
-        filename="Annual_NLCD_LndCov_2025_CU_C1V2.zip",
-        url="https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_LndCov_2025_CU_C1V2.zip",
-        source_url="https://www.mrlc.gov/data/type/land-cover",
-        relative_path="nlcd\\land_cover\\Annual_NLCD_LndCov_2025_CU_C1V2.zip",
-        file_format="zip",
-    )
-    assert _download_url(asset) == asset.url
 
 
 def test_download_reference_bundle_emits_structured_events(tmp_path: Path) -> None:

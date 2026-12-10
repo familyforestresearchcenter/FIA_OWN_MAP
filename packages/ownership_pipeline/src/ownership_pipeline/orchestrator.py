@@ -14,7 +14,6 @@ from ownership_classifier.schemas.io import ClassificationRow
 
 from .dataset import OwnershipDataset
 from .helpers.spatial.landcover_distribution import apply_landcover_distributions
-from .helpers.spatial.preprocessing import build_preprocessing_dataset
 from .helpers.tabular.final_output import build_final_output_table
 from .helpers.tabular.ownership_overrides import apply_ownership_overrides
 from .logging import (
@@ -36,36 +35,6 @@ class OwnershipPipelineOrchestrator:
     classifier: ClassificationPipelineAdapter
     name_matcher: NameMatchingOrchestrator = field(default_factory=default_name_matching_orchestrator)
     logger: StructuredLogger = field(default_factory=StructuredLogger)
-
-    def build_ownership_dataset(
-        self,
-        gdb_path: str | Path,
-        county_path: str | Path,
-        tribal_path: str | Path,
-        pad_path: str | Path,
-        *,
-        parcel_columns: list[str] | tuple[str, ...] | None = None,
-        point_columns: list[str] | tuple[str, ...] | None = None,
-        parcel_rows: slice | int | None = None,
-        point_rows: slice | int | None = None,
-        county_rows: slice | int | None = None,
-        tribal_rows: slice | int | None = None,
-        pad_rows: slice | int | None = None,
-    ) -> OwnershipDataset:
-        return build_preprocessing_dataset(
-            gdb_path,
-            county_path,
-            tribal_path,
-            pad_path,
-            parcel_columns=parcel_columns,
-            point_columns=point_columns,
-            parcel_rows=parcel_rows,
-            point_rows=point_rows,
-            county_rows=county_rows,
-            tribal_rows=tribal_rows,
-            pad_rows=pad_rows,
-            logger=self.logger,
-        )
 
     def classify_dataset(
         self,

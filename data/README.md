@@ -4,14 +4,16 @@ These files are the prepared reference inputs built from the yearly download bun
 
 Manifest asset paths may remain project-relative. The landcover builder resolves
 ZIP paths when opening them through rasterio; run it from the project root.
+The builders now live in `packages\configure_input_reference_data` (`transform\`);
+`data\` holds only their generated outputs.
 
 Current handoff:
 
 | Downloaded reference asset | Consumer | Prepared input/output |
 |---|---|---|
-| `nlcd_land_cover` | `build_landcover_tcc10_asset.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
-| `tcc_primary` | `build_landcover_tcc10_asset.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
-| `pad_us` | `build_pad_public_fs_overlay.py` | `pad_public_fs_overlay.shp` |
+| `nlcd_land_cover` | `transform\landcover_tcc10_asset.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
+| `tcc_primary` | `transform\landcover_tcc10_asset.py` | `landcover_nlcd<year>_tcc<year>_forest10.tif` |
+| `pad_us` | `transform\pad_public_fs_overlay.py` | `pad_public_fs_overlay.shp` |
 | `tribal_lands` | `run_state_smoke.py` and preprocessing readers | direct GeoJSON use |
 | `tcc_standard_error` | no prepared-input builder yet | downloaded reference kept for future QA / uncertainty use |
 
@@ -84,11 +86,11 @@ ownership. An empty selection is rejected before replacing an existing overlay.
 Stored here:
 - `data\pad_public_fs_overlay.shp`
 
-Build script:
-- `data\build_pad_public_fs_overlay.py`
+Build script (in `packages\configure_input_reference_data`):
+- `transform\pad_public_fs_overlay.py`
 
 Example:
-- `python data\build_pad_public_fs_overlay.py --year 2025`
+- `build-pad-public-fs-overlay --year 2025`
 
 Reference bundle input:
 - `data\reference_layers\<year>\pad\PADUS*.zip`
@@ -117,11 +119,11 @@ Recodes:
 
 All other NLCD classes remain unchanged.
 
-Build script:
-- `data\build_landcover_tcc10_asset.py`
+Build script (in `packages\configure_input_reference_data`):
+- `transform\landcover_tcc10_asset.py`
 
 Example:
-- `python data\build_landcover_tcc10_asset.py --year 2025`
+- `build-landcover-tcc10-asset --year 2025`
 
 Build steps:
 - align TCC to the NLCD grid

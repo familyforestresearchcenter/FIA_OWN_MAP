@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-REFERENCE_DOWNLOAD_ROOT = ROOT / "data" / "reference_layers"
+REPO_ROOT = Path(__file__).resolve().parents[5]
+REFERENCE_DOWNLOAD_ROOT = REPO_ROOT / "data" / "reference_layers"
 
 
 def resolve_reference_year(requested_year: int | None) -> int:

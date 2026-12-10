@@ -115,9 +115,6 @@ class SizeDistribution:
         areas = np.floor(np.exp(rng.uniform(np.log(low), np.log(high)))).astype(np.int64)
         return bins, np.clip(areas, low, high - 1)
 
-    def sample_area(self, rng: np.random.Generator, max_area_px: int) -> int:
-        return int(self.sample_patch_sizes(rng, 1, max_area_px)[1][0])
-
 
 def load_size_distribution(path: Path | None = None) -> SizeDistribution:
     """Load a measured gap_size_distribution JSON, or the bundled default when `path` is None."""

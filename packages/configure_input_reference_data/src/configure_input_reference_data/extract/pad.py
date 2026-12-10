@@ -3,8 +3,8 @@ from __future__ import annotations
 from pathlib import PureWindowsPath
 from time import perf_counter
 
-from .logging import LogDefinitions, PACKAGE_NAME
-from .models import ResolvedAsset
+from ..helpers.logging import LogDefinitions, PACKAGE_NAME
+from ..helpers.models import ResolvedAsset
 from ownership_shared.logging import timing_details
 
 

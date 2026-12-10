@@ -143,9 +143,6 @@ class ClassificationKeywordResources:
             raise KeyError(f"Unknown keyword group: {name}")
         return self.groups[name]
 
-    def has_group(self, name: str) -> bool:
-        return name in self.groups
-
     def group_matches_text(self, name: str, text: str) -> bool:
         return bool(self.matched_group_terms(name, text))
 
@@ -157,27 +154,6 @@ class ClassificationKeywordResources:
             for matcher in self._group_matchers.get(name, ())
             if matcher.matches(normalized_text)
         )
-
-    def group_matches_any(self, name: str, texts: tuple[str, ...]) -> bool:
-        return any(self.group_matches_text(name, text) for text in texts)
-
-    def group_match_mask(self, name: str, df, columns: tuple[str, ...] | None = None):
-        import pandas as pd
-
-        selected_columns = _resolve_columns(df, columns or ("OWN1", "OWN2"), name)
-        mask = pd.Series(False, index=df.index)
-
-        def matches_group(value: object) -> bool:
-            return self.group_matches_text(name, str(value))
-
-        for column in selected_columns:
-            column_mask = df[column].fillna("").map(matches_group)
-            mask = mask | column_mask
-        return mask
-
-    def extend_group(self, name: str, keywords: tuple[Keyword, ...]) -> KeywordGroup:
-        group = self.group(name)
-        return KeywordGroup(name=group.name, keywords=group.keywords + keywords)
 
     def hard_match_names(self, texts: tuple[str, ...]) -> tuple[str, ...]:
         return self._unique_canonical_names_from_hits(
@@ -367,17 +343,6 @@ def _validate_definition(definition: CanonicalKeyword) -> tuple[str, ...]:
     for keyword in definition.search_terms:
         errors.extend(_validate_keyword(keyword))
     return tuple(errors)
-
-
-def _resolve_columns(df, columns: tuple[str, ...], name: str) -> tuple[str, ...]:
-    missing = [column for column in columns if column not in df.columns]
-    if missing:
-        raise KeyError(f"Missing columns for keyword group {name}: {missing}")
-    return tuple(columns)
-
-
-def _keyword_matches_text(keyword: Keyword, text: str) -> bool:
-    return bool(_compile_keyword_pattern(keyword).search(_normalize_search_text(text)))
 
 
 def _normalize_search_text(text: object) -> str:

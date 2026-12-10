@@ -8,8 +8,6 @@ from time import perf_counter
 
 import rasterio
 
-from data.reference_manifest import latest_reference_asset_path
-
 
 REPO_ROOT = Path(__file__).resolve().parent
 PACKAGES_ROOT = REPO_ROOT / "packages"
@@ -18,9 +16,11 @@ for package_name in (
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
+    "configure_input_reference_data",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 
+from configure_input_reference_data.helpers.reference_manifest import latest_reference_asset_path  # noqa: E402
 from ownership_pipeline import (  # noqa: E402
     LoggingSettings,
     StructuredLogger,
