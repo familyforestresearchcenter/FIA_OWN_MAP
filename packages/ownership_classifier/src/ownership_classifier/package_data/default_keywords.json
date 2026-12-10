@@ -1,0 +1,4180 @@
+// add comm. comm and more commonweatlh language
+{
+  "AND SONS": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "& SONS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "AND SONS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Accounting": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "ACCOUNTING": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Admin": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "ADMIN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Adventist": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "ADVENTIST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Aframe PIPE": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "AFRAME PIPE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Agency": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "AGENCY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Alawest": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "ALAWEST": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Allagash": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "ALLAGASH": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "America": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "AMERICA": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Amsouth": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "AMSOUTH": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Anglican": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "ANGLICAN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Angling Association": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "ANGLING ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Archer Daniels Midland": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "Archer Daniels Midland": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "Archer Daniels": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ADM": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": true
+  },
+  "Association": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "ASSOCI": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ASSOCIATES": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ASSOCIATIONS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Audubon": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "AUDUBON SOCIETY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "AUDUBON CENTER": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "AUDUBON SANCTUARY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "NATIONAL AUDUBON": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "AUDUBON OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Authority": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Highway": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "HIGHWAY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HIGHWAYS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HWY": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Airport Authority": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "AIRPORT AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "BANK": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "BANK": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "BAR AND Grill": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "BAR & GRILL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "BOYS Scouts": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "BOY SCOUTS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "BOYS SCOUTS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "BOY SCOUTS OF AMERICA": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "BOYS SCOUTS OF AMERICA": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": false
+  },
+  "Baptist": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "BAPTIST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Beagle CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "BEAGLE CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Beagling": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "BEAGLING": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Blandin": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "BLANDIN": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Blood CTRS": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "BLOOD CTRS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Blood Center": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "BLOOD CENTER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Board OF Education": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "BOARD OF EDUCATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "BOARD EDUCATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "BOARD EDUC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Board OF Regents": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "BOARD OF REGENTS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "BOARD REGENTS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "REGENTS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Board OF Trustees": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "BOARD OF TRUSTEES": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "BOARD TRUSTEES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Building Ownership Authority": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "BUILDING OWNERSHIP AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Borough": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "BOROUGH": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Brands": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "BRANDS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Brethren": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "BRETHREN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Brother": {
+    "keyword_group": "family",
+    "OWNCD": 45,
+    "search_terms": {
+      "BROTHER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Bureau": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "BUREAU": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Bureau OF": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "BUREAU OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Bureau OF Indian Affairs": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "BUREAU OF INDIAN AFFAIRS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "BIA": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Bureau OF LAND Management": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "BUREAU OF LAND MANAGEMENT": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "BLM": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "B L M": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "BL M": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "B LM": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "CITY": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "CITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "CITY OF": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "CITY OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "CTR": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "CTR": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Campbell Global": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "CAMPBELL GLOBAL": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Camping CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "CAMPING CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Catchmark": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "CATCHMARK": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Catholic": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "CATHOLIC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Christian Church": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "CHRISTIAN CHURCH": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Christian Fellowship": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "CHRISTIAN FELLOWSHIP": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Church": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "CHURCH": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Church OF": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "CHURCH OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "College OF": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "COLLEGE OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Commercial": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "COMMERCIAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Commonwealth": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "COMMONWEALTH": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Communication": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "COMMUNICATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Community Assoc": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "COMMUNITY ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "COMMUNITY ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "COMMUNITY ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Community College": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "COMMUNITY COLLEGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Company": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "COMPANY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Condo Assoc": {
+    "keyword_group": "condominium_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "CONDO ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CONDO ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CONDO ASSN": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CONDOMINIUM": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CONDOMINIUMS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CONDOMINIUM ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CONDOMINIUM ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CONDOMINIUM ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Congregation": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "CONGREGATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Conservancy": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "CONSERVANCY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Conservation Authority": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "CONSERVATION AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Conservation Commission": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "CONSERVATION COMMISSION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Conservation District": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "CONSERVATION DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Cooperative": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "COOPERATIVE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Corporate": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "CORPORATE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Corporation": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "CORPORATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "CORP": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Corps OF Engineers": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "CORPS OF ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "CORPS ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "ARMY CORPS OF ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "ARMY CORPS ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US ARMY CORPS OF ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US ARMY CORP OF ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US ARMY CORP ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US CORP OF ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US CORP ENGINEERS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "USACE": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "County": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "COUNTY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Credit": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "CREDIT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Credit Union": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "CREDIT UNION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Daughter": {
+    "keyword_group": "family",
+    "OWNCD": 45,
+    "search_terms": {
+      "DAUGHTER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Department": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "DEPT": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Department OF Agriculture": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF AGRICULTURE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "USDA": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "U.S. DEPARTMENT OF AGRICULTURE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "UNITED STATES DEPT OF AGRICULTURE": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Department OF Natural Resources": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "DEPARTMENT OF NATURAL RESOURCES": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "DEPT OF NATURAL RESOURCES": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "DNR": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Department OF Commerce": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF COMMERCE": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Department OF Defense": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF DEFENSE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "DOD": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Department OF Education": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF EDUCATION": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Department OF Energy": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF ENERGY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "DOE": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Department OF Interior": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF INTERIOR": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "DEPARTMENT OF THE INTERIOR": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "DOI": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "US DOI": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "USDI": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "INTR": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "DEPT OF INTERIOR": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US DEPT OF INTERIOR": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Department OF Justice": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF JUSTICE": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Department OF Labor": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "DEPARTMENT OF LABOR": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Economic Development District": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "ECONOMIC DEVELOPMENT DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ECONOMIC DEVELOPMENT DIST": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ECONOMIC DEV DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ECONOMIC DEV DIST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Department OF Transportation": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "DEPARTMENT OF TRANSPORTATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "DOT": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "US Department OF Transportation": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "US DEPT OF TRANSPORTATION": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US DEPARTMENT OF TRANSPORTATION": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U.S. DEPT OF TRANSPORTATION": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U.S. DEPARTMENT OF TRANSPORTATION": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "USDOT": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "US DOT": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Drainage": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "DRAINAGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Electric": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "ELECTRIC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Enterprise": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "ENTERPRISE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ENTERPRISES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Environmental Protection Agency": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "ENVIRONMENTAL PROTECTION AGENCY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "EPA": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Episcopal": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "EPISCOPAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Estates": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "ESTATES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Evangelical": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "EVANGELICAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Evangelistic": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "EVANGELISTIC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "FARM": {
+    "keyword_group": "agriculture",
+    "OWNCD": 41,
+    "search_terms": {
+      "FARM": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "FARMS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Ranch": {
+    "keyword_group": "agriculture",
+    "OWNCD": 41,
+    "search_terms": {
+      "RANCH": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "RANCHES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Orchard": {
+    "keyword_group": "agriculture",
+    "OWNCD": 41,
+    "search_terms": {
+      "ORCHARD": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "ORCHARDS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Vineyard": {
+    "keyword_group": "agriculture",
+    "OWNCD": 41,
+    "search_terms": {
+      "VINEYARD": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "VINEYARDS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Cattle": {
+    "keyword_group": "agriculture",
+    "OWNCD": 41,
+    "search_terms": {
+      "CATTLE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "FIA": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "FIA": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "FIRE District": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "FIRE DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "FISH AND Wildlife": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "FISH AND WILDLIFE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "FISH AND WILDLIFE SERVICE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "FISH WILDLIFE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "FWS": {
+        "acronym": true,
+        "hard_match": false
+      },
+      "USFWS": {
+        "acronym": true,
+        "hard_match": false
+      },
+      "U.S. FISH AND WILDLIFE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WILDLIFE SERV": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WILDLIFE SERVICE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "FISH COMMISSION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "U.S. Fish and Wildlife Service": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "U.S. FISH AND WILDLIFE SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US FISH AND WILDLIFE SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "USFWS": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Fish AND Game": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "FISH AND GAME": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "FISH GAME": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "GAME FISH": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "GAME COMMISSION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Family": {
+    "keyword_group": "family",
+    "OWNCD": 45,
+    "search_terms": {
+      "FAMILY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Federal": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "FEDERAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Federal Bureau OF Investigation": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "FEDERAL BUREAU OF INVESTIGATION": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "FBI": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Finance": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "FINANCE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Financial": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "FINANCIAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Fishing CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "FISHING CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Forest Investment Associates": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "FOREST INVESTMENT ASSOCIATES": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Forest Service": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "FOREST SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US FOREST SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U S FOREST": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "FS": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "U.S. FOREST SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "USFS": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "GAME CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "GAME CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "GOLF": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "GOLF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "GOLF CLUB": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "GOLF CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Girls Scouts": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "GIRL SCOUTS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "GIRLS SCOUTS": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "GIRL SCOUTS OF AMERICA": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "GIRLS SCOUTS OF AMERICA": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": false
+  },
+  "Global": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "GLOBAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Government": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "GOVERNMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "GOVT": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Green Diamond": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "GREEN DIAMOND": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Growth": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "GROWTH": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "HOME": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "HOME": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "HUNT Assoc": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HUNT ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "HUNT CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HUNT CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Hancock Forest": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "HANCOCK FOREST": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Hancock Timber": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "HANCOCK TIMBER": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Heritage Trust": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "HERITAGE TRUST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Holdings": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "HOLDINGS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Homeland Security": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "HOMELAND SECURITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "DHS": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Homeowners": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HOMEOWNERS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HOME OWNERS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HOA": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Homeowners Assoc": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HOMEOWNERS ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HOMEOWNERS ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HOMEOWNERS ASSN": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HOME OWNERS ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HOME OWNERS ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "HOME OWNERS ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Homeowners CLUB": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HOMEOWNERS CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Housing Authority": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HOUSING AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Hunting Association": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HUNTING ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Hunting CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "HUNTING CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "II": {
+    "keyword_group": "junior",
+    "OWNCD": null,
+    "search_terms": {
+      "II": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "III": {
+    "keyword_group": "junior",
+    "OWNCD": null,
+    "search_terms": {
+      "III": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "INN": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "INN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "IV": {
+    "keyword_group": "junior",
+    "OWNCD": null,
+    "search_terms": {
+      "IV": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Insurance": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "INSURANCE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Interior": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "INTERIOR": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "International": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "INTERNATIONAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "International Paper": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "INTERNATIONAL PAPER": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Investment": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "INVESTMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "INVESTMENTS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Irrigation": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "IRRIGATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Islamic Center": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "ISLAMIC CENTER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Junior": {
+    "keyword_group": "junior",
+    "OWNCD": null,
+    "search_terms": {
+      "JUNIOR": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "JR": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Kingdom OF GOD": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "KINGDOM OF GOD": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "LAND Preservation": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "LAND PRESERVATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "LAND Trust": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "LAND TRUST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "LOAN": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "LOAN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Landowner Association": {
+    "keyword_group": "owners_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "LANDOWNER ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Landowners Assoc": {
+    "keyword_group": "owners_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "LANDOWNERS ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Landowners Association": {
+    "keyword_group": "owners_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "LANDOWNERS ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Lot Owners Association": {
+    "keyword_group": "owners_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "LOT OWNERS ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "LOT OWNERS ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "LOT OWNERS ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Latter DAY Saints": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "LATTER-DAY SAINTS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Library": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "LIBRARY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Living": {
+    "keyword_group": "trust",
+    "OWNCD": 45,
+    "search_terms": {
+      "LIVING": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Lumber": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "LUMBER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Lutheran": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "LUTHERAN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Maintenance": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "MAINTEN": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MAINTENANC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MAINTENANCE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Management": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "MANAGEMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MGMT": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Masjid": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "MASJID": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Meadwestvaco": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "MEADWESTVACO": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Mennonite": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "MENNONITE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Mergenthaler": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "MERGENTHALER": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Methodist": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "METHODIST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Metropolitan District": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "METROPOLITAN DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Ministries": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "MINISTRIES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Molpus": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "MOLPUS": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Moravian": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "MORAVIAN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Mormon": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "MORMON": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Mortgage": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "MORTGAGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Mosque": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "MOSQUE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MOSQUES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Motorcycle Assoc": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "MOTORCYCLE ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Motorcycle CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "MOTORCYCLE CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Municipal": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "MUNICIPAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Municipal Works": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "MUNICIPAL WORKS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MUN WORKS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Municipality": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "MUNICIPALITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Mutual": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "MUTUAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "National Forest": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "NATIONAL FOREST": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "National Monument": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "NATIONAL MONUMENT": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "National Oceanic AND Atmospheric": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "NATIONAL OCEANIC AND ATMOSPHERIC": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "NOAA": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "National Park": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "NATIONAL PARK": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "NATL PARK": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": true
+  },
+  "National Park Service": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "NATIONAL PARK SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "PARK SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US DEPT INTR NATL PARK SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US DEPT OF INTERIOR NATL PARK SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US DEPARTMENT OF INTERIOR NATL PARK SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US DEPT OF INTERIOR NATIONAL PARK SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US DEPARTMENT OF INTERIOR NATIONAL PARK SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "NPS": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "National Aeronautics AND Space Administration": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "NATIONAL AERONAUTICS AND SPACE ADMINISTRATION": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "NASA": {
+        "acronym": true,
+        "hard_match": true
+      },
+      "N A S, A": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Nature": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "NATURE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Nature Center": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "NATURE CENTER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Nature Conservancy": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "NATURE CONSERVANCY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Nazarene": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "NAZARENE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Neighborhood Association": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "NEIGHBORHOOD ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "NEIGHBORHOOD ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "NEIGHBORHOOD ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "OF Bethlehem": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "OF BETHLEHEM": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "OF GOD": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "OF GOD": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Office": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "OFFICE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Owners Association": {
+    "keyword_group": "owners_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "COUNCIL OF UNIT OWNERS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "COUNCIL UNIT OWNERS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "OWNERS ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "OWNERS ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "OWNERS ASSN": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PROPERTY OWNERS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PROP OWNERS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "LOT OWNERS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "UNIT OWNERS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Orthodox": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "ORTHODOX": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "PLUM Creek": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "PLUM CREEK": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Packaging": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "PACKAGING": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Maintenance Association": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "MAINT ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MAINTENANCE ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MAINTENANCE ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Master Association": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "MASTER ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MASTER ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "MASTER ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Paper CO": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "PAPER CO": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Paper Company": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "PAPER COMPANY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Parish": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "PARISH": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Participation": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "PARTICIPATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Partner": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "PARTNER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Pentecostal": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "PENTECOSTAL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Police Department": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "POLICE DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Property Owners Association": {
+    "keyword_group": "owners_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "PROPERTY OWNERS ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PROPERTY OWNERS ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PROPERTY OWNERS ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Port Authority": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "PORT AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PORTAUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Ports Authority": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "PORTS AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Potlatch": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "POTLATCH": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Presbyterian": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "PRESBYTERIAN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Product": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "PRODUCT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Properties": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "PROPERTIES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Public College": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "PUBLIC COLLEGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Public University": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "PUBLIC UNIVERSITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Public Library": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "PUBLIC LIBRARY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "REAL Estate": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "REAL ESTATE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "REV TR OF": {
+    "keyword_group": "trust",
+    "OWNCD": 45,
+    "search_terms": {
+      "REV TR OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "ROD GUN": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "ROD GUN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Rayonier": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "RAYONIER": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Realty": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "REALTY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Reformed Church": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "REFORMED CHURCH": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Revoc Trust": {
+    "keyword_group": "trust",
+    "OWNCD": 45,
+    "search_terms": {
+      "REVOC TRUST": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "REVOC TRUS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "REVOCABLE TRUST": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "REVOCABLE TRUS": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "REV TR OF": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "REV TR": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Revocable": {
+    "keyword_group": "trust",
+    "OWNCD": 45,
+    "search_terms": {
+      "REVOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "REVOCABLE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "SIMPLOT": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "JR SIMPLOT CO": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "JR SIMPLOT": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "SIMPLOT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": true
+  },
+  "SOIL Conservation": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "SOIL CONSERVATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "SON": {
+    "keyword_group": "family",
+    "OWNCD": 45,
+    "search_terms": {
+      "SON": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Sanitation": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "SANITATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Savings": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "SAVINGS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "School District": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "SCHOOL DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "SCHOOL DIST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Scouts": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "SCOUTS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Scouts OF America": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "SCOUTS OF AMERICA": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Public Service": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "PUBLIC SERVICE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PUBLIC SERVICE CO": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PUBLIC SERVICE COMPANY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PUBLIC SERVICE COMMISSION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Public Service District": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "PUBLIC SERVICE DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PUBLIC SERVICE DIST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Service": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "SERVICE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Sewer": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "SEWER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Society": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "SOCIETY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Specialties": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "SPECIALTIES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Spiritualist": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "SPIRITUALIST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Sportsmans Assoc": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "SPORTSMANS ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Sportsmans CLUB": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "SPORTSMANS CLUB": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State Agency": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE AGENCY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State Authority": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "STATE PARK": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State College": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE COLLEGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State Commission": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE COMMISSION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State DEPT": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE DEPT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State Department": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State Education": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE EDUCATION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State OF": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State School": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE SCHOOL": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "State University": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "STATE UNIVERSITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Storage": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "STORAGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Synagogues": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "SYNAGOGUES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "THE CITY OF": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "THE CITY OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "THE TOWN OF": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "THE TOWN OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "TOWN": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "TOWN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "TOWN OF": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "TOWN OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "TRUS": {
+    "keyword_group": "trust",
+    "OWNCD": 45,
+    "search_terms": {
+      "TRUS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Telephone": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "TELEPHONE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Temple": {
+    "keyword_group": "religious",
+    "OWNCD": 43,
+    "search_terms": {
+      "TEMPLE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Timberlands": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "TIMBERLANDS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Timbervest": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "TIMBERVEST": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Title": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "TITLE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Township": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "TOWNSHIP": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Townhome Association": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "TOWNHOME": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOME ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOME ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOME ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Townhouse Association": {
+    "keyword_group": "housing_association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "TOWNHOUSE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOUSES": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOUSE ASSOC": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOUSE ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOUSE ASSN": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "TOWNHOUSES ASSN": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Turnpike Authority": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "TURNPIKE AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Treasurer": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "TREASURER": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Trust": {
+    "keyword_group": "trust",
+    "OWNCD": 45,
+    "search_terms": {
+      "TRUST": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "LIFE ESTATE": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "LIFE ESTATES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Trust FOR Public LAND": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "TRUST FOR PUBLIC LAND": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "US GOVT": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "US GOVT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "US Marshals": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "US MARSHALS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Union": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "UNION": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "United States Department": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "UNITED STATES DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "US DEPT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "US DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "U.S. DEPT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "U.S. DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": true
+  },
+  "United States OF America": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "UNITED STATES OF AMERICA": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "UNITED STATES": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "USA": {
+        "acronym": true,
+        "hard_match": false
+      },
+      "US A": {
+        "acronym": true,
+        "hard_match": false
+      },
+      "U S A": {
+        "acronym": true,
+        "hard_match": false
+      },
+      "U.S.A": {
+        "acronym": true,
+        "hard_match": false
+      },
+      "U SA": {
+        "acronym": true,
+        "hard_match": false
+      }
+    },
+    "unique_owner": true
+  },
+  "United States Postal Service": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "UNITED STATES POSTAL SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US POSTAL SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U.S. POSTAL SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "POSTAL SERVICE": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "POSTAL": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "USPS": {
+        "acronym": true,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "United States Air Force Academy": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "UNITED STATES AIR FORCE ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US AIR FORCE ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U.S. AIR FORCE ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "AIR FORCE ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "FORCE AIR ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "United States Coast Guard Academy": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "UNITED STATES COAST GUARD ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US COAST GUARD ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U.S. COAST GUARD ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "COAST GUARD ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "United States Military Academy": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "UNITED STATES MILITARY ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US MILITARY ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U.S. MILITARY ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "MILITARY ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "WEST POINT": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "United States Naval Academy": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "UNITED STATES NAVAL ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "US NAVAL ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "U.S. NAVAL ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "NAVAL ACADEMY": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Unitedcredit": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "UNITEDCREDIT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "University": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "UNIVERSITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "University OF": {
+    "keyword_group": "state_government",
+    "OWNCD": 31,
+    "search_terms": {
+      "UNIVERSITY OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Water Authority": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "WATER AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Water Utility Authority": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "WATER UTILITY AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "PUBLIC UTILITY AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Water Sewer Authority": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "WATER SEWER AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WATER & SEWER AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WATER AND SEWER AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WATER SEWERAGE AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WATER & SEWERAGE AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WATER AND SEWERAGE AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WATER WASTEWATER AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "WATER AND WASTEWATER AUTHORITY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Utilities": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "UTILITIES": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Volunteer Department": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "VOLUNTEER DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "VOLUNTEER DEPT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Volunteer Fire": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "VOLUNTEER FIRE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Volunteer Fire Department": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "VOLUNTEER FIRE DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "VOLUNTEER FIRE DEPT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "VOLUNTARY FIRE DEPARTMENT": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "VOLUNTARY FIRE DEPT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Value": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "VALUE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Village": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "VILLAGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Village OF": {
+    "keyword_group": "local_government",
+    "OWNCD": 32,
+    "search_terms": {
+      "VILLAGE OF": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "WILD Lands": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "WILD LANDS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Water District": {
+    "keyword_group": "general_government",
+    "OWNCD": 0,
+    "search_terms": {
+      "WATER DISTRICT": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Watershed Trust": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "WATERSHED TRUST": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Weyerhaeuser": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "WEYERHAEUSER": {
+        "acronym": false,
+        "hard_match": true
+      },
+      "WEYCO": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "Wildlands": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "WILDLANDS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Wildlife Refuge": {
+    "keyword_group": "federal",
+    "OWNCD": 25,
+    "search_terms": {
+      "WILDLIFE REFUGE": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Wildlife Sanctuary": {
+    "keyword_group": "conservation_42",
+    "OWNCD": 42,
+    "search_terms": {
+      "WILDLIFE SANCTUARY": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Wireless": {
+    "keyword_group": "corporate",
+    "OWNCD": 41,
+    "search_terms": {
+      "WIRELESS": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  },
+  "Worldmark": {
+    "keyword_group": "corporate_known",
+    "OWNCD": 41,
+    "search_terms": {
+      "WORLDMARK": {
+        "acronym": false,
+        "hard_match": true
+      }
+    },
+    "unique_owner": true
+  },
+  "YMCA": {
+    "keyword_group": "association_43",
+    "OWNCD": 43,
+    "search_terms": {
+      "YMCA": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "YOUNG MENS CHRISTIAN ASSN": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "YOUNG MENS CHRISTIAN ASSOCIATION": {
+        "acronym": false,
+        "hard_match": false
+      },
+      "YWCA": {
+        "acronym": false,
+        "hard_match": false
+      }
+    },
+    "unique_owner": false
+  }
+}

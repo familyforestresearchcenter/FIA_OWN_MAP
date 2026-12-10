@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ownership-classifier"
+version = "0.1.0"
+description = "Portable ownership classification package for the refactored ownership pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "Metaphone>=0.6",
+  "ownership-shared>=0.1.0",
+]
+
+[project.optional-dependencies]
+training = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "scikit-learn>=1.4",
+]
+test = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+ownership-classifier = "ownership_classifier.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ownership_classifier*"]
+
+[tool.setuptools.package-data]
+ownership_classifier = ["package_data/*.csv", "package_data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

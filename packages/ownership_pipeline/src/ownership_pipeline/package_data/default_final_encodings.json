@@ -1,0 +1,3387 @@
+{
+  "reserved_codes": {
+    "0": "Reserved nodata/background code."
+  },
+  "final_encoded_codes": [
+    {
+      "raster_code": 1,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 2,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 3,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 4,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 5,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | Deciduous Forest",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 6,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | Evergreen Forest",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 7,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | Mixed Forest",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 8,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 9,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 10,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 11,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 12,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | Woody Wetlands",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 13,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "No spatial parcel coverage | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 14,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | TCC forest from shrub",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 15,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | TCC forest from grassland",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 16,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | TCC forest from hay",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 17,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | TCC forest from emergent",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 18,
+      "ownership_code": -98,
+      "ownership_name": "No spatial parcel coverage",
+      "ownership_source_derived_from": "no_spatial",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "No spatial parcel coverage | TCC forest from barren",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 19,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 20,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 21,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 22,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 23,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | Deciduous Forest",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 24,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | Evergreen Forest",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 25,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | Mixed Forest",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 26,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 27,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 28,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 29,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 30,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | Woody Wetlands",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 31,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Missing or incomplete ownership attributes | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 32,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | TCC forest from shrub",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 33,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | TCC forest from grassland",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 34,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | TCC forest from hay",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 35,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | TCC forest from emergent",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 36,
+      "ownership_code": -99,
+      "ownership_name": "Missing or incomplete ownership attributes",
+      "ownership_source_derived_from": "missing_or_incomplete_attributes",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Missing or incomplete ownership attributes | TCC forest from barren",
+      "curated_symbology_group": "Unknown Forest"
+    },
+    {
+      "raster_code": 37,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 38,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 39,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 40,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 41,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Deciduous Forest",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 42,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Evergreen Forest",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 43,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Mixed Forest",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 44,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 45,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 46,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 47,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 48,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Woody Wetlands",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 49,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 50,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from shrub",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 51,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from grassland",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 52,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from hay",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 53,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from emergent",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 54,
+      "ownership_code": 25,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from barren",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 55,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 56,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 57,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 58,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 59,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Deciduous Forest",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 60,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Evergreen Forest",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 61,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Mixed Forest",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 62,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 63,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 64,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 65,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 66,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | Woody Wetlands",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 67,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Federal | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 68,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from shrub",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 69,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from grassland",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 70,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from hay",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 71,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from emergent",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 72,
+      "ownership_code": 26,
+      "ownership_name": "Federal",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Federal | TCC forest from barren",
+      "curated_symbology_group": "Federal Forest"
+    },
+    {
+      "raster_code": 73,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "State | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 74,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "State | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 75,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "State | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 76,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "State | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 77,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "State | Deciduous Forest",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 78,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "State | Evergreen Forest",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 79,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "State | Mixed Forest",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 80,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "State | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 81,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "State | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 82,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "State | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 83,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "State | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 84,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "State | Woody Wetlands",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 85,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "State | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 86,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from shrub",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 87,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from grassland",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 88,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from hay",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 89,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from emergent",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 90,
+      "ownership_code": 31,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from barren",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 91,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "State | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 92,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "State | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 93,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "State | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 94,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "State | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 95,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "State | Deciduous Forest",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 96,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "State | Evergreen Forest",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 97,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "State | Mixed Forest",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 98,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "State | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 99,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "State | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 100,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "State | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 101,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "State | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 102,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "State | Woody Wetlands",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 103,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "State | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 104,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from shrub",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 105,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from grassland",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 106,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from hay",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 107,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from emergent",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 108,
+      "ownership_code": 13,
+      "ownership_name": "State",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "State | TCC forest from barren",
+      "curated_symbology_group": "State Forest"
+    },
+    {
+      "raster_code": 109,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 110,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 111,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 112,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 113,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Deciduous Forest",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 114,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Evergreen Forest",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 115,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Mixed Forest",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 116,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 117,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 118,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 119,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 120,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Woody Wetlands",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 121,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 122,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from shrub",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 123,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from grassland",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 124,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from hay",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 125,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from emergent",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 126,
+      "ownership_code": 32,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from barren",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 127,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 128,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 129,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 130,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 131,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Deciduous Forest",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 132,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Evergreen Forest",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 133,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Mixed Forest",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 134,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 135,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 136,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 137,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 138,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | Woody Wetlands",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 139,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Local government | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 140,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from shrub",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 141,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from grassland",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 142,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from hay",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 143,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from emergent",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 144,
+      "ownership_code": 23,
+      "ownership_name": "Local government",
+      "ownership_source_derived_from": "final_pad_overlay",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Local government | TCC forest from barren",
+      "curated_symbology_group": "Local Forest"
+    },
+    {
+      "raster_code": 145,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 146,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 147,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 148,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 149,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | Deciduous Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 150,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | Evergreen Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 151,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | Mixed Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 152,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 153,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 154,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 155,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 156,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | Woody Wetlands",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 157,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Corporate | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 158,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | TCC forest from shrub",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 159,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | TCC forest from grassland",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 160,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | TCC forest from hay",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 161,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | TCC forest from emergent",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 162,
+      "ownership_code": 41,
+      "ownership_name": "Corporate",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Corporate | TCC forest from barren",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 163,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 164,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 165,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 166,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 167,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | Deciduous Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 168,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | Evergreen Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 169,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | Mixed Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 170,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 171,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 172,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 173,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 174,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | Woody Wetlands",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 175,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Conservation organization | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 176,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | TCC forest from shrub",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 177,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | TCC forest from grassland",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 178,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | TCC forest from hay",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 179,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | TCC forest from emergent",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 180,
+      "ownership_code": 42,
+      "ownership_name": "Conservation organization",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Conservation organization | TCC forest from barren",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 181,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 182,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 183,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 184,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 185,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | Deciduous Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 186,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | Evergreen Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 187,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | Mixed Forest",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 188,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 189,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 190,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 191,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 192,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | Woody Wetlands",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 193,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Nonprofit or association | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 194,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | TCC forest from shrub",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 195,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | TCC forest from grassland",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 196,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | TCC forest from hay",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 197,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | TCC forest from emergent",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 198,
+      "ownership_code": 43,
+      "ownership_name": "Nonprofit or association",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Nonprofit or association | TCC forest from barren",
+      "curated_symbology_group": "Corporate Forest"
+    },
+    {
+      "raster_code": 199,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 200,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 201,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 202,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 203,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | Deciduous Forest",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 204,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | Evergreen Forest",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 205,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | Mixed Forest",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 206,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 207,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 208,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 209,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 210,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | Woody Wetlands",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 211,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Indigenous lands | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 212,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | TCC forest from shrub",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 213,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | TCC forest from grassland",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 214,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | TCC forest from hay",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 215,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | TCC forest from emergent",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 216,
+      "ownership_code": 44,
+      "ownership_name": "Indigenous lands",
+      "ownership_source_derived_from": "final_il_overlay",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Indigenous lands | TCC forest from barren",
+      "curated_symbology_group": "Tribal Forest"
+    },
+    {
+      "raster_code": 217,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "unknown",
+      "landcover_group_name": "Unknown or missing landcover",
+      "landcover_codes": [
+        0
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Unknown or missing landcover",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 218,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "open_water",
+      "landcover_group_name": "Open Water",
+      "landcover_codes": [
+        11
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Open Water",
+      "curated_symbology_group": "Water"
+    },
+    {
+      "raster_code": 219,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "developed",
+      "landcover_group_name": "Developed",
+      "landcover_codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Developed",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 220,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "barren_ice_sparse",
+      "landcover_group_name": "Barren / ice / sparse",
+      "landcover_codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Barren / ice / sparse",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 221,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "deciduous_forest",
+      "landcover_group_name": "Deciduous Forest",
+      "landcover_codes": [
+        41
+      ],
+      "is_forested": true,
+      "combination_name": "Family | Deciduous Forest",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 222,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "evergreen_forest",
+      "landcover_group_name": "Evergreen Forest",
+      "landcover_codes": [
+        42
+      ],
+      "is_forested": true,
+      "combination_name": "Family | Evergreen Forest",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 223,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "mixed_forest",
+      "landcover_group_name": "Mixed Forest",
+      "landcover_codes": [
+        43
+      ],
+      "is_forested": true,
+      "combination_name": "Family | Mixed Forest",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 224,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "shrub_scrub",
+      "landcover_group_name": "Shrub/Scrub",
+      "landcover_codes": [
+        52
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Shrub/Scrub",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 225,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "grassland",
+      "landcover_group_name": "Grassland/Herbaceous",
+      "landcover_codes": [
+        71
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Grassland/Herbaceous",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 226,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "pasture_hay",
+      "landcover_group_name": "Pasture/Hay",
+      "landcover_codes": [
+        81
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Pasture/Hay",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 227,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "crops",
+      "landcover_group_name": "Cultivated Crops",
+      "landcover_codes": [
+        82
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Cultivated Crops",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 228,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "woody_wetlands",
+      "landcover_group_name": "Woody Wetlands",
+      "landcover_codes": [
+        90
+      ],
+      "is_forested": true,
+      "combination_name": "Family | Woody Wetlands",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 229,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "emergent_herbaceous",
+      "landcover_group_name": "Emergent Herbaceous Wetlands",
+      "landcover_codes": [
+        95
+      ],
+      "is_forested": false,
+      "combination_name": "Family | Emergent Herbaceous Wetlands",
+      "curated_symbology_group": "Non Forest"
+    },
+    {
+      "raster_code": 230,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_shrub",
+      "landcover_group_name": "TCC forest from shrub",
+      "landcover_codes": [
+        101
+      ],
+      "is_forested": true,
+      "combination_name": "Family | TCC forest from shrub",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 231,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_grassland",
+      "landcover_group_name": "TCC forest from grassland",
+      "landcover_codes": [
+        102
+      ],
+      "is_forested": true,
+      "combination_name": "Family | TCC forest from grassland",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 232,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_hay",
+      "landcover_group_name": "TCC forest from hay",
+      "landcover_codes": [
+        103
+      ],
+      "is_forested": true,
+      "combination_name": "Family | TCC forest from hay",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 233,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_emergent",
+      "landcover_group_name": "TCC forest from emergent",
+      "landcover_codes": [
+        104
+      ],
+      "is_forested": true,
+      "combination_name": "Family | TCC forest from emergent",
+      "curated_symbology_group": "Family Forest"
+    },
+    {
+      "raster_code": 234,
+      "ownership_code": 45,
+      "ownership_name": "Family",
+      "ownership_source_derived_from": "classifier",
+      "landcover_group": "tcc_forest_from_barren",
+      "landcover_group_name": "TCC forest from barren",
+      "landcover_codes": [
+        105
+      ],
+      "is_forested": true,
+      "combination_name": "Family | TCC forest from barren",
+      "curated_symbology_group": "Family Forest"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ownership-huc-analysis"
+version = "0.1.0"
+description = "HUC-8 analysis tooling that extracts parcels per watershed, runs on pipeline outputs, and builds delivery packages. Not part of production."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "geopandas",
+  "pyogrio",
+  "ownership-pipeline>=0.1.0",
+  "ownership-shared>=0.1.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ownership_huc_analysis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

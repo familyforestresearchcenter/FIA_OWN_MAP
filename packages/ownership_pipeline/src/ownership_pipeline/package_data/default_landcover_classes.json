@@ -1,0 +1,366 @@
+{
+  "landcover_classes": [
+    {
+      "code": 0,
+      "name": "Unknown or missing landcover",
+      "source": "pipeline",
+      "final_encoding_group": "unknown",
+      "is_forested": false,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 11,
+      "name": "Open Water",
+      "source": "nlcd",
+      "final_encoding_group": "open_water",
+      "is_forested": false,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 12,
+      "name": "Perennial Ice/Snow",
+      "source": "nlcd",
+      "final_encoding_group": "barren_ice_sparse",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 21,
+      "name": "Developed, Open Space",
+      "source": "nlcd",
+      "final_encoding_group": "developed",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 22,
+      "name": "Developed, Low Intensity",
+      "source": "nlcd",
+      "final_encoding_group": "developed",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 23,
+      "name": "Developed, Medium Intensity",
+      "source": "nlcd",
+      "final_encoding_group": "developed",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 24,
+      "name": "Developed, High Intensity",
+      "source": "nlcd",
+      "final_encoding_group": "developed",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 31,
+      "name": "Barren Land",
+      "source": "nlcd",
+      "final_encoding_group": "barren_ice_sparse",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 41,
+      "name": "Deciduous Forest",
+      "source": "nlcd",
+      "final_encoding_group": "deciduous_forest",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 42,
+      "name": "Evergreen Forest",
+      "source": "nlcd",
+      "final_encoding_group": "evergreen_forest",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 43,
+      "name": "Mixed Forest",
+      "source": "nlcd",
+      "final_encoding_group": "mixed_forest",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 51,
+      "name": "Dwarf Scrub",
+      "source": "nlcd",
+      "final_encoding_group": "barren_ice_sparse",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 52,
+      "name": "Shrub/Scrub",
+      "source": "nlcd",
+      "final_encoding_group": "shrub_scrub",
+      "is_forested": false,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 71,
+      "name": "Grassland/Herbaceous",
+      "source": "nlcd",
+      "final_encoding_group": "grassland",
+      "is_forested": false,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 72,
+      "name": "Sedge/Herbaceous",
+      "source": "nlcd",
+      "final_encoding_group": "barren_ice_sparse",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 73,
+      "name": "Lichens",
+      "source": "nlcd",
+      "final_encoding_group": "barren_ice_sparse",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 74,
+      "name": "Moss",
+      "source": "nlcd",
+      "final_encoding_group": "barren_ice_sparse",
+      "is_forested": false,
+      "collapse_in_final_encoding": true
+    },
+    {
+      "code": 81,
+      "name": "Pasture/Hay",
+      "source": "nlcd",
+      "final_encoding_group": "pasture_hay",
+      "is_forested": false,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 82,
+      "name": "Cultivated Crops",
+      "source": "nlcd",
+      "final_encoding_group": "crops",
+      "is_forested": false,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 90,
+      "name": "Woody Wetlands",
+      "source": "nlcd",
+      "final_encoding_group": "woody_wetlands",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 95,
+      "name": "Emergent Herbaceous Wetlands",
+      "source": "nlcd",
+      "final_encoding_group": "emergent_herbaceous",
+      "is_forested": false,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 101,
+      "name": "TCC recoded forest from shrub",
+      "source": "tcc_recoded",
+      "final_encoding_group": "tcc_forest_from_shrub",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 102,
+      "name": "TCC recoded forest from grassland",
+      "source": "tcc_recoded",
+      "final_encoding_group": "tcc_forest_from_grassland",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 103,
+      "name": "TCC recoded forest from hay",
+      "source": "tcc_recoded",
+      "final_encoding_group": "tcc_forest_from_hay",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 104,
+      "name": "TCC recoded forest from emergent",
+      "source": "tcc_recoded",
+      "final_encoding_group": "tcc_forest_from_emergent",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    },
+    {
+      "code": 105,
+      "name": "TCC recoded forest from barren",
+      "source": "tcc_recoded",
+      "final_encoding_group": "tcc_forest_from_barren",
+      "is_forested": true,
+      "collapse_in_final_encoding": false
+    }
+  ],
+  "landcover_encoding_groups": [
+    {
+      "key": "unknown",
+      "name": "Unknown or missing landcover",
+      "codes": [
+        0
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "open_water",
+      "name": "Open Water",
+      "codes": [
+        11
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "developed",
+      "name": "Developed",
+      "codes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "barren_ice_sparse",
+      "name": "Barren / ice / sparse",
+      "codes": [
+        12,
+        31,
+        51,
+        72,
+        73,
+        74
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "deciduous_forest",
+      "name": "Deciduous Forest",
+      "codes": [
+        41
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "evergreen_forest",
+      "name": "Evergreen Forest",
+      "codes": [
+        42
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "mixed_forest",
+      "name": "Mixed Forest",
+      "codes": [
+        43
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "shrub_scrub",
+      "name": "Shrub/Scrub",
+      "codes": [
+        52
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "grassland",
+      "name": "Grassland/Herbaceous",
+      "codes": [
+        71
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "pasture_hay",
+      "name": "Pasture/Hay",
+      "codes": [
+        81
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "crops",
+      "name": "Cultivated Crops",
+      "codes": [
+        82
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "woody_wetlands",
+      "name": "Woody Wetlands",
+      "codes": [
+        90
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "emergent_herbaceous",
+      "name": "Emergent Herbaceous Wetlands",
+      "codes": [
+        95
+      ],
+      "is_forested": false
+    },
+    {
+      "key": "tcc_forest_from_shrub",
+      "name": "TCC forest from shrub",
+      "codes": [
+        101
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "tcc_forest_from_grassland",
+      "name": "TCC forest from grassland",
+      "codes": [
+        102
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "tcc_forest_from_hay",
+      "name": "TCC forest from hay",
+      "codes": [
+        103
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "tcc_forest_from_emergent",
+      "name": "TCC forest from emergent",
+      "codes": [
+        104
+      ],
+      "is_forested": true
+    },
+    {
+      "key": "tcc_forest_from_barren",
+      "name": "TCC forest from barren",
+      "codes": [
+        105
+      ],
+      "is_forested": true
+    }
+  ]
+}

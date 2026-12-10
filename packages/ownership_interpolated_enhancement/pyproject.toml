@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ownership-interpolated-enhancement"
+version = "0.1.0"
+description = "Collapsed forest class raster and interpolated enhancement stages built from the stitched encoded ownership raster."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "rasterio",
+  "ownership-pipeline>=0.1.0",
+  "ownership-shared>=0.1.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ownership_interpolated_enhancement*"]
+
+[tool.setuptools.package-data]
+ownership_interpolated_enhancement = ["package_data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

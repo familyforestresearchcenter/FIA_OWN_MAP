@@ -1,0 +1,202 @@
+from __future__ import annotations
+
+from ownership_shared.logging import (
+    DEBUG,
+    LogDefinition,
+    MetricNames,
+    StructuredLogger,
+    default_structured_logger as default_shared_structured_logger,
+    timing_details,
+)
+
+from .schemas.results import TRACE_EVENTS_PER_RESULT
+
+
+PACKAGE_NAME = "ownership_classifier"
+TRACE_EVENT_LIMIT = 25
+
+
+class LogDefinitions:
+    CLASSIFICATION_STARTED = LogDefinition(
+        "CLASSIFICATION_STARTED",
+        DEBUG,
+        "stage_start",
+        "Classification batch started.",
+    )
+    CLASSIFICATION_COMPLETED = LogDefinition(
+        "CLASSIFICATION_COMPLETED",
+        DEBUG,
+        "stage_complete",
+        "Classification batch completed.",
+    )
+    CLASSIFICATION_TRACE_CAPTURED = LogDefinition(
+        "CLASSIFICATION_TRACE_CAPTURED",
+        DEBUG,
+        "trace",
+        "Classification trace captured for a record.",
+    )
+    CLASSIFICATION_TIMING_CAPTURED = LogDefinition(
+        "CLASSIFICATION_TIMING_CAPTURED",
+        DEBUG,
+        "timing",
+        "Classification processing time captured.",
+    )
+    CLASSIFICATION_PROGRESS_CAPTURED = LogDefinition(
+        "CLASSIFICATION_PROGRESS_CAPTURED",
+        DEBUG,
+        "timing",
+        "Classification progress checkpoint captured.",
+    )
+
+
+def default_structured_logger(
+    *,
+    base_dir=None,
+    debug: bool | None = None,
+    debug_enabled: bool = False,
+    console_output: bool = True,
+    issue_registry_path=None,
+    fail_on_unknown_issue_code: bool = False,
+) -> StructuredLogger:
+    return default_shared_structured_logger(
+        log_name=PACKAGE_NAME,
+        base_dir=base_dir,
+        debug=debug,
+        debug_enabled=debug_enabled,
+        console_output=console_output,
+        issue_registry_path=issue_registry_path,
+        fail_on_unknown_issue_code=fail_on_unknown_issue_code,
+    )
+
+
+def log_batch_start(
+    logger: StructuredLogger,
+    *,
+    row_count: int,
+    chunk_size: int,
+    max_workers: int | None,
+) -> None:
+    logger.emit(
+        LogDefinitions.CLASSIFICATION_STARTED,
+        stage_name="classification",
+        source_package=PACKAGE_NAME,
+        details={
+            MetricNames.ROW_COUNT: row_count,
+            MetricNames.CHUNK_SIZE: chunk_size,
+            "requested_max_workers": max_workers,
+        },
+    )
+
+
+def log_batch_result(logger: StructuredLogger, batch_result, *, elapsed_seconds: float) -> None:
+    logger.metric(
+        "classification",
+        MetricNames.ROW_COUNT,
+        len(batch_result.results),
+        source_package=PACKAGE_NAME,
+    )
+    logger.metric(
+        "classification",
+        MetricNames.CLASS_DISTRIBUTION,
+        batch_result.class_counts,
+        source_package=PACKAGE_NAME,
+    )
+    logger.metric(
+        "classification",
+        MetricNames.WORKER_COUNT,
+        batch_result.worker_count,
+        source_package=PACKAGE_NAME,
+    )
+    logger.metric(
+        "classification",
+        MetricNames.CHUNK_SIZE,
+        batch_result.chunk_size,
+        source_package=PACKAGE_NAME,
+    )
+    logger.metric(
+        "classification",
+        MetricNames.USED_PARALLELISM,
+        batch_result.used_parallelism,
+        source_package=PACKAGE_NAME,
+    )
+    logger.metric(
+        "classification",
+        MetricNames.VALIDATION_WARNING_COUNT,
+        0,
+        source_package=PACKAGE_NAME,
+    )
+    logger.metric(
+        "classification",
+        MetricNames.TRACE_EVENT_COUNT,
+        len(batch_result.results) * TRACE_EVENTS_PER_RESULT,
+        source_package=PACKAGE_NAME,
+    )
+    if logger.settings.debug_enabled:
+        for result in batch_result.results[:TRACE_EVENT_LIMIT]:
+            logger.emit(
+                LogDefinitions.CLASSIFICATION_TRACE_CAPTURED,
+                stage_name="classification",
+                scope="record",
+                record_id=result.row.source_id,
+                source_package=PACKAGE_NAME,
+                details={
+                    "source_id": result.row.source_id,
+                    "final_class": result.reconciliation.final_class,
+                    "decision_source": result.reconciliation.source,
+                    "decision_reason": result.reconciliation.reason,
+                    "trace": list(result.trace),
+                },
+            )
+    logger.emit(
+        LogDefinitions.CLASSIFICATION_COMPLETED,
+        stage_name="classification",
+        source_package=PACKAGE_NAME,
+        details={
+            MetricNames.ROW_COUNT: len(batch_result.results),
+            MetricNames.WORKER_COUNT: batch_result.worker_count,
+        },
+    )
+    logger.emit(
+        LogDefinitions.CLASSIFICATION_TIMING_CAPTURED,
+        stage_name="classification",
+        source_package=PACKAGE_NAME,
+        details=timing_details(
+            elapsed_seconds=elapsed_seconds,
+            row_count=len(batch_result.results),
+            extra_details={
+                MetricNames.WORKER_COUNT: batch_result.worker_count,
+                MetricNames.CHUNK_SIZE: batch_result.chunk_size,
+                MetricNames.USED_PARALLELISM: batch_result.used_parallelism,
+            },
+        ),
+    )
+    logger.flush()
+
+
+def log_batch_progress(
+    logger: StructuredLogger,
+    *,
+    completed_chunks: int,
+    total_chunks: int,
+    completed_rows: int,
+    total_rows: int,
+    worker_count: int,
+    chunk_size: int,
+    elapsed_seconds: float,
+) -> None:
+    logger.emit(
+        LogDefinitions.CLASSIFICATION_PROGRESS_CAPTURED,
+        stage_name="classification",
+        source_package=PACKAGE_NAME,
+        details={
+            "completed_chunks": completed_chunks,
+            "total_chunks": total_chunks,
+            "completed_rows": completed_rows,
+            "total_rows": total_rows,
+            "worker_count": worker_count,
+            "chunk_size": chunk_size,
+            "elapsed_seconds": elapsed_seconds,
+            "progress_fraction": (completed_chunks / total_chunks) if total_chunks else 1.0,
+        },
+    )
+    logger.flush()

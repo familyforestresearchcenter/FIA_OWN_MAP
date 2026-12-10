@@ -1,0 +1,18 @@
+issue_code,issue_text,severity,resolution,is_fixed,notes
+IDW_STAGE_FAILED,IDW fill stage failed with an unexpected error,ERROR,Inspect error details and rerun after correcting the cause,false,Used when no more specific issue code applies.
+COLLAPSE_CLASS_MAP_INVALID,Final encoded code payload cannot be mapped to collapsed forest classes,ERROR,Review the encoding payload and collapsed_forest_classes.json before rerunning,false,Raised while building the lookup table.
+COLLAPSE_INPUT_INVALID,Collapse input raster does not satisfy the encoded raster contract,ERROR,Provide a single-band uint8 raster with nodata 0 and a distinct output path,false,Includes missing input and input equal to output.
+COLLAPSE_OUTPUT_EXISTS,Collapse output already exists,ERROR,Pass overwrite explicitly or choose another output path,false,Existing outputs are never replaced implicitly.
+COLLAPSE_UNMAPPED_VALUES,Input raster contains nonzero values with no collapsed class,ERROR,Update the encoding payload or investigate the source raster,false,Lists offending values and pixel counts.
+COLLAPSE_COUNT_MISMATCH,Collapsed output counts differ from input counts aggregated by class,ERROR,Treat the output as untrusted and investigate before reuse,false,Partial output is removed.
+COLLAPSE_NODATA_MISMATCH,Collapsed output nodata differs from input nodata,ERROR,Treat the output as untrusted and investigate before reuse,false,Partial output is removed.
+COLLAPSE_STAGE_FAILED,Collapse stage failed with an unexpected error,ERROR,Inspect error details and rerun after correcting the cause,false,Used when no more specific issue code applies.
+COLLAPSE_PARTIAL_OUTPUT_REMOVED,Incomplete collapse output was removed after a failure,WARN,No action required; rerun after resolving the failure,false,The final output path is only written after verification passes.
+GAP_SIZES_STAGE_FAILED,Unknown gap size measurement failed with an unexpected error,ERROR,Inspect error details and rerun after correcting the cause,false,Used when no more specific issue code applies.
+VALIDATION_STAGE_FAILED,Validation raster stage failed with an unexpected error,ERROR,Inspect error details and rerun after correcting the cause,false,Used when no more specific issue code applies.
+VALIDATION_INPUT_INVALID,"Collapsed raster, window, or size distribution does not satisfy the validation stage contract",ERROR,"Provide a single-band uint8 collapsed raster with nodata 0 and no class 11, an in-bounds window, and a valid size distribution",false,Includes missing input and input equal to an output.
+VALIDATION_PARAMETERS_INVALID,Validation stage parameters are out of range,ERROR,Correct the seed fraction patch area buffer or tile size and rerun,false,Raised before any output is written.
+VALIDATION_OUTPUT_EXISTS,Validation stage output already exists,ERROR,Pass overwrite explicitly or choose another output path,false,Existing outputs are never replaced implicitly.
+VALIDATION_INTEGRITY_FAILED,"Validation raster, truth raster, or manifest failed the post-write integrity check",ERROR,Treat the outputs as untrusted and investigate before reuse,false,Partial outputs are removed.
+VALIDATION_UNDERFILLED,Achieved held-out fraction is below the tolerated share of the target fraction,WARN,Inspect buffer and patch size limits or lower the target fraction; outputs remain valid,false,Outputs passed integrity checks; scores use the achieved fraction.
+VALIDATION_PARTIAL_OUTPUT_REMOVED,Incomplete validation output was removed after a failure,WARN,No action required; rerun after resolving the failure,false,Final output paths are only written after verification passes.

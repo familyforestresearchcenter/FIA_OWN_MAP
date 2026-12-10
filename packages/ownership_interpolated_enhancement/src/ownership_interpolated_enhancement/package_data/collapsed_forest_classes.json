@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "nodata_value": 0,
+  "classes": [
+    {"value": 1, "name": "Family Forest", "color": "#70A800"},
+    {"value": 2, "name": "Corporate Forest", "color": "#AAFF00"},
+    {"value": 3, "name": "Federal Forest", "color": "#730000"},
+    {"value": 4, "name": "State Forest", "color": "#FF0000"},
+    {"value": 5, "name": "Local Forest", "color": "#FFBEBE"},
+    {"value": 6, "name": "Tribal Forest", "color": "#73B2FF"},
+    {"value": 7, "name": "Unknown Forest (Missing Attributes)", "color": "#E600A9"},
+    {"value": 8, "name": "Unknown Forest (No Parcel Coverage)", "color": "#F2A6D8", "notes": "Proposed color: paler magenta distinct from class 7; user may change."},
+    {"value": 9, "name": "Non Forest", "color": "#FFFFFF"},
+    {"value": 10, "name": "Water", "color": "#828282"}
+  ]
+}

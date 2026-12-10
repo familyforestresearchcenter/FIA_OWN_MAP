@@ -1,0 +1,6 @@
+issue_code,issue_text,severity,resolution,is_fixed,notes
+HUC_OUTPUT_EXISTS,HUC output path already exists,ERROR,Remove or rename the existing HUC GDB or staging GDB or choose another output directory,false,Existing outputs are never overwritten.
+HUC_PARCEL_IDS_REPEAT_ACROSS_STATES,Parcel IDs repeat across state sources within one HUC,ERROR,Resolve the duplicate PRCLDMPID values between state sources before extracting the HUC,false,Logs the state and repeated ID count only.
+HUC_NO_PARCELS,No parcels intersect the HUC,ERROR,Confirm the HUC-8 code and state GDB coverage,false,No HUC GDB is published.
+HUC_INPUT_INVALID,HUC extraction input does not satisfy its contract,ERROR,Inspect the logged column names or row counts and correct the input,false,"Includes the attempted check only: counts, column names, or a fixed reason code; never owner names or addresses."
+HUC_STAGE_FAILED,HUC stage failed with an unexpected error,ERROR,Inspect error details and rerun after correcting the cause,false,Used when no more specific issue code applies; logs the exception type only.

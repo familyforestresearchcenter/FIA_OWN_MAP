@@ -1,0 +1,82 @@
+{
+  "ownership_classes": [
+    {
+      "code": -98,
+      "name": "No spatial parcel coverage",
+      "source_derived_from": "no_spatial",
+      "is_missing_data": true
+    },
+    {
+      "code": -99,
+      "name": "Missing or incomplete ownership attributes",
+      "source_derived_from": "missing_or_incomplete_attributes",
+      "is_missing_data": true
+    },
+    {
+      "code": 25,
+      "name": "Federal",
+      "source_derived_from": "classifier",
+      "is_missing_data": false
+    },
+    {
+      "code": 26,
+      "name": "Federal",
+      "source_derived_from": "final_pad_overlay",
+      "is_missing_data": false
+    },
+    {
+      "code": 31,
+      "name": "State",
+      "source_derived_from": "classifier",
+      "is_missing_data": false
+    },
+    {
+      "code": 13,
+      "name": "State",
+      "source_derived_from": "final_pad_overlay",
+      "is_missing_data": false
+    },
+    {
+      "code": 32,
+      "name": "Local government",
+      "source_derived_from": "classifier",
+      "is_missing_data": false
+    },
+    {
+      "code": 23,
+      "name": "Local government",
+      "source_derived_from": "final_pad_overlay",
+      "is_missing_data": false
+    },
+    {
+      "code": 41,
+      "name": "Corporate",
+      "source_derived_from": "classifier",
+      "is_missing_data": false
+    },
+    {
+      "code": 42,
+      "name": "Conservation organization",
+      "source_derived_from": "classifier",
+      "is_missing_data": false
+    },
+    {
+      "code": 43,
+      "name": "Nonprofit or association",
+      "source_derived_from": "classifier",
+      "is_missing_data": false
+    },
+    {
+      "code": 44,
+      "name": "Indigenous lands",
+      "source_derived_from": "final_il_overlay",
+      "is_missing_data": false
+    },
+    {
+      "code": 45,
+      "name": "Family",
+      "source_derived_from": "classifier",
+      "is_missing_data": false
+    }
+  ]
+}

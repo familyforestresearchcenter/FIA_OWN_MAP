@@ -1,0 +1,6 @@
+{
+  "schema_version": "1",
+  "classes": [
+    {"value": 11, "name": "Held-out (synthetic gap)", "color": "#FFFF00"}
+  ]
+}

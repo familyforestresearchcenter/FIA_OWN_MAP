@@ -1,0 +1,37 @@
+{
+  "name_cleaner": [
+    "CPT.",
+    "CAPTAIN",
+    "DR.",
+    "LT.",
+    "MISS",
+    "MR.",
+    "MRS.",
+    "MS.",
+    "PROF",
+    "PROFESSOR",
+    "REV. COACH",
+    "REVEREND",
+    "SGT.",
+    "SIR",
+    "SR.",
+    "TTEE"
+  ],
+  "biz_word_drop": [
+    "CO",
+    "HRS",
+    "INCORPORATED",
+    "INC",
+    "LIMITED LIABILITY COMPANY",
+    "LLC",
+    "L L C",
+    "LTD",
+    "LIMITED PARTNERSHIP",
+    "LP",
+    "L P",
+    "MGMT",
+    "MGT",
+    "OF",
+    "STE"
+  ]
+}

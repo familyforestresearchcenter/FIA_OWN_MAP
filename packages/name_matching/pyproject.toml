@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "name-matching"
+version = "0.1.0"
+description = "Standalone name matching tools for ownership workflows."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "Metaphone>=0.6",
+  "ownership-shared>=0.1.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["name_matching*"]
+
+[tool.setuptools.package-data]
+name_matching = ["package_data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "kind": "gap_size_distribution",
+  "source": "bundled_default",
+  "notes": "Coarse hand-built approximation of the pixel-weighted size distribution of merged unknown-forest (classes 7 and 8) gap components: about one third of unknown pixels sit in components of 10,000 px or more. Replace it by passing a file written by run_measure_gap_sizes.py.",
+  "bins": [
+    {"min_px": 1, "max_px": 3, "pixel_share": 0.03},
+    {"min_px": 3, "max_px": 10, "pixel_share": 0.05},
+    {"min_px": 10, "max_px": 32, "pixel_share": 0.07},
+    {"min_px": 32, "max_px": 100, "pixel_share": 0.09},
+    {"min_px": 100, "max_px": 316, "pixel_share": 0.10},
+    {"min_px": 316, "max_px": 1000, "pixel_share": 0.11},
+    {"min_px": 1000, "max_px": 3162, "pixel_share": 0.11},
+    {"min_px": 3162, "max_px": 10000, "pixel_share": 0.11},
+    {"min_px": 10000, "max_px": 31623, "pixel_share": 0.10},
+    {"min_px": 31623, "max_px": 100000, "pixel_share": 0.09},
+    {"min_px": 100000, "max_px": 316228, "pixel_share": 0.08},
+    {"min_px": 316228, "max_px": 1000000, "pixel_share": 0.06}
+  ]
+}

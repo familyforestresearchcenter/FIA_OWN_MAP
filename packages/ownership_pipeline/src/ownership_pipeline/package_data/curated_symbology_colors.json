@@ -1,0 +1,13 @@
+{
+  "curated_symbology_group": {
+    "Family Forest": "#70A800",
+    "Corporate Forest": "#AAFF00",
+    "Federal Forest": "#730000",
+    "State Forest": "#FF0000",
+    "Local Forest": "#FFBEBE",
+    "Tribal Forest": "#73B2FF",
+    "Unknown Forest": "#E600A9",
+    "Non Forest": "#FFFFFF",
+    "Water": "#828282"
+  }
+}
