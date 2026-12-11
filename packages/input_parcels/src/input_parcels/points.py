@@ -7,9 +7,9 @@ import geopandas as gpd
 import pandas as pd
 import pyogrio
 
-from ..logging import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
+from .logging import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
 from ownership_shared.schemas.parcel_columns import GEOMETRY_COL, PARCEL_ID_COL
-from ..helpers.geometry import unique_columns
+from .helpers.geometry import unique_columns
 
 DEFAULT_POINT_COLUMNS = (
     "OWN1", "OWN2", "MCAREOFNAM", "MHSNUMB", "MPREDIR", "MSTNAME", "MMODE",

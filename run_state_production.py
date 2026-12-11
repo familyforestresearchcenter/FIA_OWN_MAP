@@ -14,14 +14,14 @@ DATA_ROOT = REPO_ROOT / "data"
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
-    "ownership_input_preparation",
+    "input_parcels",
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 
-from ownership_input_preparation import (  # noqa: E402
+from input_parcels import (  # noqa: E402
     build_parcel_table,
     find_gdb_skip_ranges,
     load_prepared_gdb_manifest,

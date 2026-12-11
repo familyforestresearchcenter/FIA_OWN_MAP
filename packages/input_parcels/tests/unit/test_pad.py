@@ -5,7 +5,7 @@ from pathlib import Path
 import geopandas as gpd
 from shapely.geometry import Polygon
 
-from ownership_input_preparation.extract.pad import apply_pad_to_parcels, read_pad_footprint
+from input_parcels.pad import apply_pad_to_parcels, read_pad_footprint
 from ownership_shared import MetricNames, StructuredLogger
 
 

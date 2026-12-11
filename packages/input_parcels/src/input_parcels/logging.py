@@ -21,7 +21,7 @@ from ownership_shared.logging import (
 )
 
 
-PACKAGE_NAME = "ownership_input_preparation"
+PACKAGE_NAME = "input_parcels"
 
 log_step_timing = partial(log_shared_step_timing, source_package=PACKAGE_NAME)
 

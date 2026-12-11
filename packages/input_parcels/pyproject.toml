@@ -3,7 +3,7 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ownership-input-preparation"
+name = "input-parcels"
 version = "0.1.0"
 description = "Prepares raw state parcel inputs and assembles the parcel table the ownership algorithm consumes."
 readme = "README.md"
@@ -21,7 +21,7 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["ownership_input_preparation*"]
+include = ["input_parcels*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

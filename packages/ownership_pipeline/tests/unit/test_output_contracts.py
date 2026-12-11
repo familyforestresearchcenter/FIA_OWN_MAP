@@ -51,7 +51,7 @@ def _load_run_state_production_module():
 @pytest.mark.parametrize("valid", [False, True])
 def test_production_uses_verified_manifest_without_compiling_or_scanning(tmp_path: Path, monkeypatch, valid: bool) -> None:
     import pyogrio
-    from ownership_input_preparation import write_prepared_gdb_manifest
+    from input_parcels import write_prepared_gdb_manifest
     from ownership_pipeline.logging import LoggingSettings, StructuredLogger
 
     module = _load_run_state_production_module()
@@ -60,7 +60,7 @@ def test_production_uses_verified_manifest_without_compiling_or_scanning(tmp_pat
         gpd.GeoDataFrame({"PRCLDMPID": ["10001:0007"]}, geometry=[box(0, 0, 1, 1)], crs="EPSG:4269"),
         gdb, layer="parcels", driver="OpenFileGDB",
     )
-    from ownership_input_preparation import DEFAULT_POINT_COLUMNS
+    from input_parcels import DEFAULT_POINT_COLUMNS
     from shapely.geometry import Point
     pyogrio.write_dataframe(
         gpd.GeoDataFrame(

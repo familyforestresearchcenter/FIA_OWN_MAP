@@ -6,8 +6,8 @@ import pandas as pd
 from pandas.testing import assert_frame_equal
 from shapely.geometry import Point, Polygon
 
-from ownership_input_preparation import LoggingSettings, StructuredLogger, build_parcel_table
-from ownership_input_preparation.transform import parcels as preprocessing_module
+from input_parcels import LoggingSettings, StructuredLogger, build_parcel_table
+from input_parcels import assembly as preprocessing_module
 
 
 def test_build_parcel_table_runs_full_preparation(tmp_path: Path, monkeypatch) -> None:

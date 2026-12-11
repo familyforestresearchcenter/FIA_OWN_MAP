@@ -179,7 +179,7 @@ def local_archive(tmp_path: Path):
     if not module.SEVEN_ZIP.is_file():
         pytest.skip("7-Zip is required for archive integration coverage.")
     source = tmp_path / "source"
-    from ownership_input_preparation import DEFAULT_POINT_COLUMNS
+    from input_parcels import DEFAULT_POINT_COLUMNS
 
     for state, fips, apns in (("AL", "01001", ["0007", "0007"]), ("DE", "10001", ["0007", "UNK"])):
         directory = source / state

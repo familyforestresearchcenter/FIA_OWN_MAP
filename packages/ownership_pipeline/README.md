@@ -1,6 +1,6 @@
 # ownership-pipeline
 
-Pipeline orchestration: wraps prepared parcel tables in `OwnershipDataset`, runs classification, name matching, overrides, landcover distribution, final output and raster outputs. Input preparation lives in `ownership_input_preparation`.
+Pipeline orchestration: wraps prepared parcel tables in `OwnershipDataset`, runs classification, name matching, overrides, landcover distribution, final output and raster outputs. Input preparation lives in `input_parcels`.
 
 ## Working pattern
 
@@ -48,7 +48,7 @@ does not repeat compilation or readability scanning. Spatial preprocessing remai
 on AWS. The operator manages the instance lifecycle; runtime/reference deployment
 is separate. The legacy just-in-time relay is unchanged.
 
-State input preparation (GDB compile, validation, parcel table assembly) lives in `ownership_input_preparation`; see its README.
+State input preparation (GDB compile, validation, parcel table assembly) lives in `input_parcels`; see its README.
 
 Production state output is packaged as `outputs\<year>\<STATE>\<STATE>.zip`.
 

@@ -7,7 +7,7 @@ from time import perf_counter
 import geopandas as gpd
 import pandas as pd
 from name_matching import NameMatchColumns
-from ownership_input_preparation import build_parcel_table
+from input_parcels import build_parcel_table
 
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics, log_step_timing
 

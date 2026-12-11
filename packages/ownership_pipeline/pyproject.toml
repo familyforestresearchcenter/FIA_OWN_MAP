@@ -12,7 +12,7 @@ dependencies = [
   "ownership-classifier>=0.1.0",
   "name-matching>=0.1.0",
   "ownership-shared>=0.1.0",
-  "ownership-input-preparation>=0.1.0",
+  "input-parcels>=0.1.0",
   "pandas",
   "geopandas",
   "shapely>=2.0",

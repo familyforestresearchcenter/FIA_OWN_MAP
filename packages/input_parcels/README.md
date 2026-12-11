@@ -1,19 +1,22 @@
-# ownership-input-preparation
+# input-parcels
 
 Converts raw state parcel inputs into the parcel table the ownership pipeline consumes. It does not classify, match, or rasterize.
 
 ## Layout
 
-- `extract\` reads sources: `gdb.py` (state GDB compile, validation, skip-range scan, manifest), `parcels.py`, `points.py`, `counties.py`, `pad.py`, `tribal.py`.
-- `transform\parcels.py` builds the joined parcel table (`build_parcel_table`).
+Flat modules, one per capability:
+
+- `gdb.py` compiles and validates a state GDB (skip-range scan, manifest).
+- `parcels.py`, `points.py`, `counties.py`, `pad.py` and `tribal.py` read one source each and apply it to the parcel table.
+- `assembly.py` joins them into the parcel table (`build_parcel_table`).
 - `helpers\geometry.py` holds shared geometry utilities.
-- `logging.py` defines package-owned events; callers pass a `StructuredLogger`, and events flow upward with `source_package="ownership_input_preparation"`.
+- `logging.py` defines package-owned events; callers pass a `StructuredLogger`, and events flow upward with `source_package="input_parcels"`.
 
 Shared column names live in `ownership_shared.schemas.parcel_columns`. Dataset construction belongs to `ownership_pipeline`.
 
 ## State input preparation
 
-State input preparation is owned by `extract\gdb.py`.
+State input preparation is owned by `gdb.py`.
 `prepare_state_gdb` passes schema-valid state GDBs through unchanged or builds
 the same two-layer contract from loose county shapefiles. It uses county FIPS
 and parcel APN for missing join identifiers, preserves existing nonblank
