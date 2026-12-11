@@ -13,13 +13,13 @@ REPO_ROOT = Path(__file__).resolve().parent
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
-    "input_parcels",
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
     "configure_input_reference_data",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
+sys.path.insert(0, str(PACKAGES_ROOT / "input_parcels"))
 
 from configure_input_reference_data.helpers.reference_manifest import latest_reference_asset_path  # noqa: E402
 from input_parcels import build_parcel_table, prepare_state_gdb, read_state_boundaries  # noqa: E402

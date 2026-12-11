@@ -10,12 +10,12 @@ INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS")
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
-    "input_parcels",
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
+sys.path.insert(0, str(PACKAGES_ROOT / "input_parcels"))
 
 from input_parcels import read_state_boundaries  # noqa: E402
 from ownership_pipeline import (  # noqa: E402

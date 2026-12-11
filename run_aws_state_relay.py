@@ -20,8 +20,9 @@ INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS")
 SEVEN_ZIP = Path(r"C:\Program Files\7-Zip\7z.exe")
 SKIPPED_STATES = {"AK", "HI"}
 
-for package_name in ("ownership_pipeline", "input_parcels", "ownership_classifier", "name_matching", "ownership_shared"):
+for package_name in ("ownership_pipeline", "ownership_classifier", "name_matching", "ownership_shared"):
     sys.path.insert(0, str(REPO_ROOT / "packages" / package_name / "src"))
+sys.path.insert(0, str(REPO_ROOT / "packages" / "input_parcels"))
 
 from input_parcels import (  # noqa: E402
     find_gdb_skip_ranges, load_prepared_gdb_manifest, prepare_state_gdb, prepared_input_provenance,

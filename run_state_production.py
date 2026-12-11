@@ -14,12 +14,12 @@ DATA_ROOT = REPO_ROOT / "data"
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
-    "input_parcels",
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
+sys.path.insert(0, str(PACKAGES_ROOT / "input_parcels"))
 
 from input_parcels import (  # noqa: E402
     build_parcel_table,
