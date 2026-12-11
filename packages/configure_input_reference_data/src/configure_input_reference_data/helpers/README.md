@@ -7,6 +7,8 @@ Shared plumbing for `extract` and `transform`. Nothing here is dataset-specific.
 | `models.py` | Frozen dataclasses `ResolvedAsset` and `ReferenceBundle` (a year plus its assets) |
 | `resolve.py` | `resolve_reference_bundle(year)` combines the `extract` modules into one bundle; rejects years outside `1985-2025` |
 | `downloader.py` | `download_reference_bundle(bundle, output_root, overwrite=, dry_run=)` stages each asset and writes `reference_manifest.json` |
+| `zip_archive.py` | `open_zip(path)` opens a zip, raising a clear `ValueError` when a download was really an HTML page |
+| `manual_download.py` | `wait_for_browser_download(asset)` for `manual_download` assets (PAD-US 2022–2025): opens the captcha page, waits for the zip in `~\Downloads`, and the downloader then validates and moves it into place. Non-interactive runs fail with the URL and expected path |
 | `reference_manifest.py` | Manifest lookups for the transforms and runners, and the repo-root path constants |
 | `fetch.py` | `fetch_json`, `fetch_text` and the `USER_AGENT` string |
 | `logging.py` | `PACKAGE_NAME`, `LogDefinitions` and `default_structured_logger` |
@@ -35,3 +37,5 @@ Tests override `REFERENCE_DOWNLOAD_ROOT` with `monkeypatch.setattr`.
 ## Logging
 
 `PACKAGE_NAME` is `configure_input_reference_data`. Each stage (bundle, NLCD, TCC, PAD, download) has started, completed, failed and timing definitions. Debug events are off by default and the CLI enables them.
+
+`logged_stage(logger, stage_name, events, details)` is a context manager that emits those events for a stage: started on entry, completed and timing on success (the body sets `stage.row_count` and `stage.details`), or failed on any exception, which is re-raised. `StageEvents` groups a stage's four definitions (`NLCD_EVENTS`, `TCC_EVENTS` and `PAD_EVENTS` so far; the other stages still emit by hand until their modules are simplified).

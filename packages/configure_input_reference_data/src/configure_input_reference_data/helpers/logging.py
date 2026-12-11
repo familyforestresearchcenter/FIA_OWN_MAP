@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+from contextlib import contextmanager
+from time import perf_counter
+from typing import Iterator, NamedTuple
+
 from ownership_shared.logging import (
     DEBUG,
     ERROR,
     LogDefinition,
     StructuredLogger,
     default_structured_logger as default_shared_structured_logger,
+    timing_details,
 )
 
 
@@ -133,6 +138,82 @@ class LogDefinitions:
         "timing",
         "Reference bundle download timing captured.",
     )
+
+
+class StageEvents(NamedTuple):
+    started: LogDefinition
+    completed: LogDefinition
+    failed: LogDefinition
+    timing: LogDefinition
+
+
+NLCD_EVENTS = StageEvents(
+    LogDefinitions.NLCD_RESOLUTION_STARTED,
+    LogDefinitions.NLCD_RESOLUTION_COMPLETED,
+    LogDefinitions.NLCD_RESOLUTION_FAILED,
+    LogDefinitions.NLCD_TIMING_CAPTURED,
+)
+
+TCC_EVENTS = StageEvents(
+    LogDefinitions.TCC_RESOLUTION_STARTED,
+    LogDefinitions.TCC_RESOLUTION_COMPLETED,
+    LogDefinitions.TCC_RESOLUTION_FAILED,
+    LogDefinitions.TCC_TIMING_CAPTURED,
+)
+
+PAD_EVENTS = StageEvents(
+    LogDefinitions.PAD_RESOLUTION_STARTED,
+    LogDefinitions.PAD_RESOLUTION_COMPLETED,
+    LogDefinitions.PAD_RESOLUTION_FAILED,
+    LogDefinitions.PAD_TIMING_CAPTURED,
+)
+
+
+class StageResult:
+    """Completion details a stage fills in while it runs."""
+
+    def __init__(self) -> None:
+        self.row_count: int | None = None
+        self.details: dict = {}
+
+
+@contextmanager
+def logged_stage(logger, stage_name: str, events: StageEvents, details: dict) -> Iterator[StageResult]:
+    """Emit started, then completed and timing on success or failed on any exception (which is re-raised)."""
+    started_at = perf_counter()
+    result = StageResult()
+    if logger is not None:
+        logger.emit(events.started, stage_name=stage_name, source_package=PACKAGE_NAME, details=details)
+    try:
+        yield result
+    except Exception as error:
+        if logger is not None:
+            logger.emit(
+                events.failed,
+                stage_name=stage_name,
+                source_package=PACKAGE_NAME,
+                details={**details, "error_type": type(error).__name__, "error": str(error)},
+            )
+            logger.flush()
+        raise
+    if logger is not None:
+        logger.emit(
+            events.completed,
+            stage_name=stage_name,
+            source_package=PACKAGE_NAME,
+            details={**details, **result.details},
+        )
+        logger.emit(
+            events.timing,
+            stage_name=stage_name,
+            source_package=PACKAGE_NAME,
+            details=timing_details(
+                elapsed_seconds=perf_counter() - started_at,
+                row_count=result.row_count,
+                extra_details=details,
+            ),
+        )
+        logger.flush()
 
 
 def default_structured_logger(

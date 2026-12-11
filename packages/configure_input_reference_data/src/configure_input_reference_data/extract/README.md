@@ -6,7 +6,7 @@ Decides which public file to fetch for a year. Each module returns `ResolvedAsse
 |---|---|---|---|
 | `nlcd.py` | `resolve_nlcd(year, json_fetcher=, logger=)` | `nlcd_land_cover`, `nlcd_confidence` | MRLC `/view/facetjs` feed and bundle paths |
 | `tcc.py` | `resolve_tcc(year, text_fetcher=, logger=)` | `tcc_primary`, `tcc_standard_error` | Forest Service TCC download page |
-| `pad.py` | `resolve_pad(year, logger=)` | `pad_us` | ScienceBase `catalog/file/get/<item_id>?name=<file>` |
+| `pad.py` | `resolve_pad(year, logger=)` | `pad_us` | ScienceBase `catalog/file/get/<item_id>?name=<file>` for PAD-US 1.4–2.1; PAD-US 3.0+ (2022–2025) sit behind a captcha, so the asset is `manual_download` |
 | `tribal.py` | `resolve_tribal()` | `tribal_lands` | BIA AIAN-LAR feature service (GeoJSON) |
 
 ## Behavior

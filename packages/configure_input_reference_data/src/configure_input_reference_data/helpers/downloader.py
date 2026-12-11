@@ -11,6 +11,7 @@ from typing import Callable
 
 from .fetch import USER_AGENT
 from .logging import LogDefinitions, PACKAGE_NAME
+from .manual_download import wait_for_browser_download
 from .models import ReferenceBundle, ResolvedAsset
 from ownership_shared.logging import timing_details
 
@@ -87,6 +88,12 @@ def download_reference_bundle(
 
 
 def _download_asset(asset: ResolvedAsset, destination: Path) -> int:
+    if asset.manual_download:
+        saved = wait_for_browser_download(asset)
+        _validate_staged_asset(asset, saved)
+        shutil.move(saved, destination)
+        return destination.stat().st_size
+
     request = urllib.request.Request(asset.url, headers={"User-Agent": USER_AGENT})
     temporary_path = destination.with_name(f"{destination.name}.part")
 

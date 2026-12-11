@@ -76,7 +76,8 @@ def test_resolve_reference_bundle_uses_yeared_sources() -> None:
     assert pad.source_version == "PAD-US 4.0"
     assert pad.requested_year == 2024
     assert pad.source_url.endswith("652ef930d34edd15305a9b03")
-    assert pad.url == "https://www.sciencebase.gov/catalog/file/get/652ef930d34edd15305a9b03?name=PADUS4_0Geodatabase.zip"
+    assert pad.url == "https://www.sciencebase.gov/catalog/item/652ef930d34edd15305a9b03"
+    assert pad.manual_download is True
 
 
 def test_resolve_reference_bundle_rejects_unsupported_year() -> None:
@@ -102,7 +103,8 @@ def test_pad_uses_expected_release_by_year() -> None:
         asset = resolve_pad(year)
         assert asset.source_version == version
         assert asset.filename == filename
-        assert asset.url.endswith(f"?name={filename}")
+        assert asset.manual_download is (year >= 2022)
+        assert asset.url.endswith(f"?name={filename}") is (year < 2022)
 
 
 def test_resolve_reference_bundle_rejects_undownloadable_pad_window() -> None:
@@ -239,3 +241,12 @@ def test_resolve_pad_emits_structured_issue_on_failure(tmp_path) -> None:
         raise AssertionError("Expected PAD resolution failure.")
 
     assert [event["issue_code"] for event in logger.issues["stage"]] == ["PAD_RESOLUTION_FAILED"]
+
+
+def test_resolve_pad_rejects_year_without_a_release_window() -> None:
+    try:
+        resolve_pad(2008)
+    except ValueError as exc:
+        assert str(exc) == "No PAD release window is configured for 2008."
+    else:
+        raise AssertionError("Expected PAD resolution failure.")

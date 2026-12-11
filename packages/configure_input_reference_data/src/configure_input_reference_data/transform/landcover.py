@@ -1,14 +1,15 @@
 from __future__ import annotations
 
 import argparse
-import zipfile
 from pathlib import Path
 
+import numpy as np
 import rasterio
 from rasterio.enums import Resampling
 from rasterio.vrt import WarpedVRT
 
 from ..helpers.reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
+from ..helpers.zip_archive import open_zip
 
 
 TCC_THRESHOLD = 10
@@ -30,17 +31,21 @@ def parse_args() -> argparse.Namespace:
 
 
 def _tif_in_zip(zip_path: Path) -> str:
-    try:
-        with zipfile.ZipFile(zip_path) as archive:
-            tif_members = [name for name in archive.namelist() if name.lower().endswith(".tif")]
-    except zipfile.BadZipFile as error:
-        raise ValueError(
-            f"{zip_path.name} is not a readable zip archive. "
-            "The reference download may have returned an HTML page instead of the dataset."
-        ) from error
+    with open_zip(zip_path) as archive:
+        tif_members = [name for name in archive.namelist() if name.lower().endswith(".tif")]
     if len(tif_members) != 1:
         raise ValueError(f"Expected exactly one TIFF in {zip_path.name}, found {len(tif_members)}.")
     return f"zip://{zip_path.resolve()}!{tif_members[0]}"
+
+
+def recode_block(nlcd_block: np.ndarray, tcc_block: np.ndarray, tcc_nodata: float | None) -> np.ndarray:
+    """Recode NLCD classes to their forest codes where tree canopy cover is at least TCC_THRESHOLD."""
+    excluded = TCC_EXCLUDED_VALUES if tcc_nodata is None else TCC_EXCLUDED_VALUES | {tcc_nodata}
+    canopy_mask = (tcc_block >= TCC_THRESHOLD) & ~np.isin(tcc_block, list(excluded))
+    out_block = nlcd_block.copy()
+    for source_code, target_code in RECODE_MAP.items():
+        out_block[canopy_mask & (nlcd_block == source_code)] = target_code
+    return out_block
 
 
 def _default_output_path(year: int) -> Path:
@@ -81,17 +86,11 @@ def main() -> int:
             ) as tcc_vrt:
                 with rasterio.open(output_path, "w", **profile) as destination:
                     for _, window in nlcd_src.block_windows(1):
-                        nlcd_block = nlcd_src.read(1, window=window)
-                        tcc_block = tcc_vrt.read(1, window=window)
-                        out_block = nlcd_block.copy()
-                        canopy_mask = tcc_block >= TCC_THRESHOLD
-                        for excluded_value in TCC_EXCLUDED_VALUES:
-                            canopy_mask &= tcc_block != excluded_value
-                        if tcc_src.nodata is not None:
-                            canopy_mask &= tcc_block != tcc_src.nodata
-                        for source_code, target_code in RECODE_MAP.items():
-                            out_block[canopy_mask & (nlcd_block == source_code)] = target_code
-                        destination.write(out_block, 1, window=window)
+                        destination.write(
+                            recode_block(nlcd_src.read(1, window=window), tcc_vrt.read(1, window=window), tcc_src.nodata),
+                            1,
+                            window=window,
+                        )
 
     print(output_path)
     return 0

@@ -2,18 +2,22 @@ from __future__ import annotations
 
 import re
 from pathlib import PureWindowsPath
-from time import perf_counter
 from typing import Callable
 
 from ..helpers.fetch import fetch_text
-from ..helpers.logging import LogDefinitions, PACKAGE_NAME
+from ..helpers.logging import TCC_EVENTS, logged_stage
 from ..helpers.models import ResolvedAsset
-from ownership_shared.logging import timing_details
 
 
 SOURCE_URL = "https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/"
 
 TextFetcher = Callable[[str], str]
+
+# (dataset_key, filename prefix on the download page, description, folder under tcc\)
+_PRODUCTS = (
+    ("tcc_primary", "nlcd_tcc_conus", "Forest Service NLCD TCC primary raster zip bundle", "primary"),
+    ("tcc_standard_error", "science_tcc_conus", "Forest Service Science TCC bundle with standard error", "standard_error"),
+)
 
 
 def resolve_tcc(
@@ -22,77 +26,35 @@ def resolve_tcc(
     text_fetcher: TextFetcher = fetch_text,
     logger=None,
 ) -> tuple[ResolvedAsset, ResolvedAsset]:
-    started_at = perf_counter()
-    if logger is not None:
-        logger.emit(
-            LogDefinitions.TCC_RESOLUTION_STARTED,
-            stage_name="tcc",
-            source_package=PACKAGE_NAME,
-            details={"year": year},
-        )
-    try:
+    with logged_stage(logger, "tcc", TCC_EVENTS, {"year": year}) as stage:
         urls = re.findall(r'<option value="([^"]+)"', text_fetcher(SOURCE_URL), flags=re.IGNORECASE)
-        primary_url = next((url for url in urls if f"nlcd_tcc_conus_{year}_".lower() in url.lower()), None)
-        standard_error_url = next((url for url in urls if f"science_tcc_conus_{year}_".lower() in url.lower()), None)
-        if primary_url is None:
-            raise ValueError(f"Could not resolve TCC URL containing 'nlcd_tcc_conus_{year}_'.")
-        if standard_error_url is None:
-            raise ValueError(f"Could not resolve TCC URL containing 'science_tcc_conus_{year}_'.")
-    except ValueError as error:
-        if logger is not None:
-            logger.emit(
-                LogDefinitions.TCC_RESOLUTION_FAILED,
-                stage_name="tcc",
-                source_package=PACKAGE_NAME,
-                details={"year": year, "error_type": type(error).__name__, "error": str(error)},
-            )
-            logger.flush()
-        raise
-    primary_name = primary_url.rsplit("/", 1)[-1]
-    standard_error_name = standard_error_url.rsplit("/", 1)[-1]
-
-    assets = (
-        ResolvedAsset(
-            dataset_key="tcc_primary",
-            category="tcc",
-            description="Forest Service NLCD TCC primary raster zip bundle",
-            requested_year=year,
-            source_version=primary_name.removesuffix("_wgs84.zip").rsplit("_", 1)[-1],
-            filename=primary_name,
-            url=primary_url,
-            source_url=SOURCE_URL,
-            relative_path=str(PureWindowsPath("tcc", "primary", primary_name)),
-            file_format="zip",
-        ),
-        ResolvedAsset(
-            dataset_key="tcc_standard_error",
-            category="tcc",
-            description="Forest Service Science TCC bundle with standard error",
-            requested_year=year,
-            source_version=standard_error_name.removesuffix("_wgs84.zip").rsplit("_", 1)[-1],
-            filename=standard_error_name,
-            url=standard_error_url,
-            source_url=SOURCE_URL,
-            relative_path=str(PureWindowsPath("tcc", "standard_error", standard_error_name)),
-            file_format="zip",
-        ),
-    )
-    if logger is not None:
-        logger.emit(
-            LogDefinitions.TCC_RESOLUTION_COMPLETED,
-            stage_name="tcc",
-            source_package=PACKAGE_NAME,
-            details={"year": year, "asset_count": 2, "filenames": [asset.filename for asset in assets]},
+        assets = tuple(
+            _asset(_find_url(urls, f"{prefix}_{year}_"), year, key, description, folder)
+            for key, prefix, description, folder in _PRODUCTS
         )
-        logger.emit(
-            LogDefinitions.TCC_TIMING_CAPTURED,
-            stage_name="tcc",
-            source_package=PACKAGE_NAME,
-            details=timing_details(
-                elapsed_seconds=perf_counter() - started_at,
-                row_count=2,
-                extra_details={"year": year, "asset_count": 2},
-            ),
-        )
-        logger.flush()
+        stage.row_count = len(assets)
+        stage.details = {"asset_count": len(assets), "filenames": [asset.filename for asset in assets]}
     return assets
+
+
+def _find_url(urls: list[str], fragment: str) -> str:
+    for url in urls:
+        if fragment in url.lower():
+            return url
+    raise ValueError(f"Could not resolve TCC URL containing '{fragment}'.")
+
+
+def _asset(url: str, year: int, key: str, description: str, folder: str) -> ResolvedAsset:
+    filename = url.rsplit("/", 1)[-1]
+    return ResolvedAsset(
+        dataset_key=key,
+        category="tcc",
+        description=description,
+        requested_year=year,
+        source_version=filename.removesuffix("_wgs84.zip").rsplit("_", 1)[-1],
+        filename=filename,
+        url=url,
+        source_url=SOURCE_URL,
+        relative_path=str(PureWindowsPath("tcc", folder, filename)),
+        file_format="zip",
+    )

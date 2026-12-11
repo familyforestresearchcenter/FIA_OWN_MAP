@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import argparse
 import tempfile
-import zipfile
 from pathlib import Path
 
 import geopandas as gpd
+import numpy as np
+import pandas as pd
 
 from ..helpers.reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
+from ..helpers.zip_archive import open_zip
 
 
 OUTPUT_PATH = REPO_ROOT / "data" / "pad_public_fs_overlay.shp"
@@ -36,20 +38,30 @@ def _clear_shapefile(output_path: Path) -> None:
             sidecar.unlink()
 
 
+def _matches(values: pd.Series, code: str, name: str) -> pd.Series:
+    return values.eq(code) | values.str.contains(name)
+
+
+def classify_owner(own_type: pd.Series, mang_name: pd.Series) -> pd.Series:
+    """Return the INC_Field code (25 federal, 31 state, 32 local) per feature, or 0 when not public land."""
+    own = own_type.fillna("").str.strip().str.upper()
+    mang = mang_name.fillna("").str.strip().str.upper()
+    # Designation boundaries count as Federal only when the Forest Service manages them.
+    forest_service_designation = _matches(own, "DESG", "DESIGNATION") & _matches(mang, "USFS", "FOREST SERVICE")
+    codes = np.select(
+        [_matches(own, "FED", "FEDERAL") | forest_service_designation, _matches(own, "STAT", "STATE"), _matches(own, "LOC", "LOCAL")],
+        [25, 31, 32],
+        default=0,
+    )
+    return pd.Series(codes, index=own_type.index, dtype="int16")
+
+
 def main() -> int:
     args = parse_args()
     year = resolve_reference_year(args.year)
     pad_zip_path = reference_asset_path(year, "pad_us")
 
-    try:
-        archive = zipfile.ZipFile(pad_zip_path)
-    except zipfile.BadZipFile as error:
-        raise ValueError(
-            f"{pad_zip_path.name} is not a readable zip archive. "
-            "The reference download may have returned an HTML page instead of the dataset."
-        ) from error
-
-    with archive, tempfile.TemporaryDirectory() as temp_dir:
+    with open_zip(pad_zip_path) as archive, tempfile.TemporaryDirectory() as temp_dir:
         archive.extractall(temp_dir)
         gdb_paths = list(Path(temp_dir).rglob("*.gdb"))
         if len(gdb_paths) != 1:
@@ -57,21 +69,10 @@ def main() -> int:
         layer_name = _resolve_layer_name(gdb_paths[0])
         table = gpd.read_file(gdb_paths[0], layer=layer_name, columns=["Own_Type", "Mang_Name"])
 
-    own_type = table["Own_Type"].fillna("").str.strip().str.upper()
-    mang_name = table["Mang_Name"].fillna("").str.strip().str.upper()
-    table["INC_Field"] = None
-    # Designation boundaries count as Federal only when the Forest Service manages them.
-    designation_forest_service = (
-        (own_type.eq("DESG") | own_type.str.contains("DESIGNATION"))
-        & (mang_name.eq("USFS") | mang_name.str.contains("FOREST SERVICE"))
-    )
-    table.loc[own_type.eq("FED") | own_type.str.contains("FEDERAL") | designation_forest_service, "INC_Field"] = 25
-    table.loc[table["INC_Field"].isna() & (own_type.eq("STAT") | own_type.str.contains("STATE")), "INC_Field"] = 31
-    table.loc[table["INC_Field"].isna() & (own_type.eq("LOC") | own_type.str.contains("LOCAL")), "INC_Field"] = 32
-    table = table.loc[table["INC_Field"].notna(), ["INC_Field", "geometry"]].copy()
+    table["INC_Field"] = classify_owner(table["Own_Type"], table["Mang_Name"])
+    table = table.loc[table["INC_Field"] > 0, ["INC_Field", "geometry"]]
     if table.empty:
         raise ValueError(f"No qualifying public-land or Forest Service features were found in {pad_zip_path.name}.")
-    table["INC_Field"] = table["INC_Field"].astype("int16")
 
     args.output_path.parent.mkdir(parents=True, exist_ok=True)
     _clear_shapefile(args.output_path)

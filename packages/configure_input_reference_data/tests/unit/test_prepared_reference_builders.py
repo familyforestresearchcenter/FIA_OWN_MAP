@@ -104,3 +104,24 @@ def test_pad_builder_handles_source_codes_names_and_empty_results(tmp_path: Path
     assert expected == actual["INC_Field"].tolist()
     expected = [index for index, row in enumerate(rows) if row[3] is not None]
     assert expected == actual.geometry.bounds["minx"].tolist()
+
+
+def test_classify_owner_maps_codes_names_and_forest_service_designations() -> None:
+    import pandas as pd
+
+    own_type = pd.Series([" fed ", "State", "LOC", "DESG", "DESG", "PVT", None])
+    mang_name = pd.Series(["", "", "", "USFS", "FWS", "", ""])
+
+    actual = pad.classify_owner(own_type, mang_name).tolist()
+
+    assert [25, 31, 32, 25, 0, 0, 0] == actual
+
+
+def test_recode_block_requires_canopy_threshold_and_skips_excluded_and_nodata() -> None:
+    nlcd_block = np.array([[52, 52, 52, 52], [71, 81, 95, 31]], dtype="uint8")
+    tcc_block = np.array([[10, 9, 254, 200], [50, 50, 50, 50]], dtype="uint8")
+
+    actual = landcover.recode_block(nlcd_block, tcc_block, tcc_nodata=200)
+
+    expected = np.array([[101, 52, 52, 52], [102, 103, 104, 105]], dtype="uint8")
+    np.testing.assert_array_equal(expected, actual)

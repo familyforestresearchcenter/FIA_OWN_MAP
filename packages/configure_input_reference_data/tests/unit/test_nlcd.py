@@ -58,3 +58,23 @@ def test_resolve_nlcd_emits_structured_issue_on_failure(tmp_path) -> None:
         raise AssertionError("Expected NLCD resolution failure.")
 
     assert [event["issue_code"] for event in logger.issues["stage"]] == ["NLCD_RESOLUTION_FAILED"]
+
+
+def test_resolve_nlcd_fails_when_confidence_record_is_missing() -> None:
+    records = [
+        {
+            "field_year": "2024",
+            "field_region": "CONUS",
+            "project": "Annual NLCD",
+            "product": "Land Cover",
+            "product_url": "/data/type/land-cover",
+            "field_download": "/downloads/Annual_NLCD_LndCov_2024_CU_C1V2.zip",
+        },
+    ]
+
+    try:
+        resolve_nlcd(2024, json_fetcher=lambda url: records)
+    except ValueError as exc:
+        assert str(exc) == "Could not resolve NLCD assets for 2024."
+    else:
+        raise AssertionError("Expected NLCD resolution failure.")

@@ -16,6 +16,7 @@ class ResolvedAsset:
     relative_path: str
     file_format: str
     notes: tuple[str, ...] = ()
+    manual_download: bool = False
 
 
 @dataclass(frozen=True, slots=True)
