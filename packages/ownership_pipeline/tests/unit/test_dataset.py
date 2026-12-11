@@ -17,7 +17,7 @@ from ownership_classifier.schemas.results import (
     HardGateResult,
     LinearModelInferenceResult,
 )
-from ownership_pipeline.encoding_resources import encoding_dictionary_payload
+from ownership_shared.encodings import encoding_dictionary_payload
 
 
 def test_ownership_dataset_from_csv_keeps_only_requested_columns(tmp_path: Path) -> None:
@@ -236,7 +236,7 @@ def test_build_final_output_table_rejects_unknown_state_prefix(final_output_sour
 
 
 def test_state_fips_mapping_is_unique_and_well_formed() -> None:
-    from ownership_pipeline.helpers.schemas.final_output_schema import STATE_FIPS_TO_USPS
+    from ownership_shared.schemas.final_output import STATE_FIPS_TO_USPS
 
     got = STATE_FIPS_TO_USPS
     assert all(len(key) == 2 and key.isdigit() for key in got)

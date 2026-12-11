@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 
-from ...encoding_resources import landcover_classes
+from ..encodings import landcover_classes
 
 
 STATE_COLUMNS = ("STATE_FIPS", "STATE")

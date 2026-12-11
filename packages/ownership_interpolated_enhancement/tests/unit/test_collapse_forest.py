@@ -20,7 +20,7 @@ from ownership_interpolated_enhancement import (
     collapse_encoded_raster,
 )
 from ownership_interpolated_enhancement import collapse_forest
-from ownership_pipeline.encoding_resources import final_encoded_codes
+from ownership_shared.encodings import final_encoded_codes
 
 
 CLASS_VALUES = {

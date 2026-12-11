@@ -14,7 +14,7 @@ Builds enhanced forest-ownership rasters from the stitched encoded raster (`outp
 | 9 | Non Forest (ownership-agnostic, includes unknown-landcover codes) | #FFFFFF |
 | 10 | Water (ownership-agnostic) | #828282 |
 
-The class map is derived at runtime from `ownership_pipeline.encoding_resources.final_encoded_codes()`; class names and colors live in `package_data/collapsed_forest_classes.json`. Value 0 is nodata.
+The class map is derived at runtime from `ownership_shared.encodings.final_encoded_codes()`; class names and colors live in `package_data/collapsed_forest_classes.json`. Value 0 is nodata.
 
 ## Outputs
 

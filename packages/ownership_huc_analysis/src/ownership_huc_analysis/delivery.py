@@ -8,8 +8,8 @@ import geopandas as gpd
 import pandas as pd
 import pyogrio
 
-from ownership_pipeline.encoding_resources import landcover_classes, ownership_classes
-from ownership_pipeline.helpers.schemas.final_output_schema import default_final_output_schema
+from ownership_shared.encodings import landcover_classes, ownership_classes
+from ownership_shared.schemas.final_output import default_final_output_schema
 from ownership_shared.logging import StructuredLogger
 
 from .extract import PARCEL_ID_COL, TARGET_CRS, TARGET_EPSG, _layer_name, validate_huc8

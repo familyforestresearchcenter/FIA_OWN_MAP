@@ -21,9 +21,6 @@ package-dir = {"" = "src"}
 where = ["src"]
 include = ["ownership_pipeline*"]
 
-[tool.setuptools.package-data]
-ownership_pipeline = ["package_data/*.json"]
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py", "*_test.py"]

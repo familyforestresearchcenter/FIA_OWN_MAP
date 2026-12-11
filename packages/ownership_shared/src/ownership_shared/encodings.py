@@ -14,13 +14,13 @@ PACKAGE_DATA_FILES = (
 
 
 @lru_cache(maxsize=1)
-def _package_data_dir() -> Path:
-    return Path(files("ownership_pipeline").joinpath("package_data"))
+def _resources_dir() -> Path:
+    return Path(files("ownership_shared").joinpath("resources"))
 
 
 @lru_cache(maxsize=None)
 def _named_payload(filename: str) -> dict[str, object]:
-    return json.loads((_package_data_dir() / filename).read_text(encoding="utf-8"))
+    return json.loads((_resources_dir() / filename).read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)

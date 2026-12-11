@@ -24,7 +24,7 @@ from rasterio.transform import from_bounds
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
-PIPELINE_PACKAGE_DATA = REPO_ROOT / "packages" / "ownership_pipeline" / "src" / "ownership_pipeline" / "package_data"
+PIPELINE_PACKAGE_DATA = REPO_ROOT / "packages" / "ownership_shared" / "src" / "ownership_shared" / "resources"
 STATE_BOUNDARIES = INPUTS_ROOT / "census_cb_2019" / "cb_2019_us_state_500k.shp"
 LEGEND_ORDER = (
     "Family Forest", "Corporate Forest", "Federal Forest", "State Forest", "Local Forest",

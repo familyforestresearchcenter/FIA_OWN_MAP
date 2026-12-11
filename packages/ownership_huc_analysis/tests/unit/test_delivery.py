@@ -5,7 +5,7 @@ import pytest
 from shapely.geometry import box
 
 from ownership_huc_analysis.logging import HucValueError, build_huc_logger
-from ownership_pipeline.helpers.schemas.final_output_schema import default_final_output_schema
+from ownership_shared.schemas.final_output import default_final_output_schema
 from ownership_huc_analysis.delivery import build_delivery_package, build_readme
 
 HUC8 = "04300108"

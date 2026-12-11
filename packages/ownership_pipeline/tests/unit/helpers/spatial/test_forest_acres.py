@@ -8,7 +8,7 @@ import rasterio
 from rasterio.transform import from_origin
 from shapely.geometry import box
 
-from ownership_pipeline.encoding_resources import final_encoded_codes
+from ownership_shared.encodings import final_encoded_codes
 from ownership_pipeline.helpers.spatial.forest_acres import SQUARE_METERS_PER_ACRE, write_state_forest_acres_csv
 
 

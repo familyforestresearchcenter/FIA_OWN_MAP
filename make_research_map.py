@@ -22,7 +22,7 @@ from rasterio.enums import Resampling
 
 REPO_ROOT = Path(__file__).resolve().parent
 INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
-PACKAGE_DATA = REPO_ROOT / "packages" / "ownership_pipeline" / "src" / "ownership_pipeline" / "package_data"
+RESOURCES = REPO_ROOT / "packages" / "ownership_shared" / "src" / "ownership_shared" / "resources"
 STATE_BOUNDARIES = INPUTS_ROOT / "census_cb_2019" / "cb_2019_us_state_500k.shp"
 LEGEND_ORDER = (
     "Family Forest", "Corporate Forest", "Federal Forest", "State Forest", "Local Forest",
@@ -50,7 +50,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def group_colors() -> dict[str, str]:
-    return json.loads((PACKAGE_DATA / "curated_symbology_colors.json").read_text())["curated_symbology_group"]
+    return json.loads((RESOURCES / "curated_symbology_colors.json").read_text())["curated_symbology_group"]
 
 
 def color_lookup() -> np.ndarray:

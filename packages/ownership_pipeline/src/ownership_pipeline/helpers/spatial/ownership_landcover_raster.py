@@ -11,7 +11,7 @@ from rasterio.windows import bounds as window_bounds
 from rasterio.windows import transform as window_transform
 
 from ...dataset import OwnershipDataset
-from ...encoding_resources import final_encoded_codes, landcover_codes, ownership_codes
+from ownership_shared.encodings import final_encoded_codes, landcover_codes, ownership_codes
 from .parcel_raster_artifacts import remap_join_index_to_owncd_raster
 
 PAD_OVERLAY_CODES = {25: 26, 31: 13, 32: 23}

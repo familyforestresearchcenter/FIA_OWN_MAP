@@ -16,7 +16,13 @@ package-dir = {"" = "src"}
 where = ["src"]
 include = ["ownership_shared*"]
 
+[tool.setuptools.package-data]
+ownership_shared = ["resources/*.json"]
+
 [project.optional-dependencies]
+raster = [
+  "rasterio",
+]
 test = [
   "pytest>=8.0",
 ]

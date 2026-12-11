@@ -15,7 +15,7 @@ from ownership_pipeline import (
     encode_ownership_landcover_raster,
     rasterize_parcel_join_index,
 )
-from ownership_pipeline.encoding_resources import final_encoded_codes
+from ownership_shared.encodings import final_encoded_codes
 
 
 def _write_raster(path: Path, array: np.ndarray, *, dtype: str, nodata: int) -> None:

@@ -1,7 +1,7 @@
 from .dataset import OwnershipDataset
 from .helpers.spatial.county_spatial_table import apply_counties_to_parcels, read_counties, read_state_boundaries
 from .helpers.spatial.gdb_prep import find_gdb_skip_ranges, prepare_state_gdb
-from .helpers.schemas.raster_grid_metadata import RasterGridMetadata, read_raster_grid_metadata
+from ownership_shared.schemas.raster_grid import RasterGridMetadata, read_raster_grid_metadata
 from .helpers.spatial.landcover_raster import rasterize_like, write_aligned_raster
 from .helpers.spatial.ownership_landcover_raster import (
     apply_raster_source_overlays,

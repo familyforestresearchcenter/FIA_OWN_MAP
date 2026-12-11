@@ -14,7 +14,7 @@ Core pipeline package for parcel preparation, overrides, landcover distribution,
 
 - prefer direct helper functions over thin wrappers
 - avoid duplicate loaders and repeated lookup tables
-- keep output metadata explicit, including the symbology group stored on each final encoding row
+- keep output metadata explicit; encoding dictionaries and symbology groups live in `ownership_shared` resources
 
 ## Storage direction
 

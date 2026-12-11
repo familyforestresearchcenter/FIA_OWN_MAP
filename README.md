@@ -237,7 +237,7 @@ rewriting the TIFF.
 
 Renders the national encoded layer as a research map (PNG and PDF, no logos) in
 Albers (EPSG:5070) with graticule, scale bar and legend, using the curated
-symbology colors in `ownership_pipeline` `package_data`. Defaults read
+symbology colors in `ownership_shared` `resources`. Defaults read
 `outputs\2025\stitched\US_Final_Encoded.tif` and write to
 `outputs\2025\stitched\research_map\`. State outlines come from
 `<INPUTS>\census_cb_2019\cb_2019_us_state_500k.shp`.

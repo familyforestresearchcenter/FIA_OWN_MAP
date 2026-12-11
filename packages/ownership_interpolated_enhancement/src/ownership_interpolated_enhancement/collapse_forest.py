@@ -12,7 +12,7 @@ import numpy as np
 import rasterio
 from rasterio.windows import Window
 
-from ownership_pipeline.encoding_resources import final_encoded_codes
+from ownership_shared.encodings import final_encoded_codes
 
 from .logging import (
     PACKAGE_NAME,

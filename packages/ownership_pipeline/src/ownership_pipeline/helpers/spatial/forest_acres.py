@@ -8,7 +8,7 @@ import numpy as np
 import rasterio
 from rasterio.windows import Window, subdivide
 
-from ...encoding_resources import final_encoded_codes
+from ownership_shared.encodings import final_encoded_codes
 from ...logging import PACKAGE_NAME, StructuredLogger
 from .stitch_encoded_raster import _boundary_mask
 

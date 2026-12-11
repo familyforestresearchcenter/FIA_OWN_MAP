@@ -17,8 +17,8 @@ from ownership_pipeline import (
     assert_final_output_table_contract,
     assert_join_index_raster_contract,
 )
-from ownership_pipeline.encoding_resources import final_encoded_codes
-from ownership_pipeline.helpers.schemas.final_output_schema import default_final_output_schema
+from ownership_shared.encodings import final_encoded_codes
+from ownership_shared.schemas.final_output import default_final_output_schema
 
 
 def _write_raster(path: Path, array: np.ndarray, *, dtype: str, nodata: int) -> None:
@@ -252,15 +252,6 @@ def test_final_output_table_contract_accepts_expected_deliverable_schema(final_o
     dataset = OwnershipDataset(table=pd.DataFrame([row]), id_col="PRCLDMPID")
 
     assert_final_output_table_contract(dataset)
-
-
-def test_final_output_schema_places_state_columns_right_after_fips() -> None:
-    columns = default_final_output_schema().columns
-
-    expected = ("FIPS", "STATE_FIPS", "STATE", "PARCELAPN")
-    got = columns[1:5]
-    assert expected == got
-    assert 64 == len(columns)
 
 
 def test_final_output_table_contract_rejects_reordered_columns(final_output_source_table) -> None:

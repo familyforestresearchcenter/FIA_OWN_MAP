@@ -1,4 +1,4 @@
-## Package data files
+## Resource files
 
 - `default_ownership_classes.json` stores the ownership-code domain
 - `default_landcover_classes.json` stores landcover classes and landcover encoding groups

@@ -9,7 +9,7 @@ from rasterio.transform import from_origin
 from shapely.geometry import box
 
 from ownership_pipeline import assert_encoded_ownership_landcover_raster_contract
-from ownership_pipeline.encoding_resources import final_encoded_codes
+from ownership_shared.encodings import final_encoded_codes
 from ownership_pipeline.helpers.spatial.stitch_encoded_raster import (
     discover_state_encoded_rasters,
     stitch_encoded_state_rasters,

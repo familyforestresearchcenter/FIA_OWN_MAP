@@ -7,7 +7,7 @@ import numpy as np
 import rasterio
 
 from ...dataset import OwnershipDataset
-from ...encoding_resources import landcover_codes
+from ownership_shared.encodings import landcover_codes
 
 
 def apply_landcover_distributions(
