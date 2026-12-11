@@ -6,25 +6,24 @@ from time import perf_counter
 import geopandas as gpd
 import pandas as pd
 
-from ...dataset import OwnershipDataset
-from ...logging import (
+from ..extract.counties import apply_counties_to_parcels, read_counties
+from ..extract.pad import apply_pad_to_parcels, read_pad_footprint
+from ..extract.parcels import parcel_feature_count, preprocess_parcels_from_gdb, read_parcel_id_order
+from ..extract.points import DEFAULT_POINT_COLUMNS, apply_points_to_parcels, clean_points, point_feature_count, read_points
+from ..extract.tribal import apply_tribal_to_parcels, read_tribal_footprint
+from ..helpers.geometry import unique_columns
+from ..logging import (
     LogDefinitions,
     MetricNames,
     PACKAGE_NAME,
     StructuredLogger,
     coverage_metrics,
-    dataframe_metrics,
     log_step_timing,
 )
-from .county_spatial_table import apply_counties_to_parcels, read_counties
-from .pad_footprint import apply_pad_to_parcels, read_pad_footprint
-from .parcel_spatial_table import PARCEL_ID_COL, parcel_feature_count, preprocess_parcels_from_gdb, read_parcel_id_order
-from .points_spatial_table import DEFAULT_POINT_COLUMNS, apply_points_to_parcels, clean_points, point_feature_count, read_points
-from .tribal_footprint import apply_tribal_to_parcels, read_tribal_footprint
-from .spatial_utils import unique_columns
+from ownership_shared.schemas.parcel_columns import JOIN_INDEX_COL, PARCEL_ID_COL
 
 
-def build_preprocessing_parcel_table(
+def build_parcel_table(
     gdb_path: str | Path,
     county_path: str | Path,
     tribal_path: str | Path,
@@ -178,70 +177,6 @@ def build_preprocessing_parcel_table(
     return parcel_table
 
 
-def build_preprocessing_dataset(
-    gdb_path: str | Path,
-    county_path: str | Path,
-    tribal_path: str | Path,
-    pad_path: str | Path,
-    *,
-    parcel_columns: list[str] | tuple[str, ...] | None = None,
-    point_columns: list[str] | tuple[str, ...] | None = None,
-    parcel_rows: slice | int | None = None,
-    parcel_chunk_size: int | None = None,
-    parcel_skip_ranges: list[tuple[int, int]] | None = None,
-    point_rows: slice | int | None = None,
-    point_skip_ranges: list[tuple[int, int]] | None = None,
-    county_rows: slice | int | None = None,
-    tribal_rows: slice | int | None = None,
-    pad_rows: slice | int | None = None,
-    logger: StructuredLogger,
-) -> OwnershipDataset:
-    started = perf_counter()
-    parcel_table = build_preprocessing_parcel_table(
-        gdb_path,
-        county_path,
-        tribal_path,
-        pad_path,
-        parcel_columns=parcel_columns,
-        point_columns=point_columns,
-        parcel_rows=parcel_rows,
-        parcel_chunk_size=parcel_chunk_size,
-        parcel_skip_ranges=parcel_skip_ranges,
-        point_rows=point_rows,
-        point_skip_ranges=point_skip_ranges,
-        county_rows=county_rows,
-        tribal_rows=tribal_rows,
-        pad_rows=pad_rows,
-        logger=logger,
-    )
-    return finalize_preprocessing_dataset(parcel_table, started=started, logger=logger)
-
-
-def finalize_preprocessing_dataset(
-    parcel_table: gpd.GeoDataFrame,
-    *,
-    started: float,
-    logger: StructuredLogger,
-) -> OwnershipDataset:
-    dataset = OwnershipDataset.from_parcel_table(parcel_table, stage="ownership_dataset")
-    _log_dataset_metrics(logger, "preprocessing", dataset)
-    log_step_timing(
-        logger,
-        stage_name="preprocessing",
-        step_name="preprocessing_total",
-        elapsed_seconds=perf_counter() - started,
-        row_count=len(dataset.table),
-    )
-    logger.emit(
-        LogDefinitions.STAGE_COMPLETED,
-        stage_name="preprocessing",
-        source_package=PACKAGE_NAME,
-        details={"target_stage": dataset.stage},
-    )
-    logger.flush()
-    return dataset
-
-
 def _assert_coverage(
     logger: StructuredLogger,
     stage_name: str,
@@ -274,21 +209,6 @@ def _assert_coverage(
         raise RuntimeError(
             f"{stage_name} changed coverage for {id_col}: "
             f"missing={metrics[MetricNames.MISSING_ID_COUNT]} extra={metrics[MetricNames.EXTRA_ID_COUNT]}"
-        )
-
-
-def _log_dataset_metrics(
-    logger: StructuredLogger,
-    stage_name: str,
-    dataset: OwnershipDataset,
-) -> None:
-    for name, value in dataframe_metrics(dataset.table, id_col=dataset.id_col).items():
-        logger.metric(
-            stage_name,
-            name,
-            value,
-            source_package=PACKAGE_NAME,
-            details={"dataset_stage": dataset.stage},
         )
 
 
@@ -342,7 +262,7 @@ def _build_chunked_parcel_table(
         chunks.append(chunk)
 
     parcel_table = _sort_parcels_for_join_index(_concat_parcel_chunks(chunks))
-    parcel_table["JOIN_INDEX"] = parcel_table[PARCEL_ID_COL].astype(str).map(join_index_lookup)
+    parcel_table[JOIN_INDEX_COL] = parcel_table[PARCEL_ID_COL].astype(str).map(join_index_lookup)
     for step_name in ("parcel_preprocess", *(name for name, _, _ in overlay_steps)):
         log_step_timing(
             logger,

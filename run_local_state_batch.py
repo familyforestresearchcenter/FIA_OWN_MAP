@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import run_aws_state_relay as relay
-from ownership_pipeline import LoggingSettings, StructuredLogger, prepare_state_gdb
+from ownership_input_preparation import prepare_state_gdb
+from ownership_pipeline import LoggingSettings, StructuredLogger
 
 SAMPLE_SECONDS = 30
 

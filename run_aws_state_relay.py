@@ -20,14 +20,15 @@ INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS")
 SEVEN_ZIP = Path(r"C:\Program Files\7-Zip\7z.exe")
 SKIPPED_STATES = {"AK", "HI"}
 
-for package_name in ("ownership_pipeline", "ownership_classifier", "name_matching", "ownership_shared"):
+for package_name in ("ownership_pipeline", "ownership_input_preparation", "ownership_classifier", "name_matching", "ownership_shared"):
     sys.path.insert(0, str(REPO_ROOT / "packages" / package_name / "src"))
 
-from ownership_pipeline import LoggingSettings, StructuredLogger, find_gdb_skip_ranges, prepare_state_gdb  # noqa: E402
-from ownership_pipeline.helpers.spatial.gdb_prep import (  # noqa: E402
-    load_prepared_gdb_manifest, prepared_input_provenance, state_input_failure_details, write_prepared_gdb_manifest,
+from ownership_input_preparation import (  # noqa: E402
+    find_gdb_skip_ranges, load_prepared_gdb_manifest, prepare_state_gdb, prepared_input_provenance,
+    state_input_failure_details, write_prepared_gdb_manifest,
 )
-from ownership_pipeline.logging import LogDefinitions, PACKAGE_NAME, log_step_timing  # noqa: E402
+from ownership_input_preparation.logging import LogDefinitions, PACKAGE_NAME, log_step_timing  # noqa: E402
+from ownership_pipeline import LoggingSettings, StructuredLogger  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:

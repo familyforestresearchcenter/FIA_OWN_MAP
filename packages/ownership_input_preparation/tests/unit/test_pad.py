@@ -5,11 +5,11 @@ from pathlib import Path
 import geopandas as gpd
 from shapely.geometry import Polygon
 
-from ownership_pipeline.helpers.spatial.pad_footprint import apply_pad_to_parcels, read_pad_footprint
+from ownership_input_preparation.extract.pad import apply_pad_to_parcels, read_pad_footprint
 from ownership_shared import MetricNames, StructuredLogger
 
 
-DATA_ROOT = Path(__file__).resolve().parents[6] / "data"
+DATA_ROOT = Path(__file__).resolve().parents[4] / "data"
 PAD_SHP_PATH = DATA_ROOT / "pad_public_fs_overlay.shp"
 
 

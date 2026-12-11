@@ -10,18 +10,19 @@ INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS")
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
+    "ownership_input_preparation",
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 
+from ownership_input_preparation import read_state_boundaries  # noqa: E402
 from ownership_pipeline import (  # noqa: E402
     LoggingSettings,
     StructuredLogger,
     assert_encoded_ownership_landcover_raster_contract,
     discover_state_encoded_rasters,
-    read_state_boundaries,
     stitch_encoded_state_rasters,
     write_state_forest_acres_csv,
 )

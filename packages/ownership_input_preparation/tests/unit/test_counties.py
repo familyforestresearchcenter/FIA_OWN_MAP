@@ -7,14 +7,14 @@ import geopandas as gpd
 import pytest
 from shapely.geometry import Point, Polygon
 
-from ownership_pipeline.helpers.spatial.county_spatial_table import (
+from ownership_input_preparation.extract.counties import (
     apply_counties_to_parcels,
     read_counties,
     read_state_boundaries,
 )
 
 
-INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[6] / "INPUTS"))
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[4] / "INPUTS"))
 COUNTY_SHP_PATH = INPUTS_ROOT / "tl_2020_us_county" / "tl_2020_us_county.shp"
 
 

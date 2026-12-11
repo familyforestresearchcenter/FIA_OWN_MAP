@@ -6,10 +6,16 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from ownership_pipeline import assign_join_index, calculate_parcel_metrics, clean_parcels, preprocess_parcels_from_gdb, read_parcels
+from ownership_input_preparation.extract.parcels import (
+    assign_join_index,
+    calculate_parcel_metrics,
+    clean_parcels,
+    preprocess_parcels_from_gdb,
+    read_parcels,
+)
 
 
-INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[6] / "INPUTS"))
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[4] / "INPUTS"))
 DE_GDB_PATH = INPUTS_ROOT / "State_GDBs" / "Completed" / "DE.gdb"
 TX_GDB_PATH = INPUTS_ROOT / "State_GDBs" / "Completed" / "TX.gdb"
 
@@ -76,7 +82,7 @@ def test_read_parcels_skips_supplied_bad_ranges(monkeypatch) -> None:
     calls: list[tuple[int, int]] = []
 
     monkeypatch.setattr(
-        "ownership_pipeline.helpers.spatial.parcel_spatial_table.pyogrio.read_info",
+        "ownership_input_preparation.extract.parcels.pyogrio.read_info",
         lambda path, *, layer: {"features": 6},
     )
 
@@ -84,7 +90,7 @@ def test_read_parcels_skips_supplied_bad_ranges(monkeypatch) -> None:
         calls.append((rows.start, rows.stop))
         return pd.DataFrame({"PRCLDMPID": [f"id-{index}" for index in range(rows.start, rows.stop)], "geometry": [None] * (rows.stop - rows.start)})
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.parcel_spatial_table.gpd.read_file", fake_read_file)
+    monkeypatch.setattr("ownership_input_preparation.extract.parcels.gpd.read_file", fake_read_file)
 
     parcel_table = read_parcels("AZ.gdb", keep_columns=("PRCLDMPID",), skip_ranges=[(2, 4)])
 

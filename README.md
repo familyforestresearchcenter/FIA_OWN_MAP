@@ -4,7 +4,8 @@ This repository contains the refactored ownership mapping pipeline.
 
 ## Package layout
 
-- `packages\ownership_pipeline` - orchestration, preprocessing flow, final table, and raster outputs
+- `packages\ownership_input_preparation` - raw state GDB/parcel extraction and parcel table assembly
+- `packages\ownership_pipeline` - orchestration, overrides, final table, and raster outputs
 - `packages\ownership_classifier` - ownership classification
 - `packages\name_matching` - name matching
 - `packages\ownership_shared` - shared logging and utilities
@@ -37,7 +38,7 @@ HUC-8 watershed extraction, previews and delivery packages are not part of produ
 
 ## County-organized state inputs
 
-`prepare_state_gdb` in `helpers\spatial\gdb_prep.py` runs before the production
+`prepare_state_gdb` in `packages\ownership_input_preparation\...\extract\gdb.py` runs before the production
 corruption scan. An existing state GDB is schema-checked and used unchanged.
 A state folder containing `Parcels_<county FIPS>.shp` and
 `ParcelPoints_<county FIPS>.shp` is compiled county by county into the existing

@@ -8,7 +8,7 @@ from rasterio.features import rasterize
 from rasterio.windows import Window, from_bounds, transform as window_transform
 
 from ...dataset import OwnershipDataset
-from .parcel_spatial_table import GEOMETRY_COL, JOIN_INDEX_COL
+from ownership_shared.schemas.parcel_columns import GEOMETRY_COL, JOIN_INDEX_COL
 
 
 def rasterize_parcel_join_index(

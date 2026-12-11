@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,7 @@ from ownership_pipeline import (
     OwnershipPipelineOrchestrator,
     RuntimeSettings,
     StructuredLogger,
+    default_ownership_pipeline_orchestrator,
 )
 from ownership_pipeline.logging import MetricNames
 
@@ -90,6 +92,25 @@ def _build_orchestrator(tmp_path: Path) -> OwnershipPipelineOrchestrator:
         name_matcher=StubNameMatcher(),
         logger=logger,
     )
+
+
+def test_default_orchestrator_keeps_parcels_without_owner_attributes_unknown(tmp_path: Path) -> None:
+    orchestrator = replace(default_ownership_pipeline_orchestrator(), logger=_build_orchestrator(tmp_path).logger)
+    expected_ids = ["SYNTHETIC:04003:1", "SYNTHETIC:04003:2"]
+    dataset = OwnershipDataset(
+        table=pd.DataFrame({"PRCLDMPID": expected_ids, "OWN1": [None, None], "OWN2": [None, None]}),
+        id_col="PRCLDMPID",
+    )
+
+    classified = orchestrator.classify_dataset(dataset, owner1_col="OWN1", owner2_col="OWN2", max_workers=1)
+    matched = orchestrator.match_dataset(classified, owner1_col="OWN1", owner2_col="OWN2", max_workers=1)
+    unchanged = orchestrator.resolve_ownership_overrides(matched.assign(OWNERSHIP_OVERRIDE_FLAG=[0, 0]))
+    overlaid = orchestrator.resolve_ownership_overrides(matched.assign(OWNERSHIP_OVERRIDE_FLAG=[2, 1]))
+
+    assert [-99, -99] == classified.table["owncd"].tolist()
+    assert expected_ids == unchanged.table["PRCLDMPID"].tolist()
+    assert [-99, -99] == unchanged.table["owncd"].tolist()
+    assert [26, 44] == overlaid.table["owncd"].tolist()
 
 
 def test_ownership_pipeline_orchestrator_classify_dataset_adds_classification_columns(tmp_path: Path) -> None:

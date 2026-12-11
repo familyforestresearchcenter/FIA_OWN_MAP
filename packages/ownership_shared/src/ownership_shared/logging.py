@@ -383,6 +383,43 @@ def timing_details(
     return details
 
 
+STAGE_STARTED = LogDefinition("STAGE_STARTED", DEBUG, "stage_start", "Stage execution started.")
+STAGE_COMPLETED = LogDefinition("STAGE_COMPLETED", DEBUG, "stage_complete", "Stage execution completed.")
+STEP_TIMING_CAPTURED = LogDefinition("STEP_TIMING_CAPTURED", DEBUG, "timing", "Step processing time captured.")
+PARCEL_COVERAGE_CHANGED = LogDefinition(
+    "PARCEL_COVERAGE_CHANGED", ERROR, "issue", "Parcel coverage changed during a parcel-preserving step.",
+)
+
+
+def log_step_timing(
+    logger: StructuredLogger,
+    *,
+    source_package: str,
+    stage_name: str,
+    step_name: str,
+    elapsed_seconds: float,
+    row_count: int | None = None,
+    details: dict[str, Any] | None = None,
+) -> None:
+    step_details = {"step_name": step_name, **(details or {})}
+    timing_payload = timing_details(
+        elapsed_seconds=elapsed_seconds, row_count=row_count, extra_details=step_details,
+    )
+    logger.metric(
+        stage_name, MetricNames.ELAPSED_SECONDS, elapsed_seconds,
+        unit="seconds", source_package=source_package, details=step_details,
+    )
+    rows_per_second = timing_payload.get(MetricNames.ROWS_PER_SECOND)
+    if rows_per_second is not None:
+        logger.metric(
+            stage_name, MetricNames.ROWS_PER_SECOND, rows_per_second,
+            unit="rows_per_second", source_package=source_package, details=step_details,
+        )
+    logger.emit(
+        STEP_TIMING_CAPTURED, stage_name=stage_name, source_package=source_package, details=timing_payload,
+    )
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 

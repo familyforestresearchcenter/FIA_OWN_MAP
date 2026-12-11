@@ -18,9 +18,9 @@ from shapely.geometry import GeometryCollection, MultiPolygon, Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.errors import GEOSException
 
-from ...logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
-from .points_spatial_table import DEFAULT_POINT_COLUMNS
-from .spatial_utils import TARGET_CRS
+from ..logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
+from .points import DEFAULT_POINT_COLUMNS
+from ..helpers.geometry import TARGET_CRS
 
 
 GEOMETRY_BOUNDARY_TOLERANCE_DEGREES = 1e-9

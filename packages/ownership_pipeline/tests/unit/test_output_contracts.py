@@ -51,7 +51,7 @@ def _load_run_state_production_module():
 @pytest.mark.parametrize("valid", [False, True])
 def test_production_uses_verified_manifest_without_compiling_or_scanning(tmp_path: Path, monkeypatch, valid: bool) -> None:
     import pyogrio
-    from ownership_pipeline.helpers.spatial.gdb_prep import write_prepared_gdb_manifest
+    from ownership_input_preparation import write_prepared_gdb_manifest
     from ownership_pipeline.logging import LoggingSettings, StructuredLogger
 
     module = _load_run_state_production_module()
@@ -60,7 +60,7 @@ def test_production_uses_verified_manifest_without_compiling_or_scanning(tmp_pat
         gpd.GeoDataFrame({"PRCLDMPID": ["10001:0007"]}, geometry=[box(0, 0, 1, 1)], crs="EPSG:4269"),
         gdb, layer="parcels", driver="OpenFileGDB",
     )
-    from ownership_pipeline.helpers.spatial.points_spatial_table import DEFAULT_POINT_COLUMNS
+    from ownership_input_preparation import DEFAULT_POINT_COLUMNS
     from shapely.geometry import Point
     pyogrio.write_dataframe(
         gpd.GeoDataFrame(
@@ -447,14 +447,14 @@ def test_run_state_production_main_rasterizes_geospatial_preprocessing_output(tm
     observed_point_skip_ranges: list[object] = []
     observed_parcel_columns: list[object] = []
 
-    def _fake_build_preprocessing_parcel_table(gdb_path_arg, *args, **kwargs):
+    def _fake_build_parcel_table(gdb_path_arg, *args, **kwargs):
         observed_gdb_paths.append(Path(gdb_path_arg))
         observed_parcel_skip_ranges.append(kwargs.get("parcel_skip_ranges"))
         observed_point_skip_ranges.append(kwargs.get("point_skip_ranges"))
         observed_parcel_columns.append(kwargs.get("parcel_columns"))
         return parcel_table.copy()
 
-    monkeypatch.setattr(module, "build_preprocessing_parcel_table", _fake_build_preprocessing_parcel_table)
+    monkeypatch.setattr(module, "build_parcel_table", _fake_build_parcel_table)
 
     exit_code = module.main()
 
@@ -524,8 +524,8 @@ def test_run_state_production_main_prints_local_progress_when_enabled(tmp_path: 
     )
     monkeypatch.setattr(module, "find_gdb_skip_ranges", lambda gdb_path, **kwargs: {})
     monkeypatch.setattr(module, "prepare_state_gdb", lambda source_path, *args, **kwargs: source_path)
-    monkeypatch.setattr(module, "build_preprocessing_parcel_table", lambda *args, **kwargs: parcel_table.copy())
-    monkeypatch.setattr(module, "finalize_preprocessing_dataset", lambda parcel_table, **kwargs: OwnershipDataset(table=parcel_table.drop(columns="geometry"), id_col="PRCLDMPID"))
+    monkeypatch.setattr(module, "build_parcel_table", lambda *args, **kwargs: parcel_table.copy())
+    monkeypatch.setattr(module, "finalize_dataset", lambda parcel_table, **kwargs: OwnershipDataset(table=parcel_table.drop(columns="geometry"), id_col="PRCLDMPID"))
 
     class _StubOrchestrator:
         logger = None

@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parent
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
+    "ownership_input_preparation",
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
@@ -21,6 +22,7 @@ for package_name in (
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 
 from configure_input_reference_data.helpers.reference_manifest import latest_reference_asset_path  # noqa: E402
+from ownership_input_preparation import build_parcel_table, prepare_state_gdb, read_state_boundaries  # noqa: E402
 from ownership_pipeline import (  # noqa: E402
     LoggingSettings,
     StructuredLogger,
@@ -28,13 +30,10 @@ from ownership_pipeline import (  # noqa: E402
     assert_final_output_table_contract,
     assert_join_index_raster_contract,
     build_encoded_ownership_landcover_raster,
-    build_preprocessing_parcel_table,
     crop_landcover_to_join_index,
-    finalize_preprocessing_dataset,
+    finalize_dataset,
     default_ownership_pipeline_orchestrator,
-    prepare_state_gdb,
     rasterize_parcel_join_index,
-    read_state_boundaries,
 )
 
 
@@ -137,7 +136,7 @@ def main() -> int:
 
     print(f"Building {state_code} parcel preprocessing surface...")
     preprocessing_started = perf_counter()
-    parcel_table = build_preprocessing_parcel_table(
+    parcel_table = build_parcel_table(
         paths["gdb_path"],
         paths["county_path"],
         paths["tribal_path"],
@@ -146,7 +145,7 @@ def main() -> int:
         logger=logger,
     )
 
-    dataset = finalize_preprocessing_dataset(parcel_table, started=preprocessing_started, logger=logger)
+    dataset = finalize_dataset(parcel_table, started=preprocessing_started, logger=logger)
     orchestrator = default_ownership_pipeline_orchestrator()
     orchestrator.logger = logger
 

@@ -14,12 +14,20 @@ DATA_ROOT = REPO_ROOT / "data"
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
+    "ownership_input_preparation",
     "ownership_classifier",
     "name_matching",
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 
+from ownership_input_preparation import (  # noqa: E402
+    build_parcel_table,
+    find_gdb_skip_ranges,
+    load_prepared_gdb_manifest,
+    prepare_state_gdb,
+    read_state_boundaries,
+)
 from ownership_pipeline import (  # noqa: E402
     LoggingSettings,
     StructuredLogger,
@@ -27,16 +35,11 @@ from ownership_pipeline import (  # noqa: E402
     assert_final_output_table_contract,
     assert_join_index_raster_contract,
     build_encoded_ownership_landcover_raster,
-    build_preprocessing_parcel_table,
     crop_landcover_to_join_index,
-    find_gdb_skip_ranges,
-    finalize_preprocessing_dataset,
+    finalize_dataset,
     default_ownership_pipeline_orchestrator,
-    prepare_state_gdb,
     rasterize_parcel_join_index,
-    read_state_boundaries,
 )
-from ownership_pipeline.helpers.spatial.gdb_prep import load_prepared_gdb_manifest  # noqa: E402
 
 
 def _first_existing_path(*candidates: Path) -> Path:
@@ -290,7 +293,7 @@ def main() -> int:
     gdb_path, gdb_skip_ranges = resolve_production_gdb(args, work_dir, logger)
 
     def _build_parcel_table():
-        return build_preprocessing_parcel_table(
+        return build_parcel_table(
             gdb_path,
             args.county_path,
             args.tribal_path,
@@ -312,7 +315,7 @@ def main() -> int:
     dataset = _run_stage(
         args.console_progress,
         "preprocessing_finalize",
-        lambda: finalize_preprocessing_dataset(parcel_table, started=preprocessing_started, logger=logger),
+        lambda: finalize_dataset(parcel_table, started=preprocessing_started, logger=logger),
     )
 
     orchestrator = default_ownership_pipeline_orchestrator()

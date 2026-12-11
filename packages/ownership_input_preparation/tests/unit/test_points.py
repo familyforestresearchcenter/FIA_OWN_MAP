@@ -7,11 +7,11 @@ import geopandas as gpd
 import pytest
 from shapely.geometry import Point, Polygon
 
-from ownership_pipeline.logging import default_structured_logger
-from ownership_pipeline.helpers.spatial.points_spatial_table import apply_points_to_parcels, read_points
+from ownership_input_preparation.logging import default_structured_logger
+from ownership_input_preparation.extract.points import apply_points_to_parcels, read_points
 
 
-INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[6] / "INPUTS"))
+INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[4] / "INPUTS"))
 DE_GDB_PATH = INPUTS_ROOT / "State_GDBs" / "Completed" / "DE.gdb"
 
 
@@ -94,13 +94,13 @@ def test_points_spatial_table_recovers_from_unreadable_rows(monkeypatch, tmp_pat
         )
         return frame
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.pyogrio.read_info", fake_read_info)
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.gpd.read_file", fake_read_file)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.pyogrio.read_info", fake_read_info)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.gpd.read_file", fake_read_file)
     logger = default_structured_logger(
         base_dir=tmp_path,
         debug=True,
         console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[6] / "config" / "fixed_issues.csv",
+        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
     )
 
     result = read_points(Path("AZ.gdb"), logger=logger, keep_columns=("PRCLDMPID", "OWN1", "OWN2", "geometry"))
@@ -139,13 +139,13 @@ def test_points_spatial_table_uses_chunked_recovery_for_large_full_reads(monkeyp
             }
         )
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.pyogrio.read_info", fake_read_info)
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.gpd.read_file", fake_read_file)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.pyogrio.read_info", fake_read_info)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.gpd.read_file", fake_read_file)
     logger = default_structured_logger(
         base_dir=tmp_path,
         debug=True,
         console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[6] / "config" / "fixed_issues.csv",
+        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
     )
 
     result = read_points(
@@ -191,13 +191,13 @@ def test_points_spatial_table_logs_failed_chunk_ranges(monkeypatch, tmp_path: Pa
             }
         )
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.pyogrio.read_info", fake_read_info)
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.gpd.read_file", fake_read_file)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.pyogrio.read_info", fake_read_info)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.gpd.read_file", fake_read_file)
     logger = default_structured_logger(
         base_dir=tmp_path,
         debug=True,
         console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[6] / "config" / "fixed_issues.csv",
+        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
     )
 
     result = read_points(
@@ -241,13 +241,13 @@ def test_points_spatial_table_skips_known_bad_ranges_without_reading_them(monkey
             }
         )
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.pyogrio.read_info", fake_read_info)
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.points_spatial_table.gpd.read_file", fake_read_file)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.pyogrio.read_info", fake_read_info)
+    monkeypatch.setattr("ownership_input_preparation.extract.points.gpd.read_file", fake_read_file)
     logger = default_structured_logger(
         base_dir=tmp_path,
         debug=True,
         console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[6] / "config" / "fixed_issues.csv",
+        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
     )
 
     result = read_points(

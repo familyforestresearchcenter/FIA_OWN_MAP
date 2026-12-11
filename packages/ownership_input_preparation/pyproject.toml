@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ownership-input-preparation"
+version = "0.1.0"
+description = "Prepares raw state parcel inputs and assembles the parcel table the ownership algorithm consumes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "ownership-shared>=0.1.0",
+  "geopandas",
+  "pandas",
+  "pyogrio",
+  "shapely>=2.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ownership_input_preparation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

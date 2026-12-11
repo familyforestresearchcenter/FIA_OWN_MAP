@@ -4,17 +4,17 @@ import geopandas as gpd
 import pandas as pd
 import pyogrio
 
-from ...logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics
-from .spatial_utils import TARGET_CRS, ensure_crs, unique_columns
-
-
-PARCEL_ID_COL = "PRCLDMPID"
-JOIN_INDEX_COL = "JOIN_INDEX"
-GEOMETRY_COL = "geometry"
-AREA_COL = "PARCEL_AREA"
-CENTROID_COL = "Centroid"
-LATITUDE_COL = "Centroid_Y"
-LONGITUDE_COL = "Centroid_X"
+from ..logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics
+from ..helpers.geometry import TARGET_CRS, ensure_crs, unique_columns
+from ownership_shared.schemas.parcel_columns import (
+    AREA_COL,
+    CENTROID_COL,
+    GEOMETRY_COL,
+    JOIN_INDEX_COL,
+    LATITUDE_COL,
+    LONGITUDE_COL,
+    PARCEL_ID_COL,
+)
 
 
 def read_parcels(

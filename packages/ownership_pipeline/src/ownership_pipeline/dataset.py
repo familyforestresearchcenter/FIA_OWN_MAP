@@ -2,9 +2,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+from time import perf_counter
 
+import geopandas as gpd
 import pandas as pd
 from name_matching import NameMatchColumns
+from ownership_input_preparation import build_parcel_table
+
+from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics, log_step_timing
 
 _MAILING_ADDRESS_COLUMNS = ("MHSNUMB", "MPREDIR", "MSTNAME", "MMODE")
 
@@ -225,3 +230,45 @@ def _normalized_text_series(series: pd.Series | None, index: pd.Index) -> pd.Ser
     if series is None:
         return pd.Series("", index=index, dtype="string")
     return series.fillna("").astype("string").str.strip()
+
+
+def build_dataset(
+    gdb_path: str | Path,
+    county_path: str | Path,
+    tribal_path: str | Path,
+    pad_path: str | Path,
+    *,
+    logger: StructuredLogger,
+    **parcel_table_options,
+) -> OwnershipDataset:
+    started = perf_counter()
+    parcel_table = build_parcel_table(gdb_path, county_path, tribal_path, pad_path, logger=logger, **parcel_table_options)
+    return finalize_dataset(parcel_table, started=started, logger=logger)
+
+
+def finalize_dataset(
+    parcel_table: gpd.GeoDataFrame,
+    *,
+    started: float,
+    logger: StructuredLogger,
+) -> OwnershipDataset:
+    dataset = OwnershipDataset.from_parcel_table(parcel_table, stage="ownership_dataset")
+    for name, value in dataframe_metrics(dataset.table, id_col=dataset.id_col).items():
+        logger.metric(
+            "preprocessing", name, value, source_package=PACKAGE_NAME, details={"dataset_stage": dataset.stage},
+        )
+    log_step_timing(
+        logger,
+        stage_name="preprocessing",
+        step_name="preprocessing_total",
+        elapsed_seconds=perf_counter() - started,
+        row_count=len(dataset.table),
+    )
+    logger.emit(
+        LogDefinitions.STAGE_COMPLETED,
+        stage_name="preprocessing",
+        source_package=PACKAGE_NAME,
+        details={"target_stage": dataset.stage},
+    )
+    logger.flush()
+    return dataset

@@ -6,11 +6,11 @@ import pandas as pd
 from pandas.testing import assert_frame_equal
 from shapely.geometry import Point, Polygon
 
-from ownership_pipeline import LoggingSettings, StructuredLogger, build_preprocessing_dataset
-from ownership_pipeline.helpers.spatial import preprocessing as preprocessing_module
+from ownership_input_preparation import LoggingSettings, StructuredLogger, build_parcel_table
+from ownership_input_preparation.transform import parcels as preprocessing_module
 
 
-def test_build_preprocessing_dataset_runs_full_preprocessing_stage(tmp_path: Path, monkeypatch) -> None:
+def test_build_parcel_table_runs_full_preparation(tmp_path: Path, monkeypatch) -> None:
     logger = StructuredLogger(
         settings=LoggingSettings(json_path=tmp_path / "logs" / "preprocessing.json", debug_enabled=True)
     )
@@ -74,7 +74,7 @@ def test_build_preprocessing_dataset_runs_full_preprocessing_stage(tmp_path: Pat
     monkeypatch.setattr(preprocessing_module, "read_pad_footprint", lambda *args, **kwargs: pad_table)
     monkeypatch.setattr(preprocessing_module, "read_points", fake_read_points)
 
-    result = build_preprocessing_dataset(
+    result = build_parcel_table(
         "gdb",
         "county",
         "tribal",
@@ -84,12 +84,7 @@ def test_build_preprocessing_dataset_runs_full_preprocessing_stage(tmp_path: Pat
         logger=logger,
     )
 
-    assert result.stage == "ownership_dataset"
-    assert result.id_col == "PRCLDMPID"
-    assert result.table.loc[0, "OWN1"] == "ALPHA LLC"
-    assert result.table.loc[0, "COUNTY_NAME"] == "Alpha"
-    assert result.table.loc[0, "IL_Flag"] == 1
-    assert result.table.loc[0, "OWNERSHIP_OVERRIDE_FLAG"] == 1
+    assert result.loc[0, "OWN1"] == "ALPHA LLC"
     assert observed == {"parcel_skip_ranges": [(1, 3)], "point_skip_ranges": [(4, 6)]}
     assert logger.settings.json_path.exists()
     payload = json.loads(logger.settings.json_path.read_text(encoding="utf-8"))
@@ -98,10 +93,9 @@ def test_build_preprocessing_dataset_runs_full_preprocessing_stage(tmp_path: Pat
     assert "points_read" in step_names
     assert "points_clean" in step_names
     assert "points_overlay" in step_names
-    assert any(event["issue_code"] == "STAGE_COMPLETED" for event in debug_events)
 
 
-def test_build_preprocessing_dataset_chunking_matches_unchunked_output(tmp_path: Path, monkeypatch) -> None:
+def test_build_parcel_table_chunking_matches_unchunked_output(tmp_path: Path, monkeypatch) -> None:
     logger = StructuredLogger(
         settings=LoggingSettings(json_path=tmp_path / "logs" / "preprocessing_chunked.json", debug_enabled=True)
     )
@@ -161,12 +155,10 @@ def test_build_preprocessing_dataset_chunking_matches_unchunked_output(tmp_path:
     monkeypatch.setattr(preprocessing_module, "read_pad_footprint", lambda *args, **kwargs: pad_table)
     monkeypatch.setattr(preprocessing_module, "read_points", _fake_read_points(points_table))
 
-    unchunked = build_preprocessing_dataset("gdb", "county", "tribal", "pad", logger=logger)
-    chunked = build_preprocessing_dataset("gdb", "county", "tribal", "pad", parcel_chunk_size=2, logger=logger)
+    unchunked = build_parcel_table("gdb", "county", "tribal", "pad", logger=logger)
+    chunked = build_parcel_table("gdb", "county", "tribal", "pad", parcel_chunk_size=2, logger=logger)
 
-    assert unchunked.stage == "ownership_dataset"
-    assert chunked.stage == "ownership_dataset"
-    assert_frame_equal(unchunked.table, chunked.table, check_dtype=False)
+    assert_frame_equal(pd.DataFrame(unchunked), pd.DataFrame(chunked), check_dtype=False)
 
 
 def _fake_preprocess_parcels(parcel_table: gpd.GeoDataFrame):

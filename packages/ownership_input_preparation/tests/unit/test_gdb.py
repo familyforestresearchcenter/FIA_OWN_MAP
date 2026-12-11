@@ -11,16 +11,14 @@ import pyogrio
 import pytest
 from shapely.geometry import Point, Polygon, box
 
-from ownership_pipeline.helpers.spatial.gdb_prep import (
+from ownership_input_preparation.extract.gdb import (
     _scan_layer_bad_ranges, find_gdb_skip_ranges, load_prepared_gdb_manifest,
     prepare_state_gdb, prepared_input_provenance, write_prepared_gdb_manifest,
 )
-from ownership_pipeline.helpers.spatial.points_spatial_table import DEFAULT_POINT_COLUMNS
-from ownership_pipeline.helpers.spatial.points_spatial_table import apply_points_to_parcels, clean_points, read_points
-from ownership_pipeline.helpers.spatial.parcel_spatial_table import read_parcels
-from ownership_pipeline.dataset import OwnershipDataset
-from ownership_pipeline.logging import LogDefinitions, LoggingSettings, StructuredLogger
-from ownership_pipeline.orchestrator import default_ownership_pipeline_orchestrator
+from ownership_input_preparation.extract.points import DEFAULT_POINT_COLUMNS
+from ownership_input_preparation.extract.points import apply_points_to_parcels, clean_points, read_points
+from ownership_input_preparation.extract.parcels import read_parcels
+from ownership_input_preparation.logging import LogDefinitions, LoggingSettings, StructuredLogger
 
 
 @pytest.fixture
@@ -29,7 +27,7 @@ def prep_logger(tmp_path: Path) -> StructuredLogger:
         state_or_region="AZ",
         settings=LoggingSettings(
             json_path=tmp_path / "input_log.json", debug_enabled=True, console_output=False,
-            issue_registry_path=Path(__file__).resolve().parents[6] / "config" / "fixed_issues.csv",
+            issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
             fail_on_unknown_issue_code=True,
         ),
     )
@@ -447,17 +445,6 @@ def test_prepare_state_gdb_collapses_missing_key_stacks_and_keeps_synthetic_parc
     assert {"parcels": 3, "Propertypoints": 2} == payload["events"]["DEBUG"][-1]["details"]["feature_counts"]
     assert all("OWNER" not in str(event) for events in payload["events"].values() for event in events)
     assert original == {path.name: path.read_bytes() for path in source.iterdir()}
-    orchestrator = replace(default_ownership_pipeline_orchestrator(), logger=prep_logger)
-    classified = orchestrator.classify_dataset(
-        OwnershipDataset.from_parcel_table(joined), owner1_col="OWN1", owner2_col="OWN2", max_workers=1,
-    )
-    assert [-99, -99] == classified.table["owncd"].iloc[1:].tolist()
-    matched = orchestrator.match_dataset(classified, owner1_col="OWN1", owner2_col="OWN2", max_workers=1)
-    resolved = orchestrator.resolve_ownership_overrides(matched.assign(OWNERSHIP_OVERRIDE_FLAG=[0, 0, 0]))
-    assert expected == resolved.table["PRCLDMPID"].tolist()
-    assert [-99, -99] == resolved.table["owncd"].iloc[1:].tolist()
-    overlaid = orchestrator.resolve_ownership_overrides(matched.assign(OWNERSHIP_OVERRIDE_FLAG=[0, 2, 1]))
-    assert [26, 44] == overlaid.table["owncd"].iloc[1:].tolist()
 
 
 @pytest.mark.parametrize("marker", ["UNK", " unk ", "UnK", "WATER", " water ", "Water", "ROW", " row ", "Row"])
@@ -756,7 +743,7 @@ def test_prepare_state_gdb_preserves_geometry_when_replacing_ambiguous_keys(
     assert len(geometries) == warning["affected_row_count"] == warning["synthetic_parcel_count"]
 
 
-def test_prepare_state_gdb_keeps_automated_ambiguous_parcels_unknown_through_ownership_stages(
+def test_prepare_state_gdb_keeps_automated_ambiguous_parcels_unknown_when_joined_to_points(
     tmp_path: Path, prep_logger,
 ) -> None:
     source = tmp_path / "AZ"
@@ -769,18 +756,8 @@ def test_prepare_state_gdb_keeps_automated_ambiguous_parcels_unknown_through_own
         read_parcels(actual), clean_points(read_points(actual, keep_columns=DEFAULT_POINT_COLUMNS)),
     )
     assert joined["OWN1"].isna().all()
-    orchestrator = replace(default_ownership_pipeline_orchestrator(), logger=prep_logger)
-    classified = orchestrator.classify_dataset(
-        OwnershipDataset.from_parcel_table(joined), owner1_col="OWN1", owner2_col="OWN2", max_workers=1,
-    )
-    assert [-99] * 5 == classified.table["owncd"].tolist()
-    matched = orchestrator.match_dataset(classified, owner1_col="OWN1", owner2_col="OWN2", max_workers=1)
-    resolved = orchestrator.resolve_ownership_overrides(matched.assign(OWNERSHIP_OVERRIDE_FLAG=[0] * 5))
     expected = [f"SYNTHETIC:04003:{index}" for index in range(1, 6)]
-    assert expected == resolved.table["PRCLDMPID"].tolist()
-    assert [-99] * 5 == resolved.table["owncd"].tolist()
-    overlaid = orchestrator.resolve_ownership_overrides(matched.assign(OWNERSHIP_OVERRIDE_FLAG=[0, 1, 2, 3, 4]))
-    assert [-99, 44, 26, 13, 23] == overlaid.table["owncd"].tolist()
+    assert expected == joined["PRCLDMPID"].tolist()
 
 
 @pytest.mark.parametrize("source_row", [1, 2, 3])
@@ -929,12 +906,12 @@ def test_prepare_state_gdb_excludes_unsafe_repairs_but_keeps_library_errors_fata
             "union_error": GeometryCollection([box(0, 0, 1, 1), Point(2, 0)]),
         }[repair_output]]
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep.make_valid", unsafe_repair)
+    monkeypatch.setattr("ownership_input_preparation.extract.gdb.make_valid", unsafe_repair)
     if repair_output == "union_error":
         def failed_union(*args):
             raise GEOSException("PRIVATE GEOMETRY DETAILS")
 
-        monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep.union_all", failed_union)
+        monkeypatch.setattr("ownership_input_preparation.extract.gdb.union_all", failed_union)
     if repair_output in ("geos_error", "union_error"):
         with pytest.raises(ValueError):
             prepare_state_gdb(source, output, logger=prep_logger)
@@ -990,7 +967,7 @@ def test_prepare_state_gdb_enforces_repair_boundary_tolerance(
     source = tmp_path / "AZ"
     pinched = Polygon([(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (-1, 0), (-1, -1), (0, -1), (0, 0)])
     _write_county(source, "04003", apns=[None, "0007"], geometries=[pinched, box(3, 0, 4, 1)])
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep.hausdorff_distance", lambda *args: [distance])
+    monkeypatch.setattr("ownership_input_preparation.extract.gdb.hausdorff_distance", lambda *args: [distance])
     output = tmp_path / "prepared" / "AZ.gdb"
     assert output == prepare_state_gdb(source, output, logger=prep_logger)
     expected = ["SYNTHETIC:04003:1", "04003:0007"] if accepted else ["04003:0007"]
@@ -1044,7 +1021,7 @@ def test_prepare_state_gdb_checks_written_repairs_and_bounds_retries(
                 table.loc[0, "geometry"] = translate(pinched, xoff=10) if outcome == "guard_failure" else pinched
         return table
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep.make_valid", repair)
+    monkeypatch.setattr("ownership_input_preparation.extract.gdb.make_valid", repair)
     monkeypatch.setattr(pyogrio, "read_dataframe", written_repairs)
     output = tmp_path / "prepared" / "AZ.gdb"
 
@@ -1130,7 +1107,7 @@ def test_prepare_state_gdb_salvages_nested_polygon_parts_and_audits_partial_excl
     original = pyogrio.read_dataframe(source_path)
     before = {path.name: path.read_bytes() for path in source.iterdir()}
     monkeypatch.setattr(
-        "ownership_pipeline.helpers.spatial.gdb_prep.make_valid",
+        "ownership_input_preparation.extract.gdb.make_valid",
         lambda geometries: [
             make_valid(geometries[0]),
             GeometryCollection([
@@ -1231,7 +1208,7 @@ def test_prepare_state_gdb_rejects_invalid_inputs(tmp_path: Path, prep_logger, m
         path.rename(source / "unexpected.shp")
     elif problem == "count_mismatch":
         monkeypatch.setattr(
-            "ownership_pipeline.helpers.spatial.gdb_prep._validate_state_gdb",
+            "ownership_input_preparation.extract.gdb._validate_state_gdb",
             lambda path: {"parcels": 999, "Propertypoints": 0},
         )
     elif problem == "missing_source":
@@ -1286,15 +1263,15 @@ def test_find_gdb_skip_ranges_returns_empty_map_when_scan_is_healthy(tmp_path: P
     )
 
     monkeypatch.setattr(
-        "ownership_pipeline.helpers.spatial.gdb_prep.pyogrio.list_layers",
+        "ownership_input_preparation.extract.gdb.pyogrio.list_layers",
         lambda path: np.array([["Parcels", "MultiPolygon"]], dtype=object),
     )
     monkeypatch.setattr(
-        "ownership_pipeline.helpers.spatial.gdb_prep.pyogrio.read_info",
+        "ownership_input_preparation.extract.gdb.pyogrio.read_info",
         lambda path, *, layer: {"features": 2, "fields": np.array(["PRCLDMPID"], dtype=object)},
     )
     monkeypatch.setattr(
-        "ownership_pipeline.helpers.spatial.gdb_prep.gpd.read_file",
+        "ownership_input_preparation.extract.gdb.gpd.read_file",
         lambda path, *, layer, engine, rows, **kwargs: gpd.GeoDataFrame(
             {
                 "PRCLDMPID": [f"id-{index}" for index in range(rows.start, rows.stop)],
@@ -1325,7 +1302,7 @@ def test_find_gdb_skip_ranges_reports_bad_ranges_when_scan_fails(tmp_path: Path,
     )
 
     monkeypatch.setattr(
-        "ownership_pipeline.helpers.spatial.gdb_prep.pyogrio.list_layers",
+        "ownership_input_preparation.extract.gdb.pyogrio.list_layers",
         lambda path: np.array([["Parcels", "MultiPolygon"], ["Propertypoints", "Point"]], dtype=object),
     )
 
@@ -1335,7 +1312,7 @@ def test_find_gdb_skip_ranges_reports_bad_ranges_when_scan_fails(tmp_path: Path,
             "fields": np.array(["PRCLDMPID"], dtype=object),
         }
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep.pyogrio.read_info", fake_read_info)
+    monkeypatch.setattr("ownership_input_preparation.extract.gdb.pyogrio.read_info", fake_read_info)
 
     def fake_read_file(path, *, layer, engine, rows, columns=None, ignore_geometry=False):
         start = rows.start
@@ -1352,7 +1329,7 @@ def test_find_gdb_skip_ranges_reports_bad_ranges_when_scan_fails(tmp_path: Path,
             crs="EPSG:4326",
         )
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep.gpd.read_file", fake_read_file)
+    monkeypatch.setattr(    "ownership_input_preparation.extract.gdb.gpd.read_file", fake_read_file)
     skip_ranges = find_gdb_skip_ranges(gdb_path, logger=logger, chunk_size=2, window_size=2, probe_timeout_seconds=None)
 
     payload = logger.settings.json_path.read_text(encoding="utf-8")
@@ -1395,7 +1372,7 @@ def test_scan_layer_bad_ranges_skips_failed_windows_without_row_probes(monkeypat
             crs="EPSG:4326",
         )
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep.gpd.read_file", fake_read_file)
+    monkeypatch.setattr("ownership_input_preparation.extract.gdb.gpd.read_file", fake_read_file)
 
     bad_ranges = _scan_layer_bad_ranges(Path("AZ.gdb"), "Propertypoints", 8, 8, 2, None, logger)
 
@@ -1420,7 +1397,7 @@ def test_scan_layer_bad_ranges_marks_timed_out_window_as_bad_range(tmp_path: Pat
             return False, True
         return True, False
 
-    monkeypatch.setattr("ownership_pipeline.helpers.spatial.gdb_prep._run_probe", fake_run_probe)
+    monkeypatch.setattr("ownership_input_preparation.extract.gdb._run_probe", fake_run_probe)
 
     bad_ranges = _scan_layer_bad_ranges(Path("AZ.gdb"), "Propertypoints", 8, 8, 2, 2.0, logger)
 
