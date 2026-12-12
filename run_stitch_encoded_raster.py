@@ -15,7 +15,7 @@ for package_name in (
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
-sys.path.insert(0, str(PACKAGES_ROOT / "input_parcels"))
+sys.path.insert(0, str(PACKAGES_ROOT))  # flat packages (input_parcels) import from the packages root
 
 from input_parcels import read_state_boundaries  # noqa: E402
 from ownership_pipeline import (  # noqa: E402

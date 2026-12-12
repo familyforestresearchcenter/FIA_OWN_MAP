@@ -22,7 +22,7 @@ SKIPPED_STATES = {"AK", "HI"}
 
 for package_name in ("ownership_pipeline", "ownership_classifier", "name_matching", "ownership_shared"):
     sys.path.insert(0, str(REPO_ROOT / "packages" / package_name / "src"))
-sys.path.insert(0, str(REPO_ROOT / "packages" / "input_parcels"))
+sys.path.insert(0, str(REPO_ROOT / "packages"))  # flat packages (input_parcels) import from the packages root
 
 from input_parcels import (  # noqa: E402
     find_gdb_skip_ranges, load_prepared_gdb_manifest, prepare_state_gdb, prepared_input_provenance,

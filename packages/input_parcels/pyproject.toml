@@ -16,9 +16,11 @@ dependencies = [
   "shapely>=2.0",
 ]
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["input_parcels*"]
+[tool.setuptools]
+packages = ["input_parcels", "input_parcels.helpers"]
+
+[tool.setuptools.package-dir]
+input_parcels = "."
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
