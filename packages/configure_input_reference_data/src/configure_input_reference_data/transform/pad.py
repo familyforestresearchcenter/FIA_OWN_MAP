@@ -43,14 +43,15 @@ def _matches(values: pd.Series, code: str, name: str) -> pd.Series:
 
 
 def classify_owner(own_type: pd.Series, mang_name: pd.Series) -> pd.Series:
-    """Return the INC_Field code (25 federal, 31 state, 32 local) per feature, or 0 when not public land."""
+    """Return the GOV_Flag (2 federal, 3 state, 4 local) per feature, or 0 when not public land.
+
+    Forest Service management makes a feature federal regardless of its owner type.
+    """
     own = own_type.fillna("").str.strip().str.upper()
     mang = mang_name.fillna("").str.strip().str.upper()
-    # Designation boundaries count as Federal only when the Forest Service manages them.
-    forest_service_designation = _matches(own, "DESG", "DESIGNATION") & _matches(mang, "USFS", "FOREST SERVICE")
     codes = np.select(
-        [_matches(own, "FED", "FEDERAL") | forest_service_designation, _matches(own, "STAT", "STATE"), _matches(own, "LOC", "LOCAL")],
-        [25, 31, 32],
+        [_matches(own, "FED", "FEDERAL") | _matches(mang, "USFS", "FOREST SERVICE"), _matches(own, "STAT", "STATE"), _matches(own, "LOC", "LOCAL")],
+        [2, 3, 4],
         default=0,
     )
     return pd.Series(codes, index=own_type.index, dtype="int16")
@@ -69,8 +70,8 @@ def main() -> int:
         layer_name = _resolve_layer_name(gdb_paths[0])
         table = gpd.read_file(gdb_paths[0], layer=layer_name, columns=["Own_Type", "Mang_Name"])
 
-    table["INC_Field"] = classify_owner(table["Own_Type"], table["Mang_Name"])
-    table = table.loc[table["INC_Field"] > 0, ["INC_Field", "geometry"]]
+    table["GOV_Flag"] = classify_owner(table["Own_Type"], table["Mang_Name"])
+    table = table.loc[table["GOV_Flag"] > 0, ["GOV_Flag", "geometry"]]
     if table.empty:
         raise ValueError(f"No qualifying public-land or Forest Service features were found in {pad_zip_path.name}.")
 

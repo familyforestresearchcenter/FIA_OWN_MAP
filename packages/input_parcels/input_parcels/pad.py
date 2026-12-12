@@ -6,7 +6,7 @@ from .logging import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
 from ownership_shared.schemas.parcel_columns import GEOMETRY_COL, PARCEL_ID_COL
 from .helpers.geometry import TARGET_CRS, ensure_crs
 
-PAD_CLASS_TO_FLAG = {25: 2, 31: 3, 32: 4}
+PAD_GOV_FLAGS = (2, 3, 4)
 
 
 def read_pad_footprint(
@@ -17,16 +17,16 @@ def read_pad_footprint(
     table = gpd.read_file(
         str(path),
         engine="pyogrio",
-        columns=["INC_Field", GEOMETRY_COL],
+        columns=["GOV_Flag", GEOMETRY_COL],
         rows=rows,
     )
     table = ensure_crs(table)
     table = gpd.GeoDataFrame(
-        table.loc[table["INC_Field"].isin(PAD_CLASS_TO_FLAG)].copy(),
+        table.loc[table["GOV_Flag"].isin(PAD_GOV_FLAGS)].copy(),
         geometry=GEOMETRY_COL,
         crs=TARGET_CRS,
     )
-    table["GOV_Flag"] = table["INC_Field"].map(PAD_CLASS_TO_FLAG).astype("int8")
+    table["GOV_Flag"] = table["GOV_Flag"].astype("int8")
     return table[["GOV_Flag", GEOMETRY_COL]].copy()
 
 

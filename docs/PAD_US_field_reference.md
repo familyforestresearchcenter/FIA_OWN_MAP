@@ -5,8 +5,8 @@ The pipeline builds its overlay from PAD-US 4.1 (`data/reference_layers/2025/pad
 
 ## Current selection rule (`packages/configure_input_reference_data/src/configure_input_reference_data/transform/pad.py`)
 
-- 25 Federal: `Own_Type` is FED or contains FEDERAL, or `Mang_Type` is FED or contains FEDERAL, or `Mang_Name` is USFS or contains FOREST SERVICE (tested first).
-- 31 State: `Own_Type` is STAT. 32 Local: `Own_Type` is LOC.
+- 2 Federal: `Own_Type` is FED or contains FEDERAL, or `Mang_Name` is USFS or contains FOREST SERVICE (any `Own_Type`; tested first). `Mang_Type` is not used.
+- 3 State: `Own_Type` is STAT. 4 Local: `Own_Type` is LOC. The codes are written to the overlay's `GOV_Flag` column.
 
 ## Owner and manager lookups (`Own_Name`/`Mang_Name` and `Own_Type`/`Mang_Type`)
 

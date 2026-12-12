@@ -24,6 +24,20 @@ def test_pad_footprint_reads_real_layer() -> None:
     assert set(result["GOV_Flag"].unique()).issubset({2, 3, 4})
 
 
+def test_pad_footprint_keeps_only_government_flags(tmp_path) -> None:
+    source = gpd.GeoDataFrame(
+        {"GOV_Flag": [2, 0, 3, 4], "geometry": [Polygon([(i, 0), (i, 1), (i + 1, 1), (i + 1, 0)]) for i in range(4)]},
+        geometry="geometry",
+        crs="EPSG:4269",
+    )
+    path = tmp_path / "pad.shp"
+    source.to_file(path)
+
+    got = read_pad_footprint(path)
+
+    assert [2, 3, 4] == got["GOV_Flag"].tolist()
+
+
 def test_pad_footprint_applies_ranked_overlay_to_parcels() -> None:
     parcel_gdf = gpd.GeoDataFrame(
         {

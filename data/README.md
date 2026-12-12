@@ -73,15 +73,15 @@ Production rule:
 - keep units where the owner class was **federal**, **state**, or **local**
 - also keep units where the manager was **Forest Service**
 
-The output uses the `INC_Field` values expected by the pipeline:
-- `25` = federal
-- `31` = state
-- `32` = local
+The output stores a single `GOV_Flag` attribute (the value the pipeline reads):
+- `2` = federal
+- `3` = state
+- `4` = local
 
 The builder accepts full category names and the PAD codes `FED`, `STAT`, and
-`LOC`, plus `USFS` for Forest Service managers. Federal ownership, federal
-management, and Forest Service matches take precedence over state/local
-ownership. An empty selection is rejected before replacing an existing overlay.
+`LOC`, plus `USFS` for Forest Service managers. Federal ownership and Forest
+Service management (any owner type) take precedence over state/local
+ownership. `Mang_Type` is not used. An empty selection is rejected before replacing an existing overlay.
 
 Stored here:
 - `data\pad_public_fs_overlay.shp`

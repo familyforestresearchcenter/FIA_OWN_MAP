@@ -43,16 +43,16 @@ def test_pad_builder_handles_source_codes_names_and_empty_results(tmp_path: Path
     builder = pad
     monkeypatch.chdir(tmp_path)
     rows = [
-        (" fed ", "", "", 25),
-        ("STAT", "", "", 31),
-        ("LOC", "", "", 32),
-        ("PVT", "USFS", "PVT", None),
-        ("STAT", "OTHER", "FED", 31),
+        (" fed ", "", "", 2),
+        ("STAT", "", "", 3),
+        ("LOC", "", "", 4),
+        ("PVT", "USFS", "PVT", 2),
+        ("STAT", "OTHER", "FED", 3),
         ("NGO", "OTHER", "NGO", None),
         ("TRIB", "OTHER", "TRIB", None),
         ("JNT", "OTHER", "LOC", None),
-        ("STAT", "USFS", "STAT", 31),
-        ("DESG", "USFS", "FED", 25),
+        ("STAT", "USFS", "STAT", 2),
+        ("DESG", "USFS", "FED", 2),
         ("DESG", "FWS", "FED", None),
     ]
     if source_format == "no_public_land":
@@ -101,20 +101,20 @@ def test_pad_builder_handles_source_codes_names_and_empty_results(tmp_path: Path
 
     assert 0 == actual_status
     expected = [row[3] for row in rows if row[3] is not None]
-    assert expected == actual["INC_Field"].tolist()
+    assert expected == actual["GOV_Flag"].tolist()
     expected = [index for index, row in enumerate(rows) if row[3] is not None]
     assert expected == actual.geometry.bounds["minx"].tolist()
 
 
-def test_classify_owner_maps_codes_names_and_forest_service_designations() -> None:
+def test_classify_owner_maps_codes_names_and_forest_service_management() -> None:
     import pandas as pd
 
-    own_type = pd.Series([" fed ", "State", "LOC", "DESG", "DESG", "PVT", None])
-    mang_name = pd.Series(["", "", "", "USFS", "FWS", "", ""])
+    own_type = pd.Series([" fed ", "State", "LOC", "DESG", "DESG", "PVT", None, "STAT", "PVT"])
+    mang_name = pd.Series(["", "", "", "USFS", "FWS", "", "", "Forest Service", "OTHER"])
 
     actual = pad.classify_owner(own_type, mang_name).tolist()
 
-    assert [25, 31, 32, 25, 0, 0, 0] == actual
+    assert [2, 3, 4, 2, 0, 0, 0, 2, 0] == actual
 
 
 def test_recode_block_requires_canopy_threshold_and_skips_excluded_and_nodata() -> None:

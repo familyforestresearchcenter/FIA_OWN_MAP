@@ -48,7 +48,7 @@ def test_apply_raster_source_overlays_updates_gap_pixels_and_gives_tribal_preced
     _write_geojson(
         pad_path,
         gpd.GeoDataFrame(
-            {"INC_Field": [31], "geometry": [box(0, 0, 1, 2)]},
+            {"GOV_Flag": [3], "geometry": [box(0, 0, 1, 2)]},
             geometry="geometry",
             crs="EPSG:4326",
         ),
@@ -82,7 +82,7 @@ def test_apply_raster_source_overlays_fills_unresolved_owner_pixels(tmp_path: Pa
     _write_raster(owncd_raster_path, np.array([[-99, 41], [-99, -99]], dtype=np.int16), dtype="int16", nodata=-98)
     _write_geojson(
         pad_path,
-        gpd.GeoDataFrame({"INC_Field": [25], "geometry": [box(0, 0, 1, 1)]}, geometry="geometry", crs="EPSG:4326"),
+        gpd.GeoDataFrame({"GOV_Flag": [2], "geometry": [box(0, 0, 1, 1)]}, geometry="geometry", crs="EPSG:4326"),
     )
     _write_geojson(
         tribal_path,
@@ -115,7 +115,7 @@ def test_build_encoded_ownership_landcover_raster_runs_end_to_end(tmp_path: Path
     _write_geojson(
         pad_path,
         gpd.GeoDataFrame(
-            {"INC_Field": [25], "geometry": [box(1, 1, 2, 2)]},
+            {"GOV_Flag": [2], "geometry": [box(1, 1, 2, 2)]},
             geometry="geometry",
             crs="EPSG:4326",
         ),
@@ -184,7 +184,7 @@ def test_state_grid_preserves_parcels_and_encodes_territory_beyond_parcel_bounds
     boundary = gpd.GeoDataFrame(geometry=[box(0, -2, 4, 2)], crs="EPSG:4326")
     _write_geojson(
         pad_path,
-        gpd.GeoDataFrame({"INC_Field": [31]}, geometry=[box(0, 0, 4, 2)], crs="EPSG:4326"),
+        gpd.GeoDataFrame({"GOV_Flag": [3]}, geometry=[box(0, 0, 4, 2)], crs="EPSG:4326"),
     )
     _write_geojson(
         tribal_path,

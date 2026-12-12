@@ -14,15 +14,15 @@ Tribal lands and county boundaries have no transform: the runners use the downlo
 ## PAD public-land overlay
 
 1. Extracts the single file geodatabase from the PAD-US zip and finds the layer that has `Own_Type` and `Mang_Name`.
-2. Recodes into `INC_Field` (accepts PAD codes or full names, case-insensitive):
+2. Recodes into `GOV_Flag` (accepts PAD codes or full names, case-insensitive):
 
-| `Own_Type` | `INC_Field` |
+| Match | `GOV_Flag` |
 |---|---|
-| Federal (`FED`), or Designation (`DESG`) when `Mang_Name` is Forest Service (`USFS`) | `25` |
-| State (`STAT`) | `31` |
-| Local (`LOC`) | `32` |
+| `Own_Type` Federal (`FED`), or `Mang_Name` Forest Service (`USFS`) with any `Own_Type` | `2` |
+| `Own_Type` State (`STAT`) | `3` |
+| `Own_Type` Local (`LOC`) | `4` |
 
-3. Drops all other features, keeps only `INC_Field` and geometry, and writes a shapefile (old sidecar files are cleared first).
+3. Drops all other features, keeps only `GOV_Flag` and geometry, and writes a shapefile (old sidecar files are cleared first).
 4. Fails before overwriting when nothing qualifies.
 
 Source geometry is not repaired; invalid geometries in the source are carried through.
