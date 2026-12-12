@@ -10,6 +10,7 @@ import pyogrio
 from .logging import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
 from ownership_shared.schemas.parcel_columns import GEOMETRY_COL, PARCEL_ID_COL
 from .helpers.geometry import unique_columns
+from .helpers.ranges import slice_around_skip_ranges
 
 DEFAULT_POINT_COLUMNS = (
     "OWN1", "OWN2", "MCAREOFNAM", "MHSNUMB", "MPREDIR", "MSTNAME", "MMODE",
@@ -368,7 +369,7 @@ def _read_points_with_skip_ranges(
 ):
     start = 0 if rows is None or isinstance(rows, int) else rows.start or 0
     stop = feature_count if rows is None else (rows if isinstance(rows, int) else rows.stop)
-    read_slices = _slice_around_skip_ranges(start, stop, skip_ranges)
+    read_slices = slice_around_skip_ranges(start, stop, skip_ranges)
     chunks: list[pd.DataFrame | gpd.GeoDataFrame] = []
     for slice_start, slice_stop in read_slices:
         for chunk_start in range(slice_start, slice_stop, max(1, chunk_size)):
@@ -393,20 +394,6 @@ def _read_points_with_skip_ranges(
     result.attrs["skipped_ranges"] = [f"{max(start, skip_start)}-{min(stop, skip_stop) - 1}" for skip_start, skip_stop in skip_ranges if skip_stop > start and skip_start < stop]
     result.attrs["skipped_row_count"] = sum(_range_size(value) for value in result.attrs["skipped_ranges"])
     return result
-
-
-def _slice_around_skip_ranges(start: int, stop: int, skip_ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    slices: list[tuple[int, int]] = []
-    cursor = start
-    for skip_start, skip_stop in skip_ranges:
-        if skip_stop <= cursor or skip_start >= stop:
-            continue
-        if cursor < skip_start:
-            slices.append((cursor, min(skip_start, stop)))
-        cursor = max(cursor, skip_stop)
-    if cursor < stop:
-        slices.append((cursor, stop))
-    return slices
 
 
 def _read_points_with_ogr2ogr(

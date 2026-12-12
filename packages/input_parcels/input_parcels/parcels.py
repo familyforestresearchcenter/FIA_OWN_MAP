@@ -6,6 +6,7 @@ import pyogrio
 
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics
 from .helpers.geometry import TARGET_CRS, ensure_crs, unique_columns
+from .helpers.ranges import slice_around_skip_ranges
 from ownership_shared.schemas.parcel_columns import (
     AREA_COL,
     CENTROID_COL,
@@ -284,7 +285,7 @@ def _read_parcels_with_skip_ranges(
     stop = feature_count if rows is None else (rows if isinstance(rows, int) else rows.stop)
     chunks = [
         gpd.read_file(gdb_path, layer=layer_name, engine="pyogrio", columns=resolved_columns, rows=slice(slice_start, slice_stop))
-        for slice_start, slice_stop in _slice_around_skip_ranges(start, stop, skip_ranges)
+        for slice_start, slice_stop in slice_around_skip_ranges(start, stop, skip_ranges)
     ]
     if not chunks:
         return gpd.GeoDataFrame(columns=unique_columns(resolved_columns, GEOMETRY_COL), geometry=GEOMETRY_COL)
@@ -310,22 +311,8 @@ def _read_parcel_ids_with_skip_ranges(
             rows=slice(slice_start, slice_stop),
             read_geometry=False,
         )
-        for slice_start, slice_stop in _slice_around_skip_ranges(0, feature_count, skip_ranges)
+        for slice_start, slice_stop in slice_around_skip_ranges(0, feature_count, skip_ranges)
     ]
     if not chunks:
         return pd.Series(dtype=object)
     return pd.concat(chunks, ignore_index=True)[parcel_id_col].dropna().astype(str).drop_duplicates(keep="first")
-
-
-def _slice_around_skip_ranges(start: int, stop: int, skip_ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    slices: list[tuple[int, int]] = []
-    cursor = start
-    for skip_start, skip_stop in skip_ranges:
-        if skip_stop <= cursor or skip_start >= stop:
-            continue
-        if cursor < skip_start:
-            slices.append((cursor, min(skip_start, stop)))
-        cursor = max(cursor, skip_stop)
-    if cursor < stop:
-        slices.append((cursor, stop))
-    return slices

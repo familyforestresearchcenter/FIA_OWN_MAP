@@ -391,6 +391,42 @@ PARCEL_COVERAGE_CHANGED = LogDefinition(
 )
 
 
+def id_set(table, id_col: str) -> set[str]:
+    return set(table[id_col].dropna().astype(str))
+
+
+def assert_parcel_coverage(
+    logger: StructuredLogger,
+    stage_name: str,
+    before_ids: set[str],
+    after_table,
+    id_col: str,
+    *,
+    source_package: str,
+) -> None:
+    """Log coverage metrics and raise if a parcel-preserving step added or dropped ids."""
+    after_ids = id_set(after_table, id_col)
+    metrics = coverage_metrics(before_ids, after_ids)
+    for name, value in metrics.items():
+        logger.metric(stage_name, name, value, source_package=source_package, details={"id_col": id_col})
+    if metrics[MetricNames.MISSING_ID_COUNT] > 0 or metrics[MetricNames.EXTRA_ID_COUNT] > 0:
+        logger.emit(
+            PARCEL_COVERAGE_CHANGED,
+            stage_name=stage_name,
+            source_package=source_package,
+            details={
+                **metrics,
+                "id_col": id_col,
+                "sample_missing_ids": sorted(before_ids - after_ids)[:25],
+                "sample_extra_ids": sorted(after_ids - before_ids)[:25],
+            },
+        )
+        raise RuntimeError(
+            f"{stage_name} changed coverage for {id_col}: "
+            f"missing={metrics[MetricNames.MISSING_ID_COUNT]} extra={metrics[MetricNames.EXTRA_ID_COUNT]}"
+        )
+
+
 def log_step_timing(
     logger: StructuredLogger,
     *,

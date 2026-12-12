@@ -21,11 +21,11 @@ from .logging import (
     MetricNames,
     PACKAGE_NAME,
     StructuredLogger,
-    coverage_metrics,
     dataframe_metrics,
     default_structured_logger,
     log_step_timing,
 )
+from ownership_shared.logging import assert_parcel_coverage, id_set
 from .settings import RuntimeSettings
 
 
@@ -279,32 +279,9 @@ class OwnershipPipelineOrchestrator:
         return distributed
 
     def _assert_coverage(self, stage_name: str, before_ids: set[str], after_table, id_col: str) -> None:
-        after_ids = self._id_set(after_table, id_col)
-        metrics = coverage_metrics(before_ids, after_ids)
-        for name, value in metrics.items():
-            self.logger.metric(
-                stage_name,
-                name,
-                value,
-                source_package=PACKAGE_NAME,
-                details={"id_col": id_col},
-            )
-        if metrics[MetricNames.MISSING_ID_COUNT] > 0 or metrics[MetricNames.EXTRA_ID_COUNT] > 0:
-            self.logger.emit(
-                LogDefinitions.PARCEL_COVERAGE_CHANGED,
-                stage_name=stage_name,
-                source_package=PACKAGE_NAME,
-                details={
-                    **metrics,
-                    "id_col": id_col,
-                    "sample_missing_ids": sorted(before_ids - after_ids)[:25],
-                    "sample_extra_ids": sorted(after_ids - before_ids)[:25],
-                },
-            )
-            raise RuntimeError(
-                f"{stage_name} changed coverage for {id_col}: "
-                f"missing={metrics[MetricNames.MISSING_ID_COUNT]} extra={metrics[MetricNames.EXTRA_ID_COUNT]}"
-            )
+        assert_parcel_coverage(
+            self.logger, stage_name, before_ids, after_table, id_col, source_package=PACKAGE_NAME,
+        )
 
     def _log_dataset_metrics(
         self,
@@ -330,9 +307,7 @@ class OwnershipPipelineOrchestrator:
                 source_package=PACKAGE_NAME,
             )
 
-    @staticmethod
-    def _id_set(table, id_col: str) -> set[str]:
-        return set(table[id_col].dropna().astype(str))
+    _id_set = staticmethod(id_set)
 
 
 @lru_cache(maxsize=1)

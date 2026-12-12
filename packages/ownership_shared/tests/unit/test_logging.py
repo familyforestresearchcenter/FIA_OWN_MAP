@@ -1,7 +1,9 @@
 import csv
 
+import pandas as pd
 import pytest
 
+from ownership_shared.logging import assert_parcel_coverage
 from ownership_shared import (
     WARN,
     IssueRegistry,
@@ -29,6 +31,21 @@ def test_structured_logger_records_metrics() -> None:
     assert logger.metric_count_by_stage["shared"] == 1
     assert logger.metrics["shared"][0]["name"] == MetricNames.ROW_COUNT
     assert logger.metrics["shared"][0]["value"] == 3
+
+
+def test_assert_parcel_coverage_passes_when_ids_match_and_records_metrics() -> None:
+    logger = StructuredLogger()
+
+    assert_parcel_coverage(logger, "stage", {"a", "b"}, pd.DataFrame({"id": ["a", "b"]}), "id", source_package="pkg")
+
+    assert logger.metric_count_by_stage["stage"] == 2
+
+
+def test_assert_parcel_coverage_raises_when_ids_change() -> None:
+    logger = StructuredLogger()
+
+    with pytest.raises(RuntimeError, match="missing=1 extra=1"):
+        assert_parcel_coverage(logger, "stage", {"a", "b"}, pd.DataFrame({"id": ["a", "c"]}), "id", source_package="pkg")
 
 
 def test_issue_registry_enriches_targeted_issue_events(tmp_path) -> None:

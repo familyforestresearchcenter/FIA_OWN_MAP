@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import partial
 from pathlib import Path
 from time import perf_counter
 
@@ -14,12 +15,12 @@ from .tribal import apply_tribal_to_parcels, read_tribal_footprint
 from .helpers.geometry import unique_columns
 from .logging import (
     LogDefinitions,
-    MetricNames,
     PACKAGE_NAME,
     StructuredLogger,
-    coverage_metrics,
     log_step_timing,
 )
+from ownership_shared.logging import assert_parcel_coverage
+from ownership_shared.logging import id_set as _id_set
 from ownership_shared.schemas.parcel_columns import JOIN_INDEX_COL, PARCEL_ID_COL
 
 
@@ -177,43 +178,7 @@ def build_parcel_table(
     return parcel_table
 
 
-def _assert_coverage(
-    logger: StructuredLogger,
-    stage_name: str,
-    before_ids: set[str],
-    after_table,
-    id_col: str,
-) -> None:
-    after_ids = _id_set(after_table, id_col)
-    metrics = coverage_metrics(before_ids, after_ids)
-    for name, value in metrics.items():
-        logger.metric(
-            stage_name,
-            name,
-            value,
-            source_package=PACKAGE_NAME,
-            details={"id_col": id_col},
-        )
-    if metrics[MetricNames.MISSING_ID_COUNT] > 0 or metrics[MetricNames.EXTRA_ID_COUNT] > 0:
-        logger.emit(
-            LogDefinitions.PARCEL_COVERAGE_CHANGED,
-            stage_name=stage_name,
-            source_package=PACKAGE_NAME,
-            details={
-                **metrics,
-                "id_col": id_col,
-                "sample_missing_ids": sorted(before_ids - after_ids)[:25],
-                "sample_extra_ids": sorted(after_ids - before_ids)[:25],
-            },
-        )
-        raise RuntimeError(
-            f"{stage_name} changed coverage for {id_col}: "
-            f"missing={metrics[MetricNames.MISSING_ID_COUNT]} extra={metrics[MetricNames.EXTRA_ID_COUNT]}"
-        )
-
-
-def _id_set(table, id_col: str) -> set[str]:
-    return set(table[id_col].dropna().astype(str))
+_assert_coverage = partial(assert_parcel_coverage, source_package=PACKAGE_NAME)
 
 
 def _build_chunked_parcel_table(
