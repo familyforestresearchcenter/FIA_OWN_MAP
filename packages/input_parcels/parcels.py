@@ -196,7 +196,7 @@ def strip_parcels(
     missing = [column for column in resolved_columns if column not in parcel_table.columns]
     if missing:
         raise KeyError(f"Missing columns: {missing}")
-    return _copy_table(parcel_table.loc[:, resolved_columns].copy(), crs=parcel_table.crs)
+    return _copy_table(parcel_table.loc[:, resolved_columns], crs=parcel_table.crs)
 
 
 def remove_duplicate_parcels(
@@ -204,7 +204,7 @@ def remove_duplicate_parcels(
     *,
     parcel_id_col: str = PARCEL_ID_COL,
 ) -> gpd.GeoDataFrame:
-    return _copy_table(parcel_table.drop_duplicates(subset=[parcel_id_col], keep="first").copy(), crs=parcel_table.crs)
+    return _copy_table(parcel_table.drop_duplicates(subset=[parcel_id_col], keep="first"), crs=parcel_table.crs)
 
 
 def clean_parcels(

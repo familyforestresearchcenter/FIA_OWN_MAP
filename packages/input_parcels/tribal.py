@@ -31,10 +31,9 @@ def apply_tribal_to_parcels(
     flag_col: str = "IL_Flag",
     logger: StructuredLogger | None = None,
 ) -> gpd.GeoDataFrame:
-    target = ensure_crs(parcel_table)
-    target = target.copy()
+    target = ensure_crs(parcel_table).copy()
     parcel_points = gpd.GeoDataFrame(
-        target[[parcel_id_col, centroid_col]].copy(),
+        target[[parcel_id_col, centroid_col]],
         geometry=centroid_col,
         crs=TARGET_CRS,
     )

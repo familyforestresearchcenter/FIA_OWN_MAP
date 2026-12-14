@@ -1,7 +1,6 @@
 import os
 import json
 import shutil
-from dataclasses import replace
 from pathlib import Path
 from time import perf_counter
 
@@ -18,7 +17,7 @@ from input_parcels.gdb import (
 from input_parcels.points import DEFAULT_POINT_COLUMNS
 from input_parcels.points import apply_points_to_parcels, clean_points, read_points
 from input_parcels.parcels import read_parcels
-from input_parcels.log_events import LogDefinitions, LoggingSettings, StructuredLogger
+from input_parcels.log_events import LoggingSettings, StructuredLogger
 
 
 @pytest.fixture

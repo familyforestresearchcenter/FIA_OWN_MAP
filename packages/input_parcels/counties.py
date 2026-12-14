@@ -55,13 +55,13 @@ def apply_counties_to_parcels(
     geometry_col: str = GEOMETRY_COL,
     logger: StructuredLogger | None = None,
 ) -> gpd.GeoDataFrame:
-    counties = ensure_crs(county_table).loc[:, ["COUNTYFP", "NAME", geometry_col]].copy()
+    counties = ensure_crs(county_table).loc[:, ["COUNTYFP", "NAME", geometry_col]]
     target = ensure_crs(parcel_table).copy()
     target["COUNTY_NAME"] = None
     target["COUNTY_FIPS"] = None
 
     parcel_points = gpd.GeoDataFrame(
-        target[[parcel_id_col, centroid_col]].copy(),
+        target[[parcel_id_col, centroid_col]],
         geometry=centroid_col,
         crs=TARGET_CRS,
     )
@@ -74,7 +74,7 @@ def apply_counties_to_parcels(
     fallback_ids = target.loc[missing_mask, parcel_id_col].dropna().astype(str).head(25).tolist()
     if missing_mask.any():
         missing_parcels = gpd.GeoDataFrame(
-            target.loc[missing_mask, [parcel_id_col, geometry_col]].copy(),
+            target.loc[missing_mask, [parcel_id_col, geometry_col]],
             geometry=geometry_col,
             crs=TARGET_CRS,
         )

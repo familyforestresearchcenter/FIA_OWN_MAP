@@ -209,8 +209,8 @@ def clean_points(
             )
             logger.flush()
         raise KeyError(f"Missing columns: {missing}")
-    stripped = points_table.loc[:, resolved_columns].copy()
-    deduped = stripped.drop_duplicates(subset=[parcel_id_col], keep="first").copy()
+    stripped = points_table.loc[:, resolved_columns]
+    deduped = stripped.drop_duplicates(subset=[parcel_id_col], keep="first")
     duplicate_rows_dropped = len(stripped) - len(deduped)
     if logger is not None and duplicate_rows_dropped > 0:
         duplicate_ids = (
