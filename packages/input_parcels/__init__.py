@@ -1,5 +1,6 @@
 from .counties import read_state_boundaries
-from .gdb import StateInputError, prepare_state_gdb, state_input_failure_details
+from .errors import StateInputError, state_input_failure_details
+from .gdb import prepare_state_gdb
 from .manifest import load_prepared_gdb_manifest, prepared_input_provenance, write_prepared_gdb_manifest
 from .skip_ranges import find_gdb_skip_ranges
 from .points import DEFAULT_POINT_COLUMNS

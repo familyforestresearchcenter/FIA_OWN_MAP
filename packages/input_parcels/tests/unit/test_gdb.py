@@ -803,12 +803,12 @@ def test_prepare_state_gdb_excludes_unsafe_repairs_but_keeps_library_errors_fata
             "union_error": GeometryCollection([box(0, 0, 1, 1), Point(2, 0)]),
         }[repair_output]]
 
-    monkeypatch.setattr("input_parcels.gdb.make_valid", unsafe_repair)
+    monkeypatch.setattr("input_parcels.geometry_repair.make_valid", unsafe_repair)
     if repair_output == "union_error":
         def failed_union(*args):
             raise GEOSException("PRIVATE GEOMETRY DETAILS")
 
-        monkeypatch.setattr("input_parcels.gdb.union_all", failed_union)
+        monkeypatch.setattr("input_parcels.geometry_repair.union_all", failed_union)
     if repair_output in ("geos_error", "union_error"):
         with pytest.raises(ValueError):
             prepare_state_gdb(source, output, logger=prep_logger)
@@ -864,7 +864,7 @@ def test_prepare_state_gdb_enforces_repair_boundary_tolerance(
     source = tmp_path / "AZ"
     pinched = Polygon([(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (-1, 0), (-1, -1), (0, -1), (0, 0)])
     _write_county(source, "04003", apns=[None, "0007"], geometries=[pinched, box(3, 0, 4, 1)])
-    monkeypatch.setattr("input_parcels.gdb.hausdorff_distance", lambda *args: [distance])
+    monkeypatch.setattr("input_parcels.geometry_repair.hausdorff_distance", lambda *args: [distance])
     output = tmp_path / "prepared" / "AZ.gdb"
     assert output == prepare_state_gdb(source, output, logger=prep_logger)
     expected = ["SYNTHETIC:04003:1", "04003:0007"] if accepted else ["04003:0007"]
@@ -918,7 +918,7 @@ def test_prepare_state_gdb_checks_written_repairs_and_bounds_retries(
                 table.loc[0, "geometry"] = translate(pinched, xoff=10) if outcome == "guard_failure" else pinched
         return table
 
-    monkeypatch.setattr("input_parcels.gdb.make_valid", repair)
+    monkeypatch.setattr("input_parcels.geometry_repair.make_valid", repair)
     monkeypatch.setattr(pyogrio, "read_dataframe", written_repairs)
     output = tmp_path / "prepared" / "AZ.gdb"
 
@@ -1004,7 +1004,7 @@ def test_prepare_state_gdb_salvages_nested_polygon_parts_and_audits_partial_excl
     original = pyogrio.read_dataframe(source_path)
     before = {path.name: path.read_bytes() for path in source.iterdir()}
     monkeypatch.setattr(
-        "input_parcels.gdb.make_valid",
+        "input_parcels.geometry_repair.make_valid",
         lambda geometries: [
             make_valid(geometries[0]),
             GeometryCollection([

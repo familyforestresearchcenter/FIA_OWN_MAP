@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import json
-from math import isfinite
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -10,39 +8,12 @@ from time import perf_counter
 import geopandas as gpd
 import pandas as pd
 import pyogrio
-from shapely import hausdorff_distance, is_valid_reason, make_valid, union_all
-from shapely.geometry import GeometryCollection, MultiPolygon, Polygon
-from shapely.geometry.base import BaseGeometry
-from shapely.errors import GEOSException
 
+from .errors import StateInputError, state_input_failure_details
+from .geometry_repair import repair_missing_parcel_geometry
 from .log_events import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
 from .points import DEFAULT_POINT_COLUMNS
 from .helpers.geometry import TARGET_CRS
-
-
-GEOMETRY_BOUNDARY_TOLERANCE_DEGREES = 1e-9
-GEOMETRY_AREA_TOLERANCE_SQUARE_METRES = 1e-6
-GEOMETRY_AREA_RELATIVE_TOLERANCE = 1e-9
-
-
-class StateInputError(ValueError):
-    def __init__(self, reason: str, message: str, **details: object) -> None:
-        super().__init__(message)
-        self.details = {"reason": reason, "error_message": " ".join(message.split())[:500], **details}
-
-
-def state_input_failure_details(error: Exception) -> dict:
-    details = {
-        "exception_type": type(error).__name__, "reason": "source_operation_failed",
-        "error_message": "Source data could not be read or prepared; inspect the recorded county and phase.",
-    }
-    if isinstance(error, StateInputError):
-        details.update(error.details)
-    elif isinstance(error, json.JSONDecodeError):
-        details.update(reason="invalid_manifest_json", error_message="Prepared input manifest is not valid JSON.")
-    elif isinstance(error, OSError):
-        details.update(reason="input_io_failed", error_message="Input could not be read or written; check its availability, permissions, and free space.")
-    return details
 
 
 def prepare_state_gdb(
@@ -361,215 +332,6 @@ def _read_county_input(path: Path, layer: str, fips: str, logger: StructuredLogg
     return table[columns + ["geometry"]].to_crs(TARGET_CRS)
 
 
-def _polygonal_parts(geometry: BaseGeometry) -> list[BaseGeometry]:
-    if isinstance(geometry, (Polygon, MultiPolygon)):
-        return [geometry]
-    if isinstance(geometry, GeometryCollection):
-        return [part for component in geometry.geoms for part in _polygonal_parts(component)]
-    return []
-
-
-def _repair_preservation_checks(
-    original: gpd.GeoSeries, repaired: gpd.GeoSeries,
-) -> tuple[pd.Series, pd.Series, pd.Series]:
-    boundary_distance = pd.Series(
-        hausdorff_distance(
-            original.to_crs(TARGET_CRS).boundary.array,
-            repaired.to_crs(TARGET_CRS).boundary.array,
-        ),
-        index=repaired.index,
-    )
-    original_area = original.to_crs("EPSG:5070").area
-    repaired_area = repaired.to_crs("EPSG:5070").area
-    area_change = (repaired_area - original_area).abs()
-    area_tolerance = (original_area.abs() * GEOMETRY_AREA_RELATIVE_TOLERANCE).clip(lower=GEOMETRY_AREA_TOLERANCE_SQUARE_METRES)
-    acceptable = (
-        ~repaired.is_empty & repaired.is_valid & repaired.geom_type.isin(("Polygon", "MultiPolygon"))
-        & boundary_distance.map(isfinite) & boundary_distance.le(GEOMETRY_BOUNDARY_TOLERANCE_DEGREES)
-        & original_area.map(isfinite) & repaired_area.map(isfinite)
-        & original_area.gt(0) & repaired_area.gt(0) & area_change.le(area_tolerance)
-    )
-    return acceptable, boundary_distance, area_change
-
-
-def _roundtrip_repaired_geometry(repaired: gpd.GeoSeries) -> gpd.GeoSeries:
-    # Older GDB targets coerce 64-bit integer fields to floating point.
-    source_rows = (repaired.index + 1).astype(str)
-    probe = gpd.GeoDataFrame(
-        {"source_row_number": source_rows}, geometry=repaired.to_crs(TARGET_CRS), index=repaired.index,
-    )
-    with TemporaryDirectory(prefix="parcel_repair_roundtrip_") as temporary:
-        path = Path(temporary) / "repairs.gdb"
-        pyogrio.write_dataframe(
-            probe, path, layer="parcels", driver="OpenFileGDB",
-            geometry_type="MultiPolygon", promote_to_multi=True,
-        )
-        written = pyogrio.read_dataframe(path, layer="parcels")
-    if "source_row_number" not in written or written["source_row_number"].tolist() != source_rows.tolist():
-        raise StateInputError(
-            "geometry_repair_roundtrip_mismatch",
-            "Repair write validation changed source-row coverage; no repaired output was published.",
-        )
-    written.index = repaired.index
-    return written.geometry
-
-
-def _repair_missing_parcel_geometry(
-    parcels: gpd.GeoDataFrame, fips: str, logger: StructuredLogger, *, source_name: str,
-) -> gpd.GeoDataFrame:
-    missing = parcels.loc[parcels["PRCLDMPID"].isna()].geometry
-    invalid = missing.loc[~missing.is_valid]
-    if invalid.empty:
-        return parcels
-    started = perf_counter()
-    status = "failed"
-    reasons = pd.Series(is_valid_reason(invalid.array)).str.split("[", regex=False).str[0].value_counts().sort_index()
-    details = {
-        "county_fips": fips, "source_name": source_name, "layer_name": "parcels",
-        "invalid_geometry_count": len(invalid),
-        "invalid_geometry_reasons": {reason: int(count) for reason, count in reasons.items()},
-    }
-    try:
-        repaired = gpd.GeoSeries(make_valid(invalid.array), index=invalid.index, crs=invalid.crs)
-        collections = repaired.index[repaired.geom_type.eq("GeometryCollection")]
-        for index in collections:
-            repaired.loc[index] = union_all(_polygonal_parts(repaired.loc[index]))
-        polygonal = ~repaired.is_empty & repaired.is_valid & repaired.geom_type.isin(("Polygon", "MultiPolygon"))
-        rejected = pd.Series("geometry_repair_not_polygonal", index=repaired.index[~polygonal], dtype="string")
-        candidates = repaired.loc[polygonal]
-        # Source area remains an estimate because these geometries are invalid.
-        original_area = invalid.to_crs("EPSG:5070").area
-        boundary_distance = pd.Series(dtype="float64")
-        area_change = pd.Series(dtype="float64")
-        write_failures: dict[int, str] = {}
-        retry_rejections: dict[int, str] = {}
-        if not candidates.empty:
-            acceptable, boundary_distance, area_change = _repair_preservation_checks(
-                invalid.loc[candidates.index], candidates,
-            )
-            rejected = pd.concat([
-                rejected,
-                pd.Series("geometry_repair_changes_footprint", index=candidates.index[~acceptable], dtype="string"),
-            ])
-        accepted = candidates.loc[~candidates.index.isin(rejected.index)]
-        if not accepted.empty:
-            written = _roundtrip_repaired_geometry(accepted)
-            stable = ~written.is_empty & written.is_valid & written.geom_type.isin(("Polygon", "MultiPolygon"))
-            write_failures = {
-                int(index): str(is_valid_reason(written.loc[index])).split("[", 1)[0]
-                for index in written.index[~stable]
-            }
-            if write_failures:
-                logger.emit(
-                    LogDefinitions.STATE_INPUT_WARNING, stage_name="state_input", source_package=PACKAGE_NAME,
-                    details={
-                        "reason": "missing_id_geometry_write_retry", "source_name": source_name,
-                        "county_fips": fips, "affected_row_count": len(write_failures), "maximum_retry_count": 1,
-                    },
-                )
-                retry = gpd.GeoSeries(
-                    make_valid(written.loc[list(write_failures)].array),
-                    index=list(write_failures), crs=written.crs,
-                )
-                for index in retry.index[retry.geom_type.eq("GeometryCollection")]:
-                    retry.loc[index] = union_all(_polygonal_parts(retry.loc[index]))
-                # Check retries against the original source, never the rounded intermediate.
-                retry = retry.to_crs(invalid.crs)
-                retry_ok, retry_boundary, retry_area = _repair_preservation_checks(invalid.loc[retry.index], retry)
-                boundary_distance.loc[retry.index] = retry_boundary
-                area_change.loc[retry.index] = retry_area
-                repaired.loc[retry.index] = retry
-                retry_rejections = {int(index): "geometry_repair_changes_footprint" for index in retry.index[~retry_ok]}
-                retry_candidates = retry.loc[retry_ok]
-                if not retry_candidates.empty:
-                    retry_written = _roundtrip_repaired_geometry(retry_candidates)
-                    retry_stable = ~retry_written.is_empty & retry_written.is_valid & retry_written.geom_type.isin(("Polygon", "MultiPolygon"))
-                    retry_rejections.update({
-                        int(index): "geometry_repair_not_write_stable"
-                        for index in retry_written.index[~retry_stable]
-                    })
-                accepted = pd.concat([accepted.drop(index=list(write_failures)), retry.loc[~retry.index.isin(retry_rejections)]])
-                accepted = accepted.sort_index()
-                rejected = pd.concat([
-                    rejected,
-                    pd.Series("geometry_repair_not_write_stable", index=list(retry_rejections), dtype="string"),
-                ])
-        salvaged = accepted.index.intersection(collections)
-        write_repaired = accepted.index.intersection(list(write_failures))
-        for index in rejected.index.union(salvaged).union(write_repaired).sort_values():
-            excluded = index in rejected.index
-            measurements = {
-                "original_area_square_metres_estimate": original_area.loc[index],
-                "boundary_distance_degrees": boundary_distance.get(index),
-                "area_change_square_metres": area_change.get(index),
-            }
-            logger.emit(
-                LogDefinitions.STATE_INPUT_WARNING, stage_name="state_input", source_package=PACKAGE_NAME,
-                details={
-                    "reason": (
-                        "missing_id_geometry_excluded_record" if excluded else
-                        "missing_id_geometry_salvaged_record" if index in salvaged else
-                        "missing_id_geometry_write_repaired_record"
-                    ),
-                    "source_name": source_name, "layer_name": "parcels", "county_fips": fips,
-                    "source_row_number": int(index) + 1,
-                    "source_invalid_geometry_reason": str(is_valid_reason(invalid.loc[index])).split("[", 1)[0],
-                    "repair_rejection_reason": str(rejected.loc[index]) if excluded else None,
-                    "repaired_geometry_type": repaired.loc[index].geom_type if repaired.loc[index] is not None else None,
-                    "repaired_geometry_is_valid": bool(repaired.loc[index].is_valid) if repaired.loc[index] is not None else None,
-                    "repaired_geometry_is_empty": bool(repaired.loc[index].is_empty) if repaired.loc[index] is not None else None,
-                    "polygon_parts_extracted": index in collections,
-                    "initial_written_validity_reason": write_failures.get(index),
-                    "write_retry_count": int(index in write_failures),
-                    "write_retry_rejection_reason": retry_rejections.get(index),
-                    **{name: float(value) if value is not None and isfinite(value) else None for name, value in measurements.items()},
-                },
-            )
-        parcels = parcels.drop(index=rejected.index).copy()
-        if not accepted.empty:
-            parcels.loc[accepted.index, parcels.geometry.name] = accepted
-            logger.emit(
-                LogDefinitions.STATE_INPUT_WARNING, stage_name="state_input", source_package=PACKAGE_NAME,
-                details={
-                    **details, "reason": "missing_id_geometry_repaired", "repair_method": "make_valid",
-                    "affected_row_count": len(accepted), "salvaged_collection_count": len(salvaged),
-                    "write_repaired_count": len(write_repaired),
-                    "maximum_boundary_distance_degrees": float(boundary_distance.loc[accepted.index].max()),
-                    "maximum_area_change_square_metres": float(area_change.loc[accepted.index].max()),
-                    "elapsed_seconds": perf_counter() - started,
-                },
-            )
-        if not rejected.empty:
-            excluded_area = original_area.loc[rejected.index]
-            measured = excluded_area.map(isfinite) & excluded_area.ge(0)
-            logger.emit(
-                LogDefinitions.STATE_INPUT_WARNING, stage_name="state_input", source_package=PACKAGE_NAME,
-                details={
-                    **details, "reason": "missing_id_geometry_excluded",
-                    "excluded_row_count": len(rejected), "retained_row_count": len(parcels),
-                    "write_rejected_count": len(retry_rejections),
-                    "exclusion_reason_counts": {reason: int(count) for reason, count in rejected.value_counts().sort_index().items()},
-                    "excluded_area_square_metres_estimate": float(excluded_area.loc[measured].sum()),
-                    "unavailable_area_estimate_count": int((~measured).sum()),
-                    "area_estimate_basis": "invalid_source_geometry_epsg_5070",
-                    "elapsed_seconds": perf_counter() - started,
-                },
-            )
-        status = "complete"
-        return parcels
-    except GEOSException:
-        raise StateInputError(
-            "geometry_repair_failed", "Missing-ID polygon repair failed; no repaired output was published.",
-            affected_row_count=len(invalid), **details,
-        ) from None
-    finally:
-        log_step_timing(
-            logger, stage_name="state_input", step_name="repair_missing_parcel_geometry",
-            elapsed_seconds=perf_counter() - started, row_count=len(invalid), details={"status": status},
-        )
-        logger.flush()
-
-
 def _assign_synthetic_parcel_ids(
     parcels: gpd.GeoDataFrame, fips: str, indices: pd.Index | list[int],
 ) -> None:
@@ -587,7 +349,7 @@ def _assign_synthetic_parcel_ids(
 def _assign_missing_parcel_ids(
     parcels: gpd.GeoDataFrame, fips: str, logger: StructuredLogger, *, source_name: str,
 ) -> gpd.GeoDataFrame:
-    parcels = _repair_missing_parcel_geometry(parcels, fips, logger, source_name=source_name)
+    parcels = repair_missing_parcel_geometry(parcels, fips, logger, source_name=source_name)
     missing = parcels.loc[parcels["PRCLDMPID"].isna()]
     retained = []
     for position, geometry in enumerate(missing.geometry):
