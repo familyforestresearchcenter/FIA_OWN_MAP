@@ -6,7 +6,8 @@ Converts raw state parcel inputs into the parcel table the ownership pipeline co
 
 Flat modules directly in the package folder (`packages\input_parcels\`, imported as `input_parcels` with `packages\` on the path; no `src\` and no nested folder), one per capability:
 
-- `gdb.py` compiles and validates a state GDB.
+- `gdb.py` compiles and validates a state GDB (source discovery, county compile, GDB validation).
+- `county_input.py` reads and normalizes one loose county shapefile (keys, synthetic IDs, point cleanup).
 - `errors.py` holds `StateInputError` and its failure-detail mapping.
 - `geometry_repair.py` repairs invalid missing-ID parcel polygons with footprint-preservation checks.
 - `manifest.py` writes and verifies the prepared-input manifest (provenance, counts, checksums, skip ranges).
