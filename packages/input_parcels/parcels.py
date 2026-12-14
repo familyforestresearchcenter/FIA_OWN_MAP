@@ -17,6 +17,8 @@ from ownership_shared.schemas.parcel_columns import (
     PARCEL_ID_COL,
 )
 
+PROJECTED_CRS = "EPSG:5070"  # equal-area CRS for acres and centroids; intentionally fixed
+
 
 def read_parcels(
     gdb_path: str | Path,
@@ -121,7 +123,6 @@ def preprocess_parcels_from_gdb(
     centroid_col: str = CENTROID_COL,
     latitude_col: str = LATITUDE_COL,
     longitude_col: str = LONGITUDE_COL,
-    join_index_start: int = 0,
     logger: StructuredLogger | None = None,
 ) -> gpd.GeoDataFrame:
     loaded = read_parcels(
@@ -157,11 +158,7 @@ def preprocess_parcels_from_gdb(
             },
         )
     final = calculate_parcel_metrics(
-        assign_join_index(
-            cleaned,
-            join_index_col=join_index_col,
-            start_index=join_index_start,
-        ),
+        assign_join_index(cleaned, join_index_col=join_index_col),
         geometry_col=geometry_col,
         area_col=area_col,
         centroid_col=centroid_col,
@@ -181,13 +178,14 @@ def preprocess_parcels_from_gdb(
     return final
 
 
-def strip_parcels(
+def clean_parcels(
     parcel_table: gpd.GeoDataFrame,
     *,
     keep_columns: tuple[str, ...] | list[str] | None = None,
     parcel_id_col: str = PARCEL_ID_COL,
     geometry_col: str = GEOMETRY_COL,
 ) -> gpd.GeoDataFrame:
+    """Keep the id, geometry and requested columns, then drop repeated ids (first wins)."""
     resolved_columns = (
         unique_columns(keep_columns, parcel_id_col, geometry_col)
         if keep_columns is not None
@@ -196,33 +194,8 @@ def strip_parcels(
     missing = [column for column in resolved_columns if column not in parcel_table.columns]
     if missing:
         raise KeyError(f"Missing columns: {missing}")
-    return _copy_table(parcel_table.loc[:, resolved_columns], crs=parcel_table.crs)
-
-
-def remove_duplicate_parcels(
-    parcel_table: gpd.GeoDataFrame,
-    *,
-    parcel_id_col: str = PARCEL_ID_COL,
-) -> gpd.GeoDataFrame:
-    return _copy_table(parcel_table.drop_duplicates(subset=[parcel_id_col], keep="first"), crs=parcel_table.crs)
-
-
-def clean_parcels(
-    parcel_table: gpd.GeoDataFrame,
-    *,
-    keep_columns: tuple[str, ...] | list[str] | None = None,
-    parcel_id_col: str = PARCEL_ID_COL,
-    geometry_col: str = GEOMETRY_COL,
-) -> gpd.GeoDataFrame:
-    return remove_duplicate_parcels(
-        strip_parcels(
-            parcel_table,
-            keep_columns=keep_columns,
-            parcel_id_col=parcel_id_col,
-            geometry_col=geometry_col,
-        ),
-        parcel_id_col=parcel_id_col,
-    )
+    deduped = parcel_table.loc[:, resolved_columns].drop_duplicates(subset=[parcel_id_col], keep="first")
+    return _copy_table(deduped, crs=parcel_table.crs)
 
 
 def assign_join_index(
@@ -230,9 +203,8 @@ def assign_join_index(
     *,
     join_index_col: str = JOIN_INDEX_COL,
     start_index: int = 0,
-    output_crs: str = TARGET_CRS,
 ) -> gpd.GeoDataFrame:
-    table = ensure_crs(parcel_table, output_crs).copy()
+    table = ensure_crs(parcel_table).copy()
     table[join_index_col] = range(start_index, start_index + len(table))
     return _copy_table(table, crs=table.crs)
 
@@ -245,13 +217,11 @@ def calculate_parcel_metrics(
     centroid_col: str = CENTROID_COL,
     latitude_col: str = LATITUDE_COL,
     longitude_col: str = LONGITUDE_COL,
-    output_crs: str = TARGET_CRS,
-    projected_crs: str = "EPSG:5070",
 ) -> gpd.GeoDataFrame:
-    table = ensure_crs(parcel_table, output_crs).copy()
-    projected_geometry = parcel_table[geometry_col].to_crs(projected_crs)
+    table = ensure_crs(parcel_table).copy()
+    projected_geometry = parcel_table[geometry_col].to_crs(PROJECTED_CRS)
     projected_centroids = projected_geometry.centroid
-    centroids = gpd.GeoSeries(projected_centroids, crs=projected_crs).to_crs(output_crs)
+    centroids = gpd.GeoSeries(projected_centroids, crs=PROJECTED_CRS).to_crs(TARGET_CRS)
     table[area_col] = projected_geometry.area / 4046.8564224
     table[centroid_col] = centroids.values
     table[longitude_col] = centroids.x
@@ -259,9 +229,9 @@ def calculate_parcel_metrics(
     result = _copy_table(table, crs=table.crs)
     result.attrs["metadata"] = {
         **parcel_table.attrs.get("metadata", {}),
-        "area_crs": projected_crs,
-        "output_crs": output_crs,
-        "centroid_crs": projected_crs,
+        "area_crs": PROJECTED_CRS,
+        "output_crs": TARGET_CRS,
+        "centroid_crs": PROJECTED_CRS,
     }
     return result
 

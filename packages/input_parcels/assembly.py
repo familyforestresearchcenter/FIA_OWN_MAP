@@ -32,14 +32,9 @@ def build_parcel_table(
     *,
     parcel_columns: list[str] | tuple[str, ...] | None = None,
     point_columns: list[str] | tuple[str, ...] | None = None,
-    parcel_rows: slice | int | None = None,
     parcel_chunk_size: int | None = None,
     parcel_skip_ranges: list[tuple[int, int]] | None = None,
-    point_rows: slice | int | None = None,
     point_skip_ranges: list[tuple[int, int]] | None = None,
-    county_rows: slice | int | None = None,
-    tribal_rows: slice | int | None = None,
-    pad_rows: slice | int | None = None,
     logger: StructuredLogger,
 ) -> gpd.GeoDataFrame:
     logger.emit(
@@ -49,16 +44,13 @@ def build_parcel_table(
         details={"source": "build_ownership_dataset"},
     )
     started = perf_counter()
-    if parcel_chunk_size is not None and parcel_rows is None:
+    if parcel_chunk_size is not None:
         parcel_table = _build_chunked_parcel_table(
             gdb_path,
             county_path,
             tribal_path,
             pad_path,
             parcel_columns=parcel_columns,
-            county_rows=county_rows,
-            tribal_rows=tribal_rows,
-            pad_rows=pad_rows,
             parcel_chunk_size=parcel_chunk_size,
             parcel_skip_ranges=parcel_skip_ranges,
             logger=logger,
@@ -67,7 +59,6 @@ def build_parcel_table(
         parcel_table = preprocess_parcels_from_gdb(
             gdb_path,
             keep_columns=parcel_columns,
-            rows=parcel_rows,
             skip_ranges=parcel_skip_ranges,
             logger=logger,
         )
@@ -80,9 +71,9 @@ def build_parcel_table(
         )
         baseline_ids = _id_set(parcel_table, PARCEL_ID_COL)
         for step_name, overlay_table, apply_fn in (
-            ("county_overlay", read_counties(county_path, rows=county_rows), apply_counties_to_parcels),
-            ("tribal_overlay", read_tribal_footprint(tribal_path, rows=tribal_rows), apply_tribal_to_parcels),
-            ("pad_overlay", read_pad_footprint(pad_path, rows=pad_rows), apply_pad_to_parcels),
+            ("county_overlay", read_counties(county_path), apply_counties_to_parcels),
+            ("tribal_overlay", read_tribal_footprint(tribal_path), apply_tribal_to_parcels),
+            ("pad_overlay", read_pad_footprint(pad_path), apply_pad_to_parcels),
         ):
             step_started = perf_counter()
             parcel_table = apply_fn(parcel_table, overlay_table, logger=logger)
@@ -97,7 +88,7 @@ def build_parcel_table(
 
     baseline_ids = _id_set(parcel_table, PARCEL_ID_COL)
     point_columns = unique_columns(point_columns, *DEFAULT_POINT_COLUMNS) if point_columns is not None else list(DEFAULT_POINT_COLUMNS)
-    if parcel_chunk_size is not None and point_rows is None:
+    if parcel_chunk_size is not None:
         point_chunk_size = max(1, int(parcel_chunk_size))
         parcel_ids = baseline_ids
         point_chunks: list[pd.DataFrame] = []
@@ -135,7 +126,6 @@ def build_parcel_table(
         raw_points_table = read_points(
             gdb_path,
             keep_columns=point_columns,
-            rows=point_rows,
             include_geometry=False,
             skip_ranges=point_skip_ranges,
             logger=logger,
@@ -188,9 +178,6 @@ def _build_chunked_parcel_table(
     pad_path: str | Path,
     *,
     parcel_columns: list[str] | tuple[str, ...] | None,
-    county_rows: slice | int | None,
-    tribal_rows: slice | int | None,
-    pad_rows: slice | int | None,
     parcel_chunk_size: int,
     parcel_skip_ranges: list[tuple[int, int]] | None,
     logger: StructuredLogger,
@@ -199,9 +186,9 @@ def _build_chunked_parcel_table(
     feature_count = parcel_feature_count(gdb_path)
     join_index_lookup = pd.Series(range(feature_count), index=read_parcel_id_order(gdb_path, skip_ranges=parcel_skip_ranges))
     overlay_steps = (
-        ("county_overlay", read_counties(county_path, rows=county_rows), apply_counties_to_parcels),
-        ("tribal_overlay", read_tribal_footprint(tribal_path, rows=tribal_rows), apply_tribal_to_parcels),
-        ("pad_overlay", read_pad_footprint(pad_path, rows=pad_rows), apply_pad_to_parcels),
+        ("county_overlay", read_counties(county_path), apply_counties_to_parcels),
+        ("tribal_overlay", read_tribal_footprint(tribal_path), apply_tribal_to_parcels),
+        ("pad_overlay", read_pad_footprint(pad_path), apply_pad_to_parcels),
     )
     elapsed = {"parcel_preprocess": 0.0, **{step_name: 0.0 for step_name, _, _ in overlay_steps}}
     chunks: list[gpd.GeoDataFrame] = []
