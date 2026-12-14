@@ -1,5 +1,4 @@
 import json
-import shutil
 from pathlib import Path
 
 import geopandas as gpd
@@ -8,46 +7,13 @@ import pyogrio
 import pytest
 from shapely.geometry import Point, Polygon, box
 
-from input_parcels.gdb import (
-    load_prepared_gdb_manifest, prepare_state_gdb, prepared_input_provenance, write_prepared_gdb_manifest,
-)
+from county_fixtures import write_county as _write_county
+from input_parcels.gdb import prepare_state_gdb
 from input_parcels.skip_ranges import find_gdb_skip_ranges
 from input_parcels.points import DEFAULT_POINT_COLUMNS
 from input_parcels.points import apply_points_to_parcels, clean_points, read_points
 from input_parcels.parcels import read_parcels
-from input_parcels.log_events import LoggingSettings, StructuredLogger
 
-
-@pytest.fixture
-def prep_logger(tmp_path: Path) -> StructuredLogger:
-    return StructuredLogger(
-        state_or_region="AZ",
-        settings=LoggingSettings(
-            json_path=tmp_path / "input_log.json", debug_enabled=True, console_output=False,
-            issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
-            fail_on_unknown_issue_code=True,
-        ),
-    )
-
-
-def _write_county(
-    source: Path, fips: str, *, point: bool = False, apns=None, owners=None, geometries=None, ids=None,
-) -> Path:
-    source.mkdir(parents=True, exist_ok=True)
-    apns = ["0007"] if apns is None else apns
-    columns = {"FIPS": [fips] * len(apns), "PARCELAPN": apns}
-    if ids is not None:
-        columns["PRCLDMPID"] = ids
-    if point:
-        columns.update({column: [""] * len(apns) for column in DEFAULT_POINT_COLUMNS if column != "MCAREOFNAM"})
-        columns["OWN1"] = ["SYNTHETIC OWNER"] * len(apns) if owners is None else owners
-    geometries = geometries if geometries is not None else [
-        Point(index + 0.5, 0.5) if point else box(index, 0, index + 1, 1) for index in range(len(apns))
-    ]
-    table = gpd.GeoDataFrame(columns, geometry=geometries, crs="EPSG:4269")
-    path = source / f"{'ParcelPoints' if point else 'Parcels'}_{fips}.shp"
-    pyogrio.write_dataframe(table, path, driver="ESRI Shapefile")
-    return path
 
 
 def test_prepare_state_gdb_appends_counties_and_preserves_join_identity(tmp_path: Path, prep_logger) -> None:
@@ -110,72 +76,6 @@ def test_prepare_state_gdb_passes_existing_state_through_without_rewriting(tmp_p
     assert before == {p.name: p.read_bytes() for p in prepared.iterdir() if p.is_file()}
     assert not unused.exists()
     assert prep_logger.events[-1]["details"]["compiled"] is False
-
-
-def test_prepared_manifest_survives_transfer_and_preserves_scan_ranges(tmp_path: Path, prep_logger) -> None:
-    source = tmp_path / "source"
-    _write_county(source, "04003")
-    _write_county(source, "04003", point=True)
-    prepared = prepare_state_gdb(source, tmp_path / "prepared" / "AZ.gdb", logger=prep_logger)
-    archive = tmp_path / "2015.7z"
-    archive.write_bytes(b"synthetic source archive")
-    provenance = prepared_input_provenance(archive)
-    manifest_path = tmp_path / "prepared_input.json"
-    write_prepared_gdb_manifest(
-        prepared, manifest_path, year=2015, skip_ranges={"parcels": [(0, 1)]}, provenance=provenance,
-    )
-    transferred = tmp_path / "transfer" / "AZ.gdb"
-    shutil.copytree(prepared, transferred)
-
-    actual = load_prepared_gdb_manifest(transferred, manifest_path, year=2015, provenance=provenance)
-
-    assert {"parcels": [[0, 1]]} == actual["skip_ranges"]
-    assert {"parcels": 1, "Propertypoints": 1} == actual["feature_counts"]
-    assert "AZ" == actual["state"]
-    assert actual["gdb_files"]
-    assert all(not Path(name).is_absolute() for name in actual["gdb_files"])
-    assert str(tmp_path) not in manifest_path.read_text(encoding="utf-8")
-
-
-@pytest.mark.parametrize("problem", [
-    "year", "state", "status", "version", "counts", "boolean_counts", "hash", "extra_file", "provenance",
-    "missing_ranges", "unknown_layer", "negative_range", "reversed_range", "outside_range",
-    "boolean_range", "overlapping_ranges", "malformed_json",
-])
-def test_prepared_manifest_rejects_stale_or_invalid_inputs(tmp_path: Path, prep_logger, problem: str) -> None:
-    source = tmp_path / "source"
-    _write_county(source, "04003")
-    prepared = prepare_state_gdb(source, tmp_path / "prepared" / "AZ.gdb", logger=prep_logger)
-    path = tmp_path / "prepared_input.json"
-    provenance = {"source": "synthetic"}
-    manifest = write_prepared_gdb_manifest(prepared, path, year=2015, skip_ranges={}, provenance=provenance)
-    if problem in ("year", "state", "status", "version"):
-        field, value = {
-            "year": ("year", 2025), "state": ("state", "DE"),
-            "status": ("status", "pending"), "version": ("schema_version", 2),
-        }[problem]
-        manifest[field] = value
-    elif problem == "counts":
-        manifest["feature_counts"]["parcels"] = 2
-    elif problem == "boolean_counts":
-        manifest["feature_counts"]["parcels"] = True
-    elif problem == "hash":
-        manifest["gdb_files"][next(iter(manifest["gdb_files"]))] = "incorrect"
-    elif problem == "extra_file":
-        (prepared / "unrecorded.txt").write_text("unexpected", encoding="utf-8")
-    elif problem == "provenance":
-        manifest["provenance"] = {"source": "different"}
-    else:
-        manifest["skip_ranges"] = {
-            "missing_ranges": None, "unknown_layer": {"other": []},
-            "negative_range": {"parcels": [[-1, 1]]}, "reversed_range": {"parcels": [[1, 0]]},
-            "outside_range": {"parcels": [[0, 2]]}, "boolean_range": {"parcels": [[False, 1]]},
-            "overlapping_ranges": {"parcels": [[0, 1], [0, 1]]}, "malformed_json": {},
-        }[problem]
-    path.write_text("{" if problem == "malformed_json" else json.dumps(manifest), encoding="utf-8")
-
-    with pytest.raises(ValueError):
-        load_prepared_gdb_manifest(prepared, path, year=2015, provenance=provenance)
 
 
 def test_prepare_state_gdb_excludes_blank_point_apns_without_losing_parcels(tmp_path: Path, prep_logger) -> None:
@@ -1205,7 +1105,7 @@ def test_prepare_state_gdb_rejects_invalid_inputs(tmp_path: Path, prep_logger, m
         path.rename(source / "unexpected.shp")
     elif problem == "count_mismatch":
         monkeypatch.setattr(
-            "input_parcels.gdb._validate_state_gdb",
+            "input_parcels.gdb.validate_state_gdb",
             lambda path: {"parcels": 999, "Propertypoints": 0},
         )
     elif problem == "missing_source":
