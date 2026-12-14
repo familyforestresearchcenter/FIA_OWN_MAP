@@ -1,13 +1,13 @@
 from .counties import read_state_boundaries
 from .gdb import (
     StateInputError,
-    find_gdb_skip_ranges,
     load_prepared_gdb_manifest,
     prepare_state_gdb,
     prepared_input_provenance,
     state_input_failure_details,
     write_prepared_gdb_manifest,
 )
+from .skip_ranges import find_gdb_skip_ranges
 from .points import DEFAULT_POINT_COLUMNS
 from .log_events import LogDefinitions, LoggingSettings, StructuredLogger, default_structured_logger
 from .assembly import build_parcel_table

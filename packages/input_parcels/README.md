@@ -6,7 +6,8 @@ Converts raw state parcel inputs into the parcel table the ownership pipeline co
 
 Flat modules directly in the package folder (`packages\input_parcels\`, imported as `input_parcels` with `packages\` on the path; no `src\` and no nested folder), one per capability:
 
-- `gdb.py` compiles and validates a state GDB (skip-range scan, manifest).
+- `gdb.py` compiles and validates a state GDB (manifest).
+- `skip_ranges.py` scans GDB layers for unreadable row ranges.
 - `parcels.py`, `points.py`, `counties.py`, `pad.py` and `tribal.py` read one source each and apply it to the parcel table.
 - `assembly.py` joins them into the parcel table (`build_parcel_table`).
 - `helpers\geometry.py` holds shared geometry utilities.
