@@ -10,6 +10,26 @@ from input_parcels import LoggingSettings, StructuredLogger, build_parcel_table
 from input_parcels import assembly as preprocessing_module
 
 
+def test_build_parcel_table_logs_unreported_failure_once(tmp_path: Path, monkeypatch) -> None:
+    logger = StructuredLogger(settings=LoggingSettings(json_path=tmp_path / "logs" / "preprocessing.json"))
+
+    def failing_preprocess(*args, **kwargs):
+        raise RuntimeError("C:\\private\\path failed")
+
+    monkeypatch.setattr(preprocessing_module, "preprocess_parcels_from_gdb", failing_preprocess)
+
+    try:
+        build_parcel_table("gdb", "county", "tribal", "pad", logger=logger)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("expected RuntimeError")
+
+    errors = logger.events_by_level["ERROR"]
+    assert [event["issue_code"] for event in errors] == ["PARCEL_TABLE_BUILD_FAILED"]
+    assert errors[0]["details"] == {"exception_type": "RuntimeError"}
+
+
 def test_build_parcel_table_runs_full_preparation(tmp_path: Path, monkeypatch) -> None:
     logger = StructuredLogger(
         settings=LoggingSettings(json_path=tmp_path / "logs" / "preprocessing.json", debug_enabled=True)
@@ -93,7 +113,8 @@ def test_build_parcel_table_runs_full_preparation(tmp_path: Path, monkeypatch) -
     assert "points_read" in step_names
     assert "points_clean" in step_names
     assert "points_overlay" in step_names
-
+    warn_events = [event for event in payload["events"]["WARN"] if event["issue_code"] == "PARCEL_ROWS_SKIPPED"]
+    assert [event["details"]["skipped_row_count"] for event in warn_events] == [2]
 
 def test_build_parcel_table_chunking_matches_unchunked_output(tmp_path: Path, monkeypatch) -> None:
     logger = StructuredLogger(

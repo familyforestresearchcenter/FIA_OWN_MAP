@@ -68,6 +68,12 @@ class LogDefinitions:
     PROPERTY_POINTS_RECOVERY_SKIPPED_ROWS = _definition(
         "PROPERTY_POINTS_RECOVERY_SKIPPED_ROWS", WARN, "issue", "Property-point chunk recovery skipped unreadable rows.",
     )
+    PARCEL_TABLE_BUILD_FAILED = _definition(
+        "PARCEL_TABLE_BUILD_FAILED", ERROR, "issue", "Parcel table build failed.",
+    )
+    PARCEL_ROWS_SKIPPED = _definition(
+        "PARCEL_ROWS_SKIPPED", WARN, "issue", "Unreadable parcel rows were skipped using pre-scanned skip ranges.",
+    )
     PROPERTY_POINTS_READ_STARTED = _definition(
         "PROPERTY_POINTS_READ_STARTED", DEBUG, "trace", "Property-point read started.",
     )

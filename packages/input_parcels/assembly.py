@@ -30,6 +30,32 @@ def build_parcel_table(
     tribal_path: str | Path,
     pad_path: str | Path,
     *,
+    logger: StructuredLogger,
+    **options,
+) -> gpd.GeoDataFrame:
+    """Build the parcel table; options are parcel_columns, point_columns, parcel_chunk_size, parcel_skip_ranges, point_skip_ranges."""
+    errors_before = logger.event_count_by_level.get("ERROR", 0)
+    try:
+        return _build_parcel_table(gdb_path, county_path, tribal_path, pad_path, logger=logger, **options)
+    except Exception as exc:
+        # Inner steps that already emitted their own ERROR own that failure; log only unreported ones.
+        if logger.event_count_by_level.get("ERROR", 0) == errors_before:
+            logger.emit(
+                LogDefinitions.PARCEL_TABLE_BUILD_FAILED,
+                stage_name="preprocessing",
+                source_package=PACKAGE_NAME,
+                details={"exception_type": type(exc).__name__},
+            )
+        logger.flush()
+        raise
+
+
+def _build_parcel_table(
+    gdb_path: str | Path,
+    county_path: str | Path,
+    tribal_path: str | Path,
+    pad_path: str | Path,
+    *,
     parcel_columns: list[str] | tuple[str, ...] | None = None,
     point_columns: list[str] | tuple[str, ...] | None = None,
     parcel_chunk_size: int | None = None,
@@ -44,6 +70,17 @@ def build_parcel_table(
         details={"source": "build_ownership_dataset"},
     )
     started = perf_counter()
+    if parcel_skip_ranges:
+        logger.emit(
+            LogDefinitions.PARCEL_ROWS_SKIPPED,
+            stage_name="preprocessing",
+            source_package=PACKAGE_NAME,
+            details={
+                "skipped_row_count": sum(stop - start for start, stop in parcel_skip_ranges),
+                "range_count": len(parcel_skip_ranges),
+                "sample_skipped_ranges": [list(pair) for pair in parcel_skip_ranges[:25]],
+            },
+        )
     if parcel_chunk_size is not None:
         parcel_table = _build_chunked_parcel_table(
             gdb_path,

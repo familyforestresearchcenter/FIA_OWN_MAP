@@ -160,9 +160,9 @@ def read_points(
             stage_name="preprocessing",
             source_package=PACKAGE_NAME,
             details={
-                "gdb_path": str(gdb_path),
+                "source_path": str(gdb_path),
                 "layer_candidates": layer_candidates,
-                "last_error": str(last_error) if last_error is not None else None,
+                "last_error_type": type(last_error).__name__ if last_error is not None else None,
             },
         )
         logger.flush()
@@ -472,7 +472,7 @@ def _read_points_chunk(
                     "chunk_start": start,
                     "chunk_stop": stop,
                     "chunk_size": stop - start,
-                    "error": str(exc),
+                    "error_type": type(exc).__name__,
                 },
             )
             logger.flush()
@@ -482,7 +482,7 @@ def _read_points_chunk(
                 gdb_path=gdb_path,
                 layer_name=layer_name,
                 row_index=start,
-                error=str(exc),
+                error_type=type(exc).__name__,
             )
             skipped_ranges.append(f"{start}")
             return []
@@ -533,7 +533,7 @@ def _log_recovered_points(
         stage_name="preprocessing",
         source_package=PACKAGE_NAME,
         details={
-            "gdb_path": str(gdb_path),
+            "source_path": str(gdb_path),
             "layer_name": layer_name,
             "skipped_row_count": skipped_row_count,
             "sample_skipped_ranges": skipped_ranges[:25],
@@ -560,7 +560,7 @@ def _log_points_read_started(
         stage_name="preprocessing",
         source_package=PACKAGE_NAME,
         details={
-            "gdb_path": str(gdb_path),
+            "source_path": str(gdb_path),
             "layer_name": layer_name,
             "feature_count": feature_count,
             "chunk_size": chunk_size,
@@ -599,7 +599,7 @@ def _log_skipped_point_row(
     gdb_path: str | Path,
     layer_name: str,
     row_index: int,
-    error: str,
+    error_type: str,
 ) -> None:
     if logger is None:
         return
@@ -609,11 +609,11 @@ def _log_skipped_point_row(
         stage_name="preprocessing",
         source_package=PACKAGE_NAME,
         details={
-            "gdb_path": str(gdb_path),
+            "source_path": str(gdb_path),
             "layer_name": layer_name,
             "row_index": row_index,
             "prcldmpid": probe.get("PRCLDMPID"),
-            "error": error,
+            "error_type": error_type,
         },
     )
     logger.flush()
