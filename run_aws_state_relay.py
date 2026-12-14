@@ -28,7 +28,7 @@ from input_parcels import (  # noqa: E402
     find_gdb_skip_ranges, load_prepared_gdb_manifest, prepare_state_gdb, prepared_input_provenance,
     state_input_failure_details, write_prepared_gdb_manifest,
 )
-from input_parcels.logging import LogDefinitions, PACKAGE_NAME, log_step_timing  # noqa: E402
+from input_parcels.log_events import LogDefinitions, PACKAGE_NAME, log_step_timing  # noqa: E402
 from ownership_pipeline import LoggingSettings, StructuredLogger  # noqa: E402
 
 

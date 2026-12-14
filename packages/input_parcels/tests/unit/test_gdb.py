@@ -18,7 +18,7 @@ from input_parcels.gdb import (
 from input_parcels.points import DEFAULT_POINT_COLUMNS
 from input_parcels.points import apply_points_to_parcels, clean_points, read_points
 from input_parcels.parcels import read_parcels
-from input_parcels.logging import LogDefinitions, LoggingSettings, StructuredLogger
+from input_parcels.log_events import LogDefinitions, LoggingSettings, StructuredLogger
 
 
 @pytest.fixture

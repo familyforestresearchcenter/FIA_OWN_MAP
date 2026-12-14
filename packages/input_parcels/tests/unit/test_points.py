@@ -7,7 +7,7 @@ import geopandas as gpd
 import pytest
 from shapely.geometry import Point, Polygon
 
-from input_parcels.logging import default_structured_logger
+from input_parcels.log_events import default_structured_logger
 from input_parcels.points import apply_points_to_parcels, read_points
 
 

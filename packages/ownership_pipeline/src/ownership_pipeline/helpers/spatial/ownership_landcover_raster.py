@@ -12,9 +12,10 @@ from rasterio.windows import transform as window_transform
 
 from ...dataset import OwnershipDataset
 from ownership_shared.encodings import final_encoded_codes, landcover_codes, ownership_codes
+from ownership_shared.schemas.government_flag import FEDERAL_FLAG, GOV_FLAG_COL, LOCAL_FLAG, STATE_FLAG
 from .parcel_raster_artifacts import remap_join_index_to_owncd_raster
 
-PAD_OVERLAY_CODES = {2: 26, 3: 13, 4: 23}
+PAD_OVERLAY_CODES = {FEDERAL_FLAG: 26, STATE_FLAG: 13, LOCAL_FLAG: 23}
 TRIBAL_OVERLAY_CODE = 44
 
 
@@ -77,7 +78,7 @@ def apply_raster_source_overlays(
     working_output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with rasterio.open(source_path) as source:
-        pad_table = _read_overlay_table(pad_path, source.crs, "GOV_Flag", PAD_OVERLAY_CODES)
+        pad_table = _read_overlay_table(pad_path, source.crs, GOV_FLAG_COL, PAD_OVERLAY_CODES)
         tribal_table = _read_overlay_table(tribal_path, source.crs, "Name", force_value=TRIBAL_OVERLAY_CODE)
         profile = source.profile.copy()
         profile.update(driver="GTiff", count=1, dtype=source.dtypes[0], nodata=gap_owncd, tiled=tiled, compress=compress)

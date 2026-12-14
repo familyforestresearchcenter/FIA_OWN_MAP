@@ -52,7 +52,7 @@ class OwnershipPipelineOrchestrator:
             source_package=PACKAGE_NAME,
         )
         started = perf_counter()
-        start_ids = self._id_set(dataset.table, dataset.id_col)
+        start_ids = id_set(dataset.table, dataset.id_col)
         context_frame = dataset.classification_context_frame(
             owner1_col=owner1_col,
             owner2_col=owner2_col,
@@ -129,7 +129,7 @@ class OwnershipPipelineOrchestrator:
             source_package=PACKAGE_NAME,
         )
         started = perf_counter()
-        start_ids = self._id_set(dataset.table, dataset.id_col)
+        start_ids = id_set(dataset.table, dataset.id_col)
         columns = dataset.to_name_match_columns(
             owncd_col=owncd_col,
             owner1_col=owner1_col,
@@ -182,7 +182,7 @@ class OwnershipPipelineOrchestrator:
             source_package=PACKAGE_NAME,
         )
         started = perf_counter()
-        start_ids = self._id_set(dataset.table, dataset.id_col)
+        start_ids = id_set(dataset.table, dataset.id_col)
         final_output = build_final_output_table(dataset)
         self._assert_coverage("final_output", start_ids, final_output.table, final_output.id_col)
         self._log_dataset_metrics("final_output", final_output)
@@ -212,7 +212,7 @@ class OwnershipPipelineOrchestrator:
             source_package=PACKAGE_NAME,
         )
         started = perf_counter()
-        start_ids = self._id_set(dataset.table, dataset.id_col)
+        start_ids = id_set(dataset.table, dataset.id_col)
         resolved = apply_ownership_overrides(dataset)
         self._assert_coverage("ownership_overrides", start_ids, resolved.table, resolved.id_col)
         if "owncd" in resolved.table.columns:
@@ -254,7 +254,7 @@ class OwnershipPipelineOrchestrator:
             source_package=PACKAGE_NAME,
         )
         started = perf_counter()
-        start_ids = self._id_set(dataset.table, dataset.id_col)
+        start_ids = id_set(dataset.table, dataset.id_col)
         distributed = apply_landcover_distributions(
             dataset,
             parcel_raster_path=parcel_raster_path,
@@ -306,8 +306,6 @@ class OwnershipPipelineOrchestrator:
                 value,
                 source_package=PACKAGE_NAME,
             )
-
-    _id_set = staticmethod(id_set)
 
 
 @lru_cache(maxsize=1)

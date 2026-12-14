@@ -18,7 +18,7 @@ from shapely.geometry import GeometryCollection, MultiPolygon, Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.errors import GEOSException
 
-from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
+from .log_events import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
 from .points import DEFAULT_POINT_COLUMNS
 from .helpers.geometry import TARGET_CRS
 

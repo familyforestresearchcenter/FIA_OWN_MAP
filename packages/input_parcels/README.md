@@ -10,7 +10,7 @@ Flat modules directly in the package folder (`packages\input_parcels\`, imported
 - `parcels.py`, `points.py`, `counties.py`, `pad.py` and `tribal.py` read one source each and apply it to the parcel table.
 - `assembly.py` joins them into the parcel table (`build_parcel_table`).
 - `helpers\geometry.py` holds shared geometry utilities.
-- `logging.py` defines package-owned events; callers pass a `StructuredLogger`, and events flow upward with `source_package="input_parcels"`.
+- `log_events.py` defines package-owned events; callers pass a `StructuredLogger`, and events flow upward with `source_package="input_parcels"`.
 
 Shared column names live in `ownership_shared.schemas.parcel_columns`. Dataset construction belongs to `ownership_pipeline`.
 

@@ -8,6 +8,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
+from ownership_shared.schemas.government_flag import FEDERAL_FLAG, GOV_FLAG_COL, LOCAL_FLAG, STATE_FLAG
 from ..helpers.reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
 from ..helpers.zip_archive import open_zip
 
@@ -51,7 +52,7 @@ def classify_owner(own_type: pd.Series, mang_name: pd.Series) -> pd.Series:
     mang = mang_name.fillna("").str.strip().str.upper()
     codes = np.select(
         [_matches(own, "FED", "FEDERAL") | _matches(mang, "USFS", "FOREST SERVICE"), _matches(own, "STAT", "STATE"), _matches(own, "LOC", "LOCAL")],
-        [2, 3, 4],
+        [FEDERAL_FLAG, STATE_FLAG, LOCAL_FLAG],
         default=0,
     )
     return pd.Series(codes, index=own_type.index, dtype="int16")
@@ -70,8 +71,8 @@ def main() -> int:
         layer_name = _resolve_layer_name(gdb_paths[0])
         table = gpd.read_file(gdb_paths[0], layer=layer_name, columns=["Own_Type", "Mang_Name"])
 
-    table["GOV_Flag"] = classify_owner(table["Own_Type"], table["Mang_Name"])
-    table = table.loc[table["GOV_Flag"] > 0, ["GOV_Flag", "geometry"]]
+    table[GOV_FLAG_COL] = classify_owner(table["Own_Type"], table["Mang_Name"])
+    table = table.loc[table[GOV_FLAG_COL] > 0, [GOV_FLAG_COL, "geometry"]]
     if table.empty:
         raise ValueError(f"No qualifying public-land or Forest Service features were found in {pad_zip_path.name}.")
 

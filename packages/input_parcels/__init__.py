@@ -9,7 +9,7 @@ from .gdb import (
     write_prepared_gdb_manifest,
 )
 from .points import DEFAULT_POINT_COLUMNS
-from .logging import LogDefinitions, LoggingSettings, StructuredLogger, default_structured_logger
+from .log_events import LogDefinitions, LoggingSettings, StructuredLogger, default_structured_logger
 from .assembly import build_parcel_table
 
 __all__ = [

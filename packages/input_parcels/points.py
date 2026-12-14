@@ -7,7 +7,7 @@ import geopandas as gpd
 import pandas as pd
 import pyogrio
 
-from .logging import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
+from .log_events import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
 from ownership_shared.schemas.parcel_columns import GEOMETRY_COL, PARCEL_ID_COL
 from .helpers.geometry import unique_columns
 from .helpers.ranges import slice_around_skip_ranges
