@@ -280,6 +280,9 @@ class OwnershipStructureSignals:
 
     @staticmethod
     def has_person_name_like_context(owner1: str, owner2: str, combined_text: str) -> bool:
+        # Known train/serve skew: this scalar (runtime) path rejects any street-suffix word
+        # (e.g. LANE, WAY), but build_batch_frame (training) only rejects digits plus a suffix.
+        # Differs on ~0.03% of rows. Changing either side shifts classifications; re-pin the snapshot.
         normalized_owner1 = owner1.strip()
         if not normalized_owner1 or owner2.strip():
             return False
