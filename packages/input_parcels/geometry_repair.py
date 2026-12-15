@@ -281,4 +281,3 @@ def repair_missing_parcel_geometry(
             logger, stage_name="state_input", step_name="repair_missing_parcel_geometry",
             elapsed_seconds=perf_counter() - started, row_count=len(invalid), details={"status": status},
         )
-        logger.flush()

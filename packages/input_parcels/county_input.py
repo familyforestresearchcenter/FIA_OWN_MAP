@@ -99,7 +99,6 @@ def _build_parcel_ids(
                 },
             },
         )
-        logger.flush()
     return missing_id
 
 
@@ -120,7 +119,6 @@ def _clean_point_rows(
                 "excluded_row_count": int(unidentified.sum()), "retained_row_count": len(table),
             },
         )
-        logger.flush()
     if unavailable_geometry.any():
         retained_unavailable = int(unavailable_geometry.loc[table.index].sum())
         logger.emit(
@@ -136,7 +134,6 @@ def _clean_point_rows(
                 "ownership_policy": "attribute_join_by_parcel_id",
             },
         )
-        logger.flush()
     if "MCAREOFNAM" not in table.columns:
         table["MCAREOFNAM"] = ""
         logger.emit(
@@ -190,7 +187,6 @@ def _resolve_conflicting_keys(
                 "retained_row_count": len(table), "selection_policy": "first_point_per_parcel_key",
             },
         )
-    logger.flush()
     return table
 
 
@@ -250,5 +246,4 @@ def _assign_missing_parcel_ids(
             "synthetic_parcel_count": len(retained), "ownership_policy": "unknown_without_point_attributes",
         },
     )
-    logger.flush()
     return parcels

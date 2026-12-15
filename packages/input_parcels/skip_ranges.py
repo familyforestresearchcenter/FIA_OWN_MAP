@@ -26,7 +26,13 @@ def find_gdb_skip_ranges(
     probe_timeout_seconds: float | None = 2.0,
 ) -> dict[str, list[tuple[int, int]]]:
     layer_names = [str(layer[0]) for layer in pyogrio.list_layers(str(gdb_path))]
-    logger.emit(LogDefinitions.GDB_PREP_STARTED, stage_name="preprocessing", source_package=PACKAGE_NAME, details={"source_path": str(gdb_path), "layer_names": layer_names, "chunk_size": chunk_size, "window_size": window_size, "small_probe_timeout_seconds": probe_timeout_seconds})
+    logger.emit(
+        LogDefinitions.GDB_PREP_STARTED, stage_name="preprocessing", source_package=PACKAGE_NAME,
+        details={
+            "source_path": str(gdb_path), "layer_names": layer_names, "chunk_size": chunk_size,
+            "window_size": window_size, "small_probe_timeout_seconds": probe_timeout_seconds,
+        },
+    )
     logger.flush()
     skip_ranges: dict[str, list[tuple[int, int]]] = {}
     skipped_row_count = 0
@@ -38,9 +44,20 @@ def find_gdb_skip_ranges(
         skip_ranges[layer_name] = bad_ranges
         for start, stop in bad_ranges:
             skipped_row_count += stop - start
-            details = {"source_path": str(gdb_path), "layer_name": layer_name, "row_start": start, "row_stop": stop, "row_count": stop - start, "small_probe_timeout_seconds": probe_timeout_seconds}
-            logger.emit(LogDefinitions.GDB_PREP_RANGE_SKIPPED, stage_name="preprocessing", source_package=PACKAGE_NAME, details=details)
-    logger.emit(LogDefinitions.GDB_PREP_COMPLETED, stage_name="preprocessing", source_package=PACKAGE_NAME, details={"source_path": str(gdb_path), "prepared_path": str(gdb_path), "used_repaired_copy": False, "skipped_row_count": skipped_row_count})
+            logger.emit(
+                LogDefinitions.GDB_PREP_RANGE_SKIPPED, stage_name="preprocessing", source_package=PACKAGE_NAME,
+                details={
+                    "source_path": str(gdb_path), "layer_name": layer_name, "row_start": start, "row_stop": stop,
+                    "row_count": stop - start, "small_probe_timeout_seconds": probe_timeout_seconds,
+                },
+            )
+    logger.emit(
+        LogDefinitions.GDB_PREP_COMPLETED, stage_name="preprocessing", source_package=PACKAGE_NAME,
+        details={
+            "source_path": str(gdb_path), "prepared_path": str(gdb_path),
+            "used_repaired_copy": False, "skipped_row_count": skipped_row_count,
+        },
+    )
     logger.flush()
     return skip_ranges
 
@@ -66,7 +83,13 @@ def _scan_layer_bad_ranges(
         chunk_stop = min(scan_stop, chunk_start + chunk_size)
         chunk_readable = _can_read(gdb_path, layer_name, chunk_start, chunk_stop, None)
         if not chunk_readable:
-            logger.emit(LogDefinitions.GDB_PREP_SCAN_FAILED, stage_name="preprocessing", source_package=PACKAGE_NAME, details={"source_path": str(gdb_path), "layer_name": layer_name, "chunk_start": chunk_start, "chunk_stop": chunk_stop, "small_probe_timeout_seconds": probe_timeout_seconds})
+            logger.emit(
+                LogDefinitions.GDB_PREP_SCAN_FAILED, stage_name="preprocessing", source_package=PACKAGE_NAME,
+                details={
+                    "source_path": str(gdb_path), "layer_name": layer_name, "chunk_start": chunk_start,
+                    "chunk_stop": chunk_stop, "small_probe_timeout_seconds": probe_timeout_seconds,
+                },
+            )
             bad_ranges.extend(_scan_failed_chunk_windows(gdb_path, layer_name, chunk_start, chunk_stop, window_size, probe_timeout_seconds, logger))
         chunks_scanned += 1
         rows_assessed = max(0, chunk_stop - scan_start)
@@ -134,7 +157,6 @@ def _scan_failed_chunk_windows(
                 "window_timed_out": window_timed_out,
             },
         )
-        logger.flush()
         if not window_readable:
             _append_range(bad_ranges, window_start, window_stop)
     return bad_ranges or [(chunk_start, chunk_stop)]

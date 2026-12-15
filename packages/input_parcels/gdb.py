@@ -55,7 +55,6 @@ def _log_county_inventory(
         source_package=PACKAGE_NAME,
         details={"point_layer_count": len(point_fips), "polygon_layer_count": len(polygon_fips)},
     )
-    logger.flush()
     warning = {
         "polygon_only_counties": sorted(polygon_fips - point_fips),
         "point_only_counties": sorted(point_fips - polygon_fips),
@@ -66,7 +65,6 @@ def _log_county_inventory(
             LogDefinitions.STATE_INPUT_WARNING, stage_name="state_input", source_package=PACKAGE_NAME,
             details={"reason": "county_source_inventory", **warning},
         )
-        logger.flush()
 
 
 def _compile_county_gdb(
