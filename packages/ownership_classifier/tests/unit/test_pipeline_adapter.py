@@ -221,6 +221,32 @@ def test_pipeline_adapter_parallel_chunking_matches_serial_results() -> None:
     assert parallel.chunk_size == 200
 
 
+def test_worker_adapter_is_built_once_per_resource_spec() -> None:
+    from ownership_classifier.classifier import _ParallelWorkerSpec, _worker_adapter
+    from ownership_classifier.resources.keyword_resources import default_keywords_path
+    from ownership_classifier.resources.model_assets import default_model_bundle_path
+    from ownership_classifier.resources.normalization_resources import default_abbreviations_path
+
+    spec = _ParallelWorkerSpec(
+        keyword_path=str(default_keywords_path()),
+        normalization_path=str(default_abbreviations_path()),
+        model_path=str(default_model_bundle_path()),
+    )
+    _worker_adapter.cache_clear()
+
+    first = _worker_adapter(spec)
+    second = _worker_adapter(spec)
+
+    assert first is second
+
+
+def test_default_state_reference_resources_are_loaded_once() -> None:
+    from ownership_classifier.resources.state_reference_resources import default_state_reference_resources
+
+    assert default_state_reference_resources() is default_state_reference_resources()
+    assert ClassificationFeatureBuilder().state_reference_resources is default_state_reference_resources()
+
+
 def test_pipeline_adapter_logs_parallel_progress_checkpoints(tmp_path: Path) -> None:
     adapter = ClassificationPipelineAdapter(
         keyword_resources=ClassificationKeywordResources.from_default_json(),

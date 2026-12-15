@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import lru_cache
 from importlib.resources import files
 import json
 from pathlib import Path
@@ -163,6 +164,11 @@ class StateReferenceResources:
             contains_state_government_context=contains_state_government_context,
             exact_state_name_only=exact_state_name_only,
         )
+
+
+@lru_cache(maxsize=1)
+def default_state_reference_resources() -> StateReferenceResources:
+    return StateReferenceResources.from_default_json()
 
 
 def default_state_references_path() -> Path:

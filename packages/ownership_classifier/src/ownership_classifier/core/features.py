@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from ..schemas.io import ClassificationRow
 from ..schemas.results import ClassificationFeatureResult
 from .models import OwnershipStructureSignals
-from ..resources.state_reference_resources import StateReferenceResources
+from ..resources.state_reference_resources import StateReferenceResources, default_state_reference_resources
 from .keyword_resolution import resolve_keyword_search
 from .normalization import NormalizedOwnershipRow
 from .ownership_cleaning import OwnershipRegexCleaner, default_ownership_regex_cleaner
@@ -21,7 +21,7 @@ class ClassificationFeatureBuilder:
         state_reference_resources: StateReferenceResources | None = None,
     ) -> None:
         self.cleaner = cleaner or default_ownership_regex_cleaner()
-        self.state_reference_resources = state_reference_resources or StateReferenceResources.from_default_json()
+        self.state_reference_resources = state_reference_resources or default_state_reference_resources()
 
     def build(
         self,

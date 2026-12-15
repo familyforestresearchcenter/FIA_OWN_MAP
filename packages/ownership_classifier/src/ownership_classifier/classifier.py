@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from dataclasses import dataclass, field
+from functools import lru_cache
 import os
 from time import perf_counter
 from typing import Iterable
@@ -206,12 +207,18 @@ class _ChunkWorkItem:
     rows: tuple[ClassificationRow, ...]
 
 
-def _classify_chunk_in_worker(work_item: _ChunkWorkItem) -> tuple[ClassificationResult, ...]:
-    adapter = ClassificationPipelineAdapter(
-        keyword_resources=ClassificationKeywordResources.from_json(work_item.worker_spec.keyword_path),
-        normalization_resources=NormalizationResources.from_csv(work_item.worker_spec.normalization_path),
-        model_assets=ClassificationModelAssets.from_json(work_item.worker_spec.model_path),
+@lru_cache(maxsize=1)
+def _worker_adapter(spec: _ParallelWorkerSpec) -> ClassificationPipelineAdapter:
+    # Built once per worker process; every chunk after the first reuses it.
+    return ClassificationPipelineAdapter(
+        keyword_resources=ClassificationKeywordResources.from_json(spec.keyword_path),
+        normalization_resources=NormalizationResources.from_csv(spec.normalization_path),
+        model_assets=ClassificationModelAssets.from_json(spec.model_path),
     )
+
+
+def _classify_chunk_in_worker(work_item: _ChunkWorkItem) -> tuple[ClassificationResult, ...]:
+    adapter = _worker_adapter(work_item.worker_spec)
     return tuple(adapter.classify_row(row) for row in work_item.rows)
 
 

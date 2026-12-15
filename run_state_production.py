@@ -232,7 +232,9 @@ def _resume_at_name_matching(args: argparse.Namespace, logger: StructuredLogger)
     matched = _run_stage(
         args.console_progress,
         "name_matching",
-        lambda: orchestrator.match_dataset(classified, owner1_col="OWN1", owner2_col="OWN2"),
+        lambda: orchestrator.match_dataset(
+            classified, owner1_col="OWN1", owner2_col="OWN2", max_workers=args.max_classification_workers,
+        ),
     )
     logger.flush()
     _print_progress(args.console_progress, "local_run", "stopped_after_name_matching", rows=len(matched.table))
@@ -331,7 +333,9 @@ def main() -> int:
     matched = _run_stage(
         args.console_progress,
         "name_matching",
-        lambda: orchestrator.match_dataset(classified, owner1_col="OWN1", owner2_col="OWN2"),
+        lambda: orchestrator.match_dataset(
+            classified, owner1_col="OWN1", owner2_col="OWN2", max_workers=args.max_classification_workers,
+        ),
     )
     resolved = _run_stage(
         args.console_progress,

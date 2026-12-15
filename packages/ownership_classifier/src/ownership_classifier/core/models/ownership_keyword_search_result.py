@@ -9,15 +9,6 @@ from .keyword_search_hit import KeywordSearchHit
 if TYPE_CHECKING:
     from ...resources.keyword_resources import ClassificationKeywordResources
 
-# account for farm and trust logic failing
-# add ranch and cattle similar to farm
-# vineyard and orchards treated as family
-# run the models just the master 
-# i need to validate the original testing sets, those seem to be incorrect
-# i need to look at us postal 
-# "us service" as a specific search term
-# look at "kenneth towne"
-
 
 _GOVERNMENT_GROUPS = {
     "general_government",
