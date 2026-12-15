@@ -187,5 +187,9 @@ def _has_government_context(normalized_text: str) -> bool:
 
 
 def _is_exact_state_name_only(normalized_text: str, state_name: str) -> bool:
+    state_tokens = state_name.split()
+    if len(state_tokens) == 1:
+        # Single-word states (WASHINGTON, MAINE) are common surnames; "WASHINGTON, J" is a person.
+        return normalized_text.split() == state_tokens
     significant_tokens = [token for token in normalized_text.split() if len(token) > 1]
-    return significant_tokens == state_name.split()
+    return significant_tokens == state_tokens

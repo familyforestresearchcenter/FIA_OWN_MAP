@@ -12,6 +12,16 @@ def test_state_reference_resources_detect_exact_state_name_owner() -> None:
     assert result.exact_state_name_only
 
 
+def test_state_reference_resources_single_word_state_with_initial_is_not_exact_state_name() -> None:
+    resources = StateReferenceResources.from_default_json()
+
+    got_person = resources.analyze("WASHINGTON, J")
+    got_state = resources.analyze("WASHINGTON")
+
+    assert not got_person.exact_state_name_only
+    assert got_state.exact_state_name_only
+
+
 def test_state_reference_resources_detect_context_bound_state_abbreviation() -> None:
     resources = StateReferenceResources.from_default_json()
 
