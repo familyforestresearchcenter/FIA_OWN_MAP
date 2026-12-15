@@ -28,15 +28,15 @@ class LinearClassifierInference:
         for class_weights, intercept in zip(
             model_assets.class_coefficients,
             model_assets.class_intercepts,
-            strict=False,
+            strict=True,
         ):
             logit = intercept
-            for weight, value in zip(class_weights, feature_vector, strict=False):
+            for weight, value in zip(class_weights, feature_vector, strict=True):
                 logit += weight * value
             logits.append(logit)
         probabilities = self._softmax(logits)
         ordered_scores: list[ModelScore] = []
-        for label, probability in zip(model_assets.class_order, probabilities, strict=False):
+        for label, probability in zip(model_assets.class_order, probabilities, strict=True):
             ordered_scores.append(ModelScore(label=label, score=probability))
         ordered_scores.sort(key=lambda score: score.score, reverse=True)
         top_label = ordered_scores[0].label if ordered_scores else None

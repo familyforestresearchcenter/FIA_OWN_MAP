@@ -112,7 +112,10 @@ class ClassificationModelAssets:
         return tuple(errors)
 
     def aligned_feature_vector(self, feature_values: Mapping[str, object]) -> tuple[float, ...]:
-        return tuple(float(feature_values.get(feature_name, 0)) for feature_name in self.feature_schema)
+        missing = [name for name in self.feature_schema if name not in feature_values]
+        if missing:
+            raise ValueError(f"Feature values are missing model schema features: {missing}")
+        return tuple(float(feature_values[feature_name]) for feature_name in self.feature_schema)
 
 
 def default_model_bundle_path() -> Path:

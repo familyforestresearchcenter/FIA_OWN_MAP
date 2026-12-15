@@ -221,6 +221,18 @@ def test_pipeline_adapter_parallel_chunking_matches_serial_results() -> None:
     assert parallel.chunk_size == 200
 
 
+def test_aligned_feature_vector_rejects_missing_schema_features() -> None:
+    import pytest
+
+    assets = ClassificationModelAssets(feature_schema=("has_owner2", "has_state"))
+
+    got = assets.aligned_feature_vector({"has_owner2": True, "has_state": False})
+
+    assert got == (1.0, 0.0)
+    with pytest.raises(ValueError, match="has_state"):
+        assets.aligned_feature_vector({"has_owner2": True})
+
+
 def test_worker_adapter_is_built_once_per_resource_spec() -> None:
     from ownership_classifier.classifier import _ParallelWorkerSpec, _worker_adapter
     from ownership_classifier.resources.keyword_resources import default_keywords_path
