@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from ownership_shared.logging import (
     DEBUG,
+    ERROR,
     LogDefinition,
     MetricNames,
     StructuredLogger,
@@ -28,6 +29,12 @@ class LogDefinitions:
         DEBUG,
         "stage_complete",
         "Classification batch completed.",
+    )
+    CLASSIFICATION_FAILED = LogDefinition(
+        "CLASSIFICATION_FAILED",
+        ERROR,
+        "issue",
+        "Classification batch failed.",
     )
     CLASSIFICATION_TRACE_CAPTURED = LogDefinition(
         "CLASSIFICATION_TRACE_CAPTURED",
@@ -121,12 +128,6 @@ def log_batch_result(logger: StructuredLogger, batch_result, *, elapsed_seconds:
     )
     logger.metric(
         "classification",
-        MetricNames.VALIDATION_WARNING_COUNT,
-        0,
-        source_package=PACKAGE_NAME,
-    )
-    logger.metric(
-        "classification",
         MetricNames.TRACE_EVENT_COUNT,
         len(batch_result.results) * TRACE_EVENTS_PER_RESULT,
         source_package=PACKAGE_NAME,
@@ -169,6 +170,19 @@ def log_batch_result(logger: StructuredLogger, batch_result, *, elapsed_seconds:
                 MetricNames.USED_PARALLELISM: batch_result.used_parallelism,
             },
         ),
+    )
+    logger.flush()
+
+
+def log_batch_failed(logger: StructuredLogger, exc: Exception, *, elapsed_seconds: float) -> None:
+    logger.emit(
+        LogDefinitions.CLASSIFICATION_FAILED,
+        stage_name="classification",
+        source_package=PACKAGE_NAME,
+        details={
+            "exception_type": type(exc).__name__,
+            "elapsed_seconds": elapsed_seconds,
+        },
     )
     logger.flush()
 

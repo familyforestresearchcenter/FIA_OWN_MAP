@@ -11,7 +11,7 @@ from ownership_shared.logging import StructuredLogger
 
 from .core.features import ClassificationFeatureBuilder
 from .core.inference import LinearClassifierInference
-from .logging import log_batch_progress, log_batch_result, log_batch_start
+from .logging import log_batch_failed, log_batch_progress, log_batch_result, log_batch_start
 from .core.normalization import OwnershipNormalizer
 from .core.reconcile import ClassificationReconciler
 from .resources.keyword_resources import ClassificationKeywordResources
@@ -46,6 +46,25 @@ class ClassificationPipelineAdapter:
         chunk_size: int = 1000,
         logger: StructuredLogger | None = None,
     ) -> ClassificationBatchResult:
+        started = perf_counter()
+        try:
+            return self._classify_rows(
+                rows, max_workers=max_workers, chunk_size=chunk_size, logger=logger, started=started
+            )
+        except Exception as exc:
+            if logger is not None:
+                log_batch_failed(logger, exc, elapsed_seconds=perf_counter() - started)
+            raise
+
+    def _classify_rows(
+        self,
+        rows: Iterable[ClassificationRow],
+        *,
+        max_workers: int | None,
+        chunk_size: int,
+        logger: StructuredLogger | None,
+        started: float,
+    ) -> ClassificationBatchResult:
         rows = tuple(rows)
         resolved_chunk_size = max(1, chunk_size)
         if logger is not None:
@@ -55,7 +74,6 @@ class ClassificationPipelineAdapter:
                 chunk_size=resolved_chunk_size,
                 max_workers=max_workers,
             )
-        started = perf_counter()
         worker_count = _resolve_worker_count(
             max_workers=max_workers,
             row_count=len(rows),

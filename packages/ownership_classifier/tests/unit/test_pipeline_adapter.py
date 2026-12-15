@@ -391,3 +391,34 @@ def test_pipeline_adapter_emits_structured_logs(tmp_path: Path) -> None:
     assert payload["summary"]["metric_count_by_stage"]["classification"] >= 6
     assert any(event["source_package"] == "ownership_classifier" for event in payload["events"]["DEBUG"])
     assert any(event["issue_code"] == "CLASSIFICATION_TIMING_CAPTURED" for event in payload["events"]["DEBUG"])
+
+
+def test_pipeline_adapter_logs_one_error_and_reraises_when_classification_fails(tmp_path: Path) -> None:
+    import pytest
+
+    bundle_path = tmp_path / "bundle.json"
+    bundle_path.write_text(
+        json.dumps(
+            {
+                "feature_schema": ["feature_not_built_by_the_classifier"],
+                "label_map": {"25": "federal", "45": "family"},
+                "class_order": [25, 45],
+                "class_coefficients": [[1.0], [-1.0]],
+                "class_intercepts": [0.0, 0.0],
+            }
+        ),
+        encoding="utf-8",
+    )
+    adapter = ClassificationPipelineAdapter(
+        keyword_resources=ClassificationKeywordResources.from_default_json(),
+        normalization_resources=NormalizationResources.from_default_csv(),
+        model_assets=ClassificationModelAssets.from_json(bundle_path),
+    )
+    logger = default_structured_logger(base_dir=tmp_path, console_output=False)
+
+    with pytest.raises(ValueError, match="feature_not_built_by_the_classifier"):
+        adapter.classify_rows([ClassificationRow(owner1="ROSS E GELLER")], logger=logger)
+
+    payload = json.loads(logger.settings.json_path.read_text(encoding="utf-8"))
+    got = [event["issue_code"] for event in payload["events"]["ERROR"]]
+    assert got == ["CLASSIFICATION_FAILED"]
