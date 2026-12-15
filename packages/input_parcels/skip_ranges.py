@@ -9,6 +9,14 @@ import pyogrio
 from .log_events import LogDefinitions, PACKAGE_NAME, StructuredLogger
 
 
+def layer_skip_ranges(skip_ranges: dict[str, list[tuple[int, int]]], *layer_candidates: str) -> list[tuple[int, int]] | None:
+    """Return the skip ranges for the first candidate layer name present in the scan result."""
+    for layer_name in layer_candidates:
+        if layer_name in skip_ranges:
+            return skip_ranges[layer_name]
+    return None
+
+
 def find_gdb_skip_ranges(
     gdb_path: Path,
     *,

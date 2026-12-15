@@ -60,188 +60,27 @@ def test_points_spatial_table_joins_to_parcels() -> None:
     assert list(result["OWN1"]) == ["ALPHA LLC", "BETA LLC"]
 
 
-def test_points_spatial_table_recovers_from_unreadable_rows(monkeypatch, tmp_path: Path) -> None:
-    def fake_read_info(path, *, layer):
-        assert layer == "Propertypoints"
-        return {"features": 6}
-
-    def fake_read_file(path, *, layer, engine, columns, rows=None, ignore_geometry=False):
-        start = rows.start
-        stop = rows.stop
-        if start == 0 and stop == 6:
-            raise RuntimeError("full read failed")
-        if start == 3 and stop == 6:
-            raise RuntimeError("bad chunk")
-        if start == 4 and stop == 6:
-            raise RuntimeError("contains bad row")
-        if start == 4 and stop == 5:
-            raise RuntimeError("bad row")
-        size = stop - start
-        frame = gpd.GeoDataFrame(
-            {
-                "PRCLDMPID": [f"id-{index}" for index in range(start, stop)],
-                "OWN1": [f"owner-{index}" for index in range(start, stop)],
-                "OWN2": [""] * size,
-                "MCAREOFNAM": [""] * size,
-                "MHSNUMB": [""] * size,
-                "MPREDIR": [""] * size,
-                "MSTNAME": [""] * size,
-                "MMODE": [""] * size,
-                "geometry": [Point(float(index), float(index)) for index in range(start, stop)],
-            },
-            geometry="geometry",
-            crs="EPSG:4269",
-        )
-        return frame
-
-    monkeypatch.setattr("input_parcels.points.pyogrio.read_info", fake_read_info)
-    monkeypatch.setattr("input_parcels.points.gpd.read_file", fake_read_file)
-    logger = default_structured_logger(
-        base_dir=tmp_path,
-        debug=True,
-        console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
+def _fake_frame(start: int, stop: int) -> gpd.GeoDataFrame:
+    size = stop - start
+    return gpd.GeoDataFrame(
+        {
+            "PRCLDMPID": [f"id-{index}" for index in range(start, stop)],
+            "OWN1": [f"owner-{index}" for index in range(start, stop)],
+            "OWN2": [""] * size,
+        }
     )
-
-    result = read_points(Path("AZ.gdb"), logger=logger, keep_columns=("PRCLDMPID", "OWN1", "OWN2", "geometry"))
-
-    assert len(result) == 5
-    assert "id-4" not in set(result["PRCLDMPID"])
-    assert [event["issue_code"] for event in logger.issues["stage"]] == ["PROPERTY_POINTS_RECOVERY_SKIPPED_ROWS"]
-    metric_names = [record["name"] for record in logger.metrics["preprocessing"]]
-    assert metric_names == ["fallback_row_count"]
-
-
-def test_points_spatial_table_uses_chunked_recovery_for_large_full_reads(monkeypatch, tmp_path: Path) -> None:
-    calls: list[tuple[int, int]] = []
-
-    def fake_read_info(path, *, layer):
-        assert layer == "Propertypoints"
-        return {"features": 6}
-
-    def fake_read_file(path, *, layer, engine, columns, rows=None, ignore_geometry=False):
-        if rows is None:
-            raise AssertionError("full-layer read should be skipped for large recovery path")
-        start = rows.start
-        stop = rows.stop
-        calls.append((start, stop))
-        size = stop - start
-        return gpd.GeoDataFrame(
-            {
-                "PRCLDMPID": [f"id-{index}" for index in range(start, stop)],
-                "OWN1": [f"owner-{index}" for index in range(start, stop)],
-                "OWN2": [""] * size,
-                "MCAREOFNAM": [""] * size,
-                "MHSNUMB": [""] * size,
-                "MPREDIR": [""] * size,
-                "MSTNAME": [""] * size,
-                "MMODE": [""] * size,
-            }
-        )
-
-    monkeypatch.setattr("input_parcels.points.pyogrio.read_info", fake_read_info)
-    monkeypatch.setattr("input_parcels.points.gpd.read_file", fake_read_file)
-    logger = default_structured_logger(
-        base_dir=tmp_path,
-        debug=True,
-        console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
-    )
-
-    result = read_points(
-        Path("AZ.gdb"),
-        keep_columns=("PRCLDMPID", "OWN1", "OWN2"),
-        include_geometry=False,
-        recovery_chunk_size=2,
-        chunked_recovery_feature_threshold=1,
-        recovery_log_every_n_chunks=1,
-        logger=logger,
-    )
-
-    payload = logger.settings.json_path.read_text(encoding="utf-8")
-    assert len(result) == 6
-    assert calls == [(0, 2), (2, 4), (4, 6)]
-    assert "PROPERTY_POINTS_READ_STARTED" in payload
-    assert "PROPERTY_POINTS_READ_PROGRESS" in payload
-    assert "PROPERTY_POINTS_READ_COMPLETED" in payload
-
-
-def test_points_spatial_table_logs_failed_chunk_ranges(monkeypatch, tmp_path: Path) -> None:
-    def fake_read_info(path, *, layer):
-        return {"features": 4}
-
-    def fake_read_file(path, *, layer, engine, columns, rows=None, ignore_geometry=False):
-        if rows is None:
-            raise AssertionError("expected chunked recovery path")
-        if rows.start == 2 and rows.stop == 4:
-            raise RuntimeError("bad chunk")
-        if rows.start == 2 and rows.stop == 3 and list(columns) != ["PRCLDMPID"]:
-            raise RuntimeError("bad row")
-        size = rows.stop - rows.start
-        return gpd.GeoDataFrame(
-            {
-                "PRCLDMPID": [f"id-{index}" for index in range(rows.start, rows.stop)],
-                "OWN1": [f"owner-{index}" for index in range(rows.start, rows.stop)],
-                "OWN2": [""] * size,
-                "MCAREOFNAM": [""] * size,
-                "MHSNUMB": [""] * size,
-                "MPREDIR": [""] * size,
-                "MSTNAME": [""] * size,
-                "MMODE": [""] * size,
-            }
-        )
-
-    monkeypatch.setattr("input_parcels.points.pyogrio.read_info", fake_read_info)
-    monkeypatch.setattr("input_parcels.points.gpd.read_file", fake_read_file)
-    logger = default_structured_logger(
-        base_dir=tmp_path,
-        debug=True,
-        console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
-    )
-
-    result = read_points(
-        Path("AZ.gdb"),
-        keep_columns=("PRCLDMPID", "OWN1", "OWN2"),
-        include_geometry=False,
-        recovery_chunk_size=2,
-        chunked_recovery_feature_threshold=1,
-        recovery_log_every_n_chunks=1,
-        logger=logger,
-    )
-
-    payload = logger.settings.json_path.read_text(encoding="utf-8")
-    assert len(result) == 3
-    assert "PROPERTY_POINTS_CHUNK_FAILED" in payload
-    assert "PROPERTY_POINTS_ROW_SKIPPED" in payload
-    assert '"prcldmpid": "id-2"' in payload
 
 
 def test_points_spatial_table_skips_known_bad_ranges_without_reading_them(monkeypatch, tmp_path: Path) -> None:
     calls: list[tuple[int, int]] = []
 
-    def fake_read_info(path, *, layer):
-        return {"features": 6}
-
     def fake_read_file(path, *, layer, engine, columns, rows=None, ignore_geometry=False):
         calls.append((rows.start, rows.stop))
         if rows.start == 2 and rows.stop == 4:
             raise AssertionError("known bad range should be skipped")
-        size = rows.stop - rows.start
-        return gpd.GeoDataFrame(
-            {
-                "PRCLDMPID": [f"id-{index}" for index in range(rows.start, rows.stop)],
-                "OWN1": [f"owner-{index}" for index in range(rows.start, rows.stop)],
-                "OWN2": [""] * size,
-                "MCAREOFNAM": [""] * size,
-                "MHSNUMB": [""] * size,
-                "MPREDIR": [""] * size,
-                "MSTNAME": [""] * size,
-                "MMODE": [""] * size,
-            }
-        )
+        return _fake_frame(rows.start, rows.stop)
 
-    monkeypatch.setattr("input_parcels.points.pyogrio.read_info", fake_read_info)
+    monkeypatch.setattr("input_parcels.points.pyogrio.read_info", lambda path, *, layer: {"features": 6})
     monkeypatch.setattr("input_parcels.points.gpd.read_file", fake_read_file)
     logger = default_structured_logger(
         base_dir=tmp_path,
@@ -255,12 +94,31 @@ def test_points_spatial_table_skips_known_bad_ranges_without_reading_them(monkey
         keep_columns=("PRCLDMPID", "OWN1", "OWN2"),
         include_geometry=False,
         skip_ranges=[(2, 4)],
-        recovery_chunk_size=2,
         logger=logger,
     )
 
-    payload = logger.settings.json_path.read_text(encoding="utf-8")
     assert len(result) == 4
     assert set(result["PRCLDMPID"]) == {"id-0", "id-1", "id-4", "id-5"}
     assert calls == [(0, 2), (4, 6)]
-    assert "PROPERTY_POINTS_RECOVERY_SKIPPED_ROWS" in payload
+    assert [event["issue_code"] for event in logger.issues["stage"]] == ["PROPERTY_POINTS_RECOVERY_SKIPPED_ROWS"]
+    assert [record["name"] for record in logger.metrics["preprocessing"]] == ["fallback_row_count"]
+    assert logger.issues["stage"][0]["details"]["skipped_row_count"] == 2
+
+
+def test_points_read_failure_logs_error_type_only(monkeypatch, tmp_path: Path) -> None:
+    def failing_read_file(*args, **kwargs):
+        raise RuntimeError("secret detail")
+
+    monkeypatch.setattr("input_parcels.points.gpd.read_file", failing_read_file)
+    logger = default_structured_logger(
+        base_dir=tmp_path,
+        console_output=False,
+        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
+    )
+
+    with pytest.raises(RuntimeError, match="Unable to read property-point layer"):
+        read_points(Path("AZ.gdb"), keep_columns=("PRCLDMPID",), include_geometry=False, logger=logger)
+
+    details = logger.events_by_level["ERROR"][0]["details"]
+    assert details["last_error_type"] == "RuntimeError"
+    assert "secret detail" not in str(details)

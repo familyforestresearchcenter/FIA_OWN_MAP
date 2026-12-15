@@ -22,7 +22,7 @@ for package_name in (
 sys.path.insert(0, str(PACKAGES_ROOT))  # flat packages (input_parcels) import from the packages root
 
 from configure_input_reference_data.helpers.reference_manifest import latest_reference_asset_path  # noqa: E402
-from input_parcels import build_parcel_table, prepare_state_gdb, read_state_boundaries  # noqa: E402
+from input_parcels import build_parcel_table, find_gdb_skip_ranges, layer_skip_ranges, prepare_state_gdb, read_state_boundaries  # noqa: E402
 from ownership_pipeline import (  # noqa: E402
     LoggingSettings,
     StructuredLogger,
@@ -133,6 +133,7 @@ def main() -> int:
     paths["gdb_path"] = prepare_state_gdb(
         paths["gdb_path"], paths["base"] / "prepared" / f"{state_code}.gdb", logger=logger
     )
+    gdb_skip_ranges = find_gdb_skip_ranges(paths["gdb_path"], logger=logger)
 
     print(f"Building {state_code} parcel preprocessing surface...")
     preprocessing_started = perf_counter()
@@ -142,6 +143,8 @@ def main() -> int:
         paths["tribal_path"],
         paths["pad_path"],
         parcel_columns=("FIPS", "PARCELAPN"),
+        parcel_skip_ranges=layer_skip_ranges(gdb_skip_ranges, "parcels", "Parcels"),
+        point_skip_ranges=layer_skip_ranges(gdb_skip_ranges, "Propertypoints", "PropertyPoints", "propertypoints"),
         logger=logger,
     )
 

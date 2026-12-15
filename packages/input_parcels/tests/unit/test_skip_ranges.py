@@ -9,7 +9,14 @@ import pytest
 from shapely.geometry import Polygon
 
 from input_parcels.log_events import LoggingSettings, StructuredLogger
-from input_parcels.skip_ranges import _scan_layer_bad_ranges, find_gdb_skip_ranges
+from input_parcels.skip_ranges import _scan_layer_bad_ranges, find_gdb_skip_ranges, layer_skip_ranges
+
+
+def test_layer_skip_ranges_returns_first_matching_layer_or_none() -> None:
+    scan = {"Parcels": [(1, 3)], "PropertyPoints": [(4, 6)]}
+
+    assert layer_skip_ranges(scan, "parcels", "Parcels") == [(1, 3)]
+    assert layer_skip_ranges(scan, "Propertypoints") is None
 
 
 def test_find_gdb_skip_ranges_returns_empty_map_when_scan_is_healthy(tmp_path: Path, monkeypatch) -> None:

@@ -363,7 +363,6 @@ def test_run_state_production_main_rasterizes_geospatial_preprocessing_output(tm
             pad_path=pad_path,
             tribal_path=tribal_path,
             landcover_path=landcover_path,
-            parcel_chunk_size=2,
             max_classification_workers=3,
         ),
     )
@@ -518,7 +517,6 @@ def test_run_state_production_main_prints_local_progress_when_enabled(tmp_path: 
             pad_path=pad_path,
             tribal_path=tribal_path,
             landcover_path=landcover_path,
-            parcel_chunk_size=2,
             max_classification_workers=3,
         ),
     )

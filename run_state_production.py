@@ -24,6 +24,7 @@ sys.path.insert(0, str(PACKAGES_ROOT))  # flat packages (input_parcels) import f
 from input_parcels import (  # noqa: E402
     build_parcel_table,
     find_gdb_skip_ranges,
+    layer_skip_ranges,
     load_prepared_gdb_manifest,
     prepare_state_gdb,
     read_state_boundaries,
@@ -47,13 +48,6 @@ def _first_existing_path(*candidates: Path) -> Path:
         if candidate.exists():
             return candidate
     return candidates[0]
-
-
-def _layer_skip_ranges(skip_ranges: dict[str, list[tuple[int, int]]], *layer_candidates: str) -> list[tuple[int, int]] | None:
-    for layer_name in layer_candidates:
-        if layer_name in skip_ranges:
-            return skip_ranges[layer_name]
-    return None
 
 
 def parse_args() -> argparse.Namespace:
@@ -117,7 +111,6 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Size the raster grid from parcel bounds instead of state counties (non-state inputs such as HUC extracts).",
     )
-    parser.add_argument("--parcel-chunk-size", type=int, default=None)
     parser.add_argument("--max-classification-workers", type=int, default=None)
     parser.add_argument(
         "--save-classified", type=Path, default=None,
@@ -299,9 +292,8 @@ def main() -> int:
             args.tribal_path,
             args.pad_path,
             parcel_columns=("FIPS", "PARCELAPN"),
-            parcel_chunk_size=args.parcel_chunk_size,
-            parcel_skip_ranges=_layer_skip_ranges(gdb_skip_ranges, "parcels", "Parcels"),
-            point_skip_ranges=_layer_skip_ranges(gdb_skip_ranges, "Propertypoints", "PropertyPoints", "propertypoints"),
+            parcel_skip_ranges=layer_skip_ranges(gdb_skip_ranges, "parcels", "Parcels"),
+            point_skip_ranges=layer_skip_ranges(gdb_skip_ranges, "Propertypoints", "PropertyPoints", "propertypoints"),
             logger=logger,
         )
 

@@ -61,55 +61,6 @@ def read_parcels(
     raise RuntimeError(f"Unable to read parcel layer from {resolved_gdb_path}") from last_error
 
 
-def parcel_feature_count(
-    gdb_path: str | Path,
-    *,
-    layer_candidates: tuple[str, ...] = ("parcels", "Parcels"),
-) -> int:
-    last_error: Exception | None = None
-    resolved_gdb_path = str(gdb_path)
-    for layer_name in layer_candidates:
-        try:
-            return int(pyogrio.read_info(resolved_gdb_path, layer=layer_name)["features"])
-        except Exception as exc:  # noqa: BLE001
-            last_error = exc
-    raise RuntimeError(f"Unable to inspect parcel layer from {resolved_gdb_path}") from last_error
-
-
-def read_parcel_id_order(
-    gdb_path: str | Path,
-    *,
-    layer_candidates: tuple[str, ...] = ("parcels", "Parcels"),
-    parcel_id_col: str = PARCEL_ID_COL,
-    skip_ranges: list[tuple[int, int]] | None = None,
-) -> pd.Index:
-    last_error: Exception | None = None
-    resolved_gdb_path = str(gdb_path)
-    for layer_name in layer_candidates:
-        try:
-            if skip_ranges:
-                feature_count = int(pyogrio.read_info(resolved_gdb_path, layer=layer_name)["features"])
-                ids = _read_parcel_ids_with_skip_ranges(
-                    resolved_gdb_path,
-                    layer_name=layer_name,
-                    parcel_id_col=parcel_id_col,
-                    feature_count=feature_count,
-                    skip_ranges=skip_ranges,
-                )
-                return pd.Index(ids)
-            table = pyogrio.read_dataframe(
-                resolved_gdb_path,
-                layer=layer_name,
-                columns=[parcel_id_col],
-                read_geometry=False,
-            )
-            ids = table[parcel_id_col].dropna().astype(str).drop_duplicates(keep="first")
-            return pd.Index(ids)
-        except Exception as exc:  # noqa: BLE001
-            last_error = exc
-    raise RuntimeError(f"Unable to read parcel IDs from {resolved_gdb_path}") from last_error
-
-
 def preprocess_parcels_from_gdb(
     gdb_path: str | Path,
     *,
@@ -263,26 +214,3 @@ def _read_parcels_with_skip_ranges(
     table = gpd.GeoDataFrame(pd.concat(chunks, ignore_index=True), geometry=GEOMETRY_COL, crs=crs)
     table.attrs["metadata"] = {"gdb_path": gdb_path, "layer_name": layer_name}
     return table
-
-
-def _read_parcel_ids_with_skip_ranges(
-    gdb_path: str,
-    *,
-    layer_name: str,
-    parcel_id_col: str,
-    feature_count: int,
-    skip_ranges: list[tuple[int, int]],
-) -> pd.Series:
-    chunks = [
-        pyogrio.read_dataframe(
-            gdb_path,
-            layer=layer_name,
-            columns=[parcel_id_col],
-            rows=slice(slice_start, slice_stop),
-            read_geometry=False,
-        )
-        for slice_start, slice_stop in slice_around_skip_ranges(0, feature_count, skip_ranges)
-    ]
-    if not chunks:
-        return pd.Series(dtype=object)
-    return pd.concat(chunks, ignore_index=True)[parcel_id_col].dropna().astype(str).drop_duplicates(keep="first")
