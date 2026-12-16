@@ -1,5 +1,6 @@
 from ownership_classifier.keywords import CanonicalKeyword, Keyword, KeywordGroup
-from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources, _parse_bool
+from ownership_classifier.keywords.keyword_loader import parse_bool as _parse_bool
+from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources
 
 
 def test_parse_bool_accepts_known_values_and_rejects_typos() -> None:

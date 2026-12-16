@@ -29,14 +29,15 @@ Keyword resources:
 Package layout (`src\ownership_classifier\`):
 
 1. `schemas\` holds the input, result, and feature contracts
-2. `keywords\` holds keyword models, keyword resources, and search results
+2. `keywords\` holds keyword models, search results, and keyword resources (`keyword_loader.py` parses JSON, `keyword_validation.py` checks definitions, `keyword_matcher.py` compiles and runs regex matchers)
 3. `text_cleaning\` holds normalization and regex cleaning with their resources
-4. `features\` holds structure signals, state references, keyword resolution, and the feature builder
+4. `features\` holds the feature builder, keyword resolution (`keyword_resolution.py` coordinates; `agency_hints.py` holds the named-agency and name-fragment rules), state references, and structure signals (`structure_patterns.py` shared regexes, `structure_signals.py` runtime scalar path, `structure_batch.py` vectorized training path)
 5. `model\` holds model assets, linear inference, and reconciliation
-6. `orchestration\` holds the pipeline adapter, the process-pool runner (`parallel.py`), and trace recording
-7. `training\` is a stand-alone subpackage that depends only on `features`, `keywords`, and `text_cleaning`
-8. dependencies flow one way: `schemas` ← `keywords` ← `text_cleaning` ← `features` ← `orchestration`, with `model` depending only on `schemas`
-9. name matching lives in `packages\name_matching\` and shared utilities in `packages\ownership_shared\`
+6. `gating\` holds the hard gate that locks a class before model scoring
+7. `orchestration\` holds the pipeline adapter and its worker functions; `parallel.py` is a generic process-pool runner
+8. `training\` is a stand-alone subpackage that depends only on `features`, `keywords`, and `text_cleaning`
+9. dependencies flow one way: `schemas` ← `keywords` ← `text_cleaning` ← `features`, with `gating` on `keywords`, `model` on `schemas`, and `orchestration` on all of them
+10. name matching lives in `packages\name_matching\` and shared utilities in `packages\ownership_shared\`
 
 Default keyword seed:
 

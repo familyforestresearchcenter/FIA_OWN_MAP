@@ -1,4 +1,5 @@
 from ownership_classifier.features import OwnershipStructureSignals
+from ownership_classifier.features.structure_batch import build_structure_frame
 
 
 def test_ownership_structure_signals_detects_empty_record() -> None:
@@ -127,7 +128,7 @@ def test_ownership_structure_signals_build_batch_frame_matches_single_record_log
         ]
     )
 
-    batch = OwnershipStructureSignals.build_batch_frame(df["owner1"], df["owner2"])
+    batch = build_structure_frame(df["owner1"], df["owner2"])
     singles = [
         OwnershipStructureSignals(owner1=row["owner1"], owner2=row["owner2"])
         for _, row in df.iterrows()
@@ -172,7 +173,7 @@ def test_ownership_structure_signals_build_batch_frame_uses_owner_columns_only()
         ]
     )
 
-    batch = OwnershipStructureSignals.build_batch_frame(df["owner1"], df["owner2"])
+    batch = build_structure_frame(df["owner1"], df["owner2"])
 
     assert batch["own1_word_count"].dtype.name == "uint8"
     assert batch["own2_word_count"].dtype.name == "uint8"

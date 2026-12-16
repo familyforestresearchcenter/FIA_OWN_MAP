@@ -8,6 +8,7 @@ from typing import Iterable
 from ownership_shared.logging import StructuredLogger
 
 from ..features.builder import ClassificationFeatureBuilder
+from ..gating.hard_gate import evaluate_hard_gate
 from ..keywords.keyword_resources import ClassificationKeywordResources
 from ..logging import log_batch_failed, log_batch_progress, log_batch_result, log_batch_start
 from ..model.inference import LinearClassifierInference
@@ -18,19 +19,24 @@ from ..schemas.results import (
     ClassificationBatchResult,
     ClassificationFeatureResult,
     ClassificationResult,
-    HardGateResult,
     LinearModelInferenceResult,
 )
 from ..text_cleaning.normalization import OwnershipNormalizer
 from ..text_cleaning.normalization_resources import NormalizationResources
-from .parallel import (
-    ChunkWorkItem,
-    ParallelWorkerSpec,
-    chunk_rows,
-    normalization_source_path,
-    resolve_worker_count,
-    run_chunks_in_pool,
-)
+from .parallel import chunk_rows, resolve_worker_count, run_chunks_in_pool
+
+
+@dataclass(frozen=True, slots=True)
+class ParallelWorkerSpec:
+    keyword_path: str
+    normalization_path: str
+    model_path: str
+
+
+@dataclass(frozen=True, slots=True)
+class ChunkWorkItem:
+    worker_spec: ParallelWorkerSpec
+    rows: tuple[ClassificationRow, ...]
 
 
 @dataclass(slots=True)
@@ -98,7 +104,7 @@ class ClassificationPipelineAdapter:
                 log_batch_result(logger, batch_result, elapsed_seconds=perf_counter() - started)
             return batch_result
 
-        normalization_path = normalization_source_path(self.normalization_resources)
+        normalization_path = self.normalization_resources.source_path
         if normalization_path is None:
             raise ValueError("Parallel classification requires file-backed normalization resources.")
         spec = ParallelWorkerSpec(
@@ -152,7 +158,7 @@ class ClassificationPipelineAdapter:
     def classify_row(self, row: ClassificationRow) -> ClassificationResult:
         normalized = self.normalizer.normalize_row(row, self.normalization_resources)
 
-        hard_gate = self._evaluate_hard_gate(normalized.owner1, normalized.owner2)
+        hard_gate = evaluate_hard_gate(normalized.owner1, normalized.owner2, self.keyword_resources)
         if hard_gate.locked:
             features = ClassificationFeatureResult()
             model_result = LinearModelInferenceResult(
@@ -181,21 +187,8 @@ class ClassificationPipelineAdapter:
             reconciliation=reconciliation,
         )
 
-    def _evaluate_hard_gate(self, owner1: str, owner2: str) -> HardGateResult:
-        combined_text = " ".join(part for part in (owner1, owner2) if part).strip()
-        if not combined_text:
-            return HardGateResult(assigned_class=-99, reason="explicit_unavailable_owner", locked=True)
-        for definition in self.keyword_resources.hard_match_definitions((owner1, owner2)):
-            if definition.owncd is not None:
-                return HardGateResult(
-                    assigned_class=definition.owncd,
-                    reason=f"hard_match:{definition.name}",
-                    locked=True,
-                )
-        return HardGateResult()
-
     def _can_parallelize(self) -> bool:
-        normalization_path = normalization_source_path(self.normalization_resources)
+        normalization_path = self.normalization_resources.source_path
         return (
             self.keyword_resources.source_path is not None
             and self.keyword_resources.source_path.exists()

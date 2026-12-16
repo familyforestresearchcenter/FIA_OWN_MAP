@@ -1,33 +1,15 @@
 from __future__ import annotations
 
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
-from dataclasses import dataclass
 import os
-from typing import Callable, TypeVar
+from typing import Callable, Sequence, TypeVar
 
-from ..schemas.io import ClassificationRow
-from ..text_cleaning.normalization_resources import NormalizationResources
-
+Item = TypeVar("Item")
+WorkItem = TypeVar("WorkItem")
 ChunkResult = TypeVar("ChunkResult")
 
 
-@dataclass(frozen=True, slots=True)
-class ParallelWorkerSpec:
-    keyword_path: str
-    normalization_path: str
-    model_path: str
-
-
-@dataclass(frozen=True, slots=True)
-class ChunkWorkItem:
-    worker_spec: ParallelWorkerSpec
-    rows: tuple[ClassificationRow, ...]
-
-
-def chunk_rows(
-    rows: tuple[ClassificationRow, ...],
-    chunk_size: int,
-) -> tuple[tuple[ClassificationRow, ...], ...]:
+def chunk_rows(rows: Sequence[Item], chunk_size: int) -> tuple[Sequence[Item], ...]:
     return tuple(
         rows[index : index + chunk_size]
         for index in range(0, len(rows), chunk_size)
@@ -50,13 +32,9 @@ def resolve_worker_count(
     return max(1, min(max(cpu_total - 1, 1), work_item_count))
 
 
-def normalization_source_path(resources: NormalizationResources):
-    return resources.source_path
-
-
 def run_chunks_in_pool(
-    work_items: tuple[ChunkWorkItem, ...],
-    worker_fn: Callable[[ChunkWorkItem], tuple[ChunkResult, ...]],
+    work_items: tuple[WorkItem, ...],
+    worker_fn: Callable[[WorkItem], tuple[ChunkResult, ...]],
     *,
     worker_count: int,
     on_chunk_done: Callable[[int, int], None],

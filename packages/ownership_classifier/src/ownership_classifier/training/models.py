@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ..features.keyword_resolution import resolve_keyword_search
 from ..features.state_reference_resources import StateReferenceResources
-from ..features.structure_signals import OwnershipStructureSignals
+from ..features.structure_batch import build_structure_frame
 from ..keywords.keyword_resources import (
     ClassificationKeywordResources,
 )
@@ -110,7 +110,7 @@ def _build_feature_frame(
     for owner1_value, owner2_value in zip(owner1_values, owner2_values, strict=True):
         cleaned_owner_values.append(cleaner.clean_ownership_name(owner1_value, owner2_value))
     cleaned_owner = pd.Series(cleaned_owner_values, name="cleaned_owner")
-    structure_frame = OwnershipStructureSignals.build_batch_frame(owner1, owner2).reset_index(drop=True)
+    structure_frame = build_structure_frame(owner1, owner2).reset_index(drop=True)
 
     keyword_resolutions = []
     for owner1_value, owner2_value, cleaned_value in zip(

@@ -233,10 +233,9 @@ def test_aligned_feature_vector_rejects_missing_schema_features() -> None:
 
 
 def test_worker_adapter_is_built_once_per_resource_spec() -> None:
-    from ownership_classifier.keywords.keyword_resources import default_keywords_path
+    from ownership_classifier.keywords.keyword_loader import default_keywords_path
     from ownership_classifier.model.model_assets import default_model_bundle_path
-    from ownership_classifier.orchestration.classifier import _worker_adapter
-    from ownership_classifier.orchestration.parallel import ParallelWorkerSpec
+    from ownership_classifier.orchestration.classifier import ParallelWorkerSpec, _worker_adapter
     from ownership_classifier.text_cleaning.normalization_resources import default_abbreviations_path
 
     spec = ParallelWorkerSpec(
