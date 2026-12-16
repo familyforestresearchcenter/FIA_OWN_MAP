@@ -3,13 +3,13 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from ..core.keyword_resolution import resolve_keyword_search
-from ..core.models import OwnershipStructureSignals
-from ..core.ownership_cleaning import OwnershipRegexCleaner, default_ownership_regex_cleaner
-from ..resources.keyword_resources import (
+from ..features.keyword_resolution import resolve_keyword_search
+from ..features.state_reference_resources import StateReferenceResources
+from ..features.structure_signals import OwnershipStructureSignals
+from ..keywords.keyword_resources import (
     ClassificationKeywordResources,
 )
-from ..resources.state_reference_resources import StateReferenceResources
+from ..text_cleaning.ownership_cleaning import OwnershipRegexCleaner, default_ownership_regex_cleaner
 
 
 @dataclass(frozen=True, slots=True)

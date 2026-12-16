@@ -8,7 +8,10 @@ import re
 from types import MappingProxyType
 from typing import Mapping, Pattern
 
-from ..core.models import CanonicalKeyword, Keyword, KeywordGroup, KeywordSearchHit
+from .canonical_keyword import CanonicalKeyword
+from .keyword import Keyword
+from .keyword_group import KeywordGroup
+from .keyword_search_hit import KeywordSearchHit
 
 
 @dataclass(frozen=True, slots=True)

@@ -7,9 +7,9 @@ import unicodedata
 
 from ownership_shared import join_parts, normalize_whitespace
 
-from ..resources.name_cleaning_resources import NameCleaningResources
-from ..resources.normalization_resources import NormalizationResources
-from .models.keyword import Keyword
+from ..keywords.keyword import Keyword
+from .name_cleaning_resources import NameCleaningResources
+from .normalization_resources import NormalizationResources
 
 
 @dataclass(frozen=True, slots=True)

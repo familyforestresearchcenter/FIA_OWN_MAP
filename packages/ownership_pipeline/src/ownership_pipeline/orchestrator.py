@@ -6,11 +6,11 @@ from pathlib import Path
 from time import perf_counter
 
 from name_matching import NameMatchingOrchestrator, default_name_matching_orchestrator
-from ownership_classifier.classifier import ClassificationPipelineAdapter
-from ownership_classifier.resources.keyword_resources import ClassificationKeywordResources
-from ownership_classifier.resources.model_assets import ClassificationModelAssets
-from ownership_classifier.resources.normalization_resources import NormalizationResources
+from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources
+from ownership_classifier.model.model_assets import ClassificationModelAssets
+from ownership_classifier.orchestration.classifier import ClassificationPipelineAdapter
 from ownership_classifier.schemas.io import ClassificationRow
+from ownership_classifier.text_cleaning.normalization_resources import NormalizationResources
 
 from .dataset import OwnershipDataset
 from .helpers.spatial.landcover_distribution import apply_landcover_distributions

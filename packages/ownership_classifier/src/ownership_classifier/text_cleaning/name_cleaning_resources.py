@@ -7,7 +7,8 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
-from ..core.models import Keyword, KeywordGroup
+from ..keywords.keyword import Keyword
+from ..keywords.keyword_group import KeywordGroup
 
 
 @dataclass(frozen=True, slots=True)

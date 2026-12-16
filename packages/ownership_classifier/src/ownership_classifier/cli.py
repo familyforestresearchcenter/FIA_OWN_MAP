@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 from typing import Iterable
 
-from .classifier import ClassificationPipelineAdapter
+from .keywords.keyword_resources import ClassificationKeywordResources
 from .logging import default_structured_logger
-from .resources.keyword_resources import ClassificationKeywordResources
-from .resources.model_assets import ClassificationModelAssets
-from .resources.normalization_resources import NormalizationResources
+from .model.model_assets import ClassificationModelAssets
+from .orchestration.classifier import ClassificationPipelineAdapter
 from .schemas.io import ClassificationRow
+from .text_cleaning.normalization_resources import NormalizationResources
 
 
 def build_parser() -> argparse.ArgumentParser:

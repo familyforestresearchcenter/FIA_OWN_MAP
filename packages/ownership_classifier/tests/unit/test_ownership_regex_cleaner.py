@@ -1,5 +1,5 @@
-from ownership_classifier.core.ownership_cleaning import default_ownership_regex_cleaner
-from ownership_classifier.resources.name_cleaning_resources import NameCleaningResources
+from ownership_classifier.text_cleaning.name_cleaning_resources import NameCleaningResources
+from ownership_classifier.text_cleaning.ownership_cleaning import default_ownership_regex_cleaner
 
 
 def test_regex_cleaner_cleans_combined_owner_name() -> None:

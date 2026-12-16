@@ -7,7 +7,7 @@ from .keyword_search_audit import KeywordSearchAudit
 from .keyword_search_hit import KeywordSearchHit
 
 if TYPE_CHECKING:
-    from ...resources.keyword_resources import ClassificationKeywordResources
+    from .keyword_resources import ClassificationKeywordResources
 
 
 _GOVERNMENT_GROUPS = {

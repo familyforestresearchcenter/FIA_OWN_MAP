@@ -1,8 +1,8 @@
-from ownership_classifier.classifier import ClassificationPipelineAdapter
-from ownership_classifier.resources.keyword_resources import ClassificationKeywordResources
-from ownership_classifier.resources.model_assets import ClassificationModelAssets
-from ownership_classifier.resources.normalization_resources import NormalizationResources
+from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources
+from ownership_classifier.model.model_assets import ClassificationModelAssets
+from ownership_classifier.orchestration.classifier import ClassificationPipelineAdapter
 from ownership_classifier.schemas.io import ClassificationRow
+from ownership_classifier.text_cleaning.normalization_resources import NormalizationResources
 
 
 def _build_default_adapter() -> ClassificationPipelineAdapter:

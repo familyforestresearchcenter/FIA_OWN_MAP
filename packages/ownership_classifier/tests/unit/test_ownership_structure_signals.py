@@ -1,4 +1,4 @@
-from ownership_classifier.core.models import OwnershipStructureSignals
+from ownership_classifier.features import OwnershipStructureSignals
 
 
 def test_ownership_structure_signals_detects_empty_record() -> None:

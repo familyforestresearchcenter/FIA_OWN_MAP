@@ -3,11 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from ..schemas.io import ClassificationRow
 from ..schemas.results import ClassificationFeatureResult
-from .models import OwnershipStructureSignals
-from ..resources.state_reference_resources import StateReferenceResources, default_state_reference_resources
+from ..text_cleaning.normalization import NormalizedOwnershipRow
+from ..text_cleaning.ownership_cleaning import OwnershipRegexCleaner, default_ownership_regex_cleaner
 from .keyword_resolution import resolve_keyword_search
-from .normalization import NormalizedOwnershipRow
-from .ownership_cleaning import OwnershipRegexCleaner, default_ownership_regex_cleaner
+from .state_reference_resources import StateReferenceResources, default_state_reference_resources
+from .structure_signals import OwnershipStructureSignals
 
 
 @dataclass(slots=True)

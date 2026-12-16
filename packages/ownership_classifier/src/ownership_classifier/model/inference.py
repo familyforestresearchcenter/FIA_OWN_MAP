@@ -4,8 +4,8 @@ from dataclasses import dataclass
 import math
 from typing import Sequence
 
-from ..resources.model_assets import ClassificationModelAssets
 from ..schemas.results import ClassificationFeatureResult, LinearModelInferenceResult, ModelScore
+from .model_assets import ClassificationModelAssets
 
 
 @dataclass(slots=True)

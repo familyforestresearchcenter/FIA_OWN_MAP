@@ -1,10 +1,10 @@
-from ownership_classifier.core.models import (
+from ownership_classifier.keywords import (
     CanonicalKeyword,
     Keyword,
     KeywordGroup,
     OwnershipKeywordSearchResult,
 )
-from ownership_classifier.resources.keyword_resources import ClassificationKeywordResources
+from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources
 
 
 def test_keyword_search_result_tracks_flags_without_hard_match() -> None:

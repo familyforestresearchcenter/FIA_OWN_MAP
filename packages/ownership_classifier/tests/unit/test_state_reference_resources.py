@@ -1,4 +1,4 @@
-from ownership_classifier.resources.state_reference_resources import StateReferenceResources
+from ownership_classifier.features.state_reference_resources import StateReferenceResources
 
 
 def test_state_reference_resources_detect_exact_state_name_owner() -> None:

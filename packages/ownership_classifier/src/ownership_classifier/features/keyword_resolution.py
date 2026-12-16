@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ..resources.keyword_resources import ClassificationKeywordResources
-from ..resources.state_reference_resources import StateReferenceResources, StateReferenceSignal
-from .models import OwnershipKeywordSearchResult
-from .ownership_cleaning import OwnershipRegexCleaner
+from ..keywords.keyword_resources import ClassificationKeywordResources
+from ..keywords.search_result import OwnershipKeywordSearchResult
+from ..text_cleaning.ownership_cleaning import OwnershipRegexCleaner
+from .state_reference_resources import StateReferenceResources, StateReferenceSignal
 
 
 @dataclass(frozen=True, slots=True)

@@ -23,15 +23,20 @@ Keyword resources:
    - `hard_match`
 4. `CanonicalKeyword` is the main model
 5. `Keyword` and `KeywordGroup` stay small
-6. matching, mask creation, and hard-match lookup live in `resources\keyword_resources.py`
+6. matching, mask creation, and hard-match lookup live in `keywords\keyword_resources.py`
 7. cleaning resources live in `package_data\default_name_cleaning.json`
 
-Package layout:
+Package layout (`src\ownership_classifier\`):
 
-1. `ownership_classifier` keeps only ownership-classification logic
-2. name matching lives in `packages\name_matching\`
-3. shared utilities live in `packages\ownership_shared\`
-4. classifier-specific helpers do not live in `core\helpers\`
+1. `schemas\` holds the input, result, and feature contracts
+2. `keywords\` holds keyword models, keyword resources, and search results
+3. `text_cleaning\` holds normalization and regex cleaning with their resources
+4. `features\` holds structure signals, state references, keyword resolution, and the feature builder
+5. `model\` holds model assets, linear inference, and reconciliation
+6. `orchestration\` holds the pipeline adapter, the process-pool runner (`parallel.py`), and trace recording
+7. `training\` is a stand-alone subpackage that depends only on `features`, `keywords`, and `text_cleaning`
+8. dependencies flow one way: `schemas` ← `keywords` ← `text_cleaning` ← `features` ← `orchestration`, with `model` depending only on `schemas`
+9. name matching lives in `packages\name_matching\` and shared utilities in `packages\ownership_shared\`
 
 Default keyword seed:
 

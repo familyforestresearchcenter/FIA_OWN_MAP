@@ -1,16 +1,15 @@
 import json
 from pathlib import Path
 
-from ownership_classifier.classifier import ClassificationPipelineAdapter
+from ownership_classifier.orchestration.classifier import ClassificationPipelineAdapter
 from ownership_classifier.logging import default_structured_logger
-from ownership_classifier.core.features import ClassificationFeatureBuilder
-from ownership_classifier.core.inference import LinearClassifierInference
-from ownership_classifier.core.normalization import OwnershipNormalizer
-from ownership_classifier.core.models import CanonicalKeyword, Keyword, KeywordGroup
-from ownership_classifier.core.normalization import NormalizedOwnershipRow
-from ownership_classifier.resources.keyword_resources import ClassificationKeywordResources
-from ownership_classifier.resources.model_assets import ClassificationModelAssets
-from ownership_classifier.resources.normalization_resources import NormalizationResources
+from ownership_classifier.features.builder import ClassificationFeatureBuilder
+from ownership_classifier.model.inference import LinearClassifierInference
+from ownership_classifier.text_cleaning.normalization import NormalizedOwnershipRow, OwnershipNormalizer
+from ownership_classifier.keywords import CanonicalKeyword, Keyword, KeywordGroup
+from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources
+from ownership_classifier.model.model_assets import ClassificationModelAssets
+from ownership_classifier.text_cleaning.normalization_resources import NormalizationResources
 from ownership_classifier.schemas.io import ClassificationRow
 from ownership_classifier.schemas.results import ClassificationFeatureResult
 
@@ -234,12 +233,13 @@ def test_aligned_feature_vector_rejects_missing_schema_features() -> None:
 
 
 def test_worker_adapter_is_built_once_per_resource_spec() -> None:
-    from ownership_classifier.classifier import _ParallelWorkerSpec, _worker_adapter
-    from ownership_classifier.resources.keyword_resources import default_keywords_path
-    from ownership_classifier.resources.model_assets import default_model_bundle_path
-    from ownership_classifier.resources.normalization_resources import default_abbreviations_path
+    from ownership_classifier.keywords.keyword_resources import default_keywords_path
+    from ownership_classifier.model.model_assets import default_model_bundle_path
+    from ownership_classifier.orchestration.classifier import _worker_adapter
+    from ownership_classifier.orchestration.parallel import ParallelWorkerSpec
+    from ownership_classifier.text_cleaning.normalization_resources import default_abbreviations_path
 
-    spec = _ParallelWorkerSpec(
+    spec = ParallelWorkerSpec(
         keyword_path=str(default_keywords_path()),
         normalization_path=str(default_abbreviations_path()),
         model_path=str(default_model_bundle_path()),
@@ -253,7 +253,7 @@ def test_worker_adapter_is_built_once_per_resource_spec() -> None:
 
 
 def test_default_state_reference_resources_are_loaded_once() -> None:
-    from ownership_classifier.resources.state_reference_resources import default_state_reference_resources
+    from ownership_classifier.features.state_reference_resources import default_state_reference_resources
 
     assert default_state_reference_resources() is default_state_reference_resources()
     assert ClassificationFeatureBuilder().state_reference_resources is default_state_reference_resources()
