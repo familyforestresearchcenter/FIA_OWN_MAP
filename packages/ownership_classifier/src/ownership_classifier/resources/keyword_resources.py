@@ -300,7 +300,16 @@ def _parse_keyed_search_terms(value: Mapping[object, object]) -> list[Keyword]:
 
 
 def _parse_bool(value: object) -> bool:
-    return str(value or "").strip().lower() in {"1", "true", "yes", "y"}
+    if value is None:
+        return False
+    if isinstance(value, bool):
+        return value
+    token = str(value).strip().lower()
+    if token in {"1", "true", "yes", "y"}:
+        return True
+    if token in {"", "0", "false", "no", "n"}:
+        return False
+    raise ValueError(f"Unrecognized boolean value in keyword resources: {value!r}")
 
 
 def _strip_json_line_comments(raw_text: str) -> str:

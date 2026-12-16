@@ -393,7 +393,11 @@ def test_pipeline_adapter_emits_structured_logs(tmp_path: Path) -> None:
     assert any(event["issue_code"] == "CLASSIFICATION_TIMING_CAPTURED" for event in payload["events"]["DEBUG"])
 
 
-def test_pipeline_adapter_logs_one_error_and_reraises_when_classification_fails(tmp_path: Path) -> None:
+import pytest
+
+
+@pytest.mark.parametrize("max_workers", [1, 2], ids=["serial", "parallel"])
+def test_pipeline_adapter_logs_one_error_and_reraises_when_classification_fails(tmp_path: Path, max_workers: int) -> None:
     import pytest
 
     bundle_path = tmp_path / "bundle.json"
@@ -417,7 +421,12 @@ def test_pipeline_adapter_logs_one_error_and_reraises_when_classification_fails(
     logger = default_structured_logger(base_dir=tmp_path, console_output=False)
 
     with pytest.raises(ValueError, match="feature_not_built_by_the_classifier"):
-        adapter.classify_rows([ClassificationRow(owner1="ROSS E GELLER")], logger=logger)
+        adapter.classify_rows(
+            [ClassificationRow(owner1="ROSS E GELLER")] * 4,
+            max_workers=max_workers,
+            chunk_size=1,
+            logger=logger,
+        )
 
     payload = json.loads(logger.settings.json_path.read_text(encoding="utf-8"))
     got = [event["issue_code"] for event in payload["events"]["ERROR"]]

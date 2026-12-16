@@ -107,7 +107,7 @@ def _build_feature_frame(
     owner1_values = owner1.tolist()
     owner2_values = owner2.tolist()
     cleaned_owner_values: list[str] = []
-    for owner1_value, owner2_value in zip(owner1_values, owner2_values, strict=False):
+    for owner1_value, owner2_value in zip(owner1_values, owner2_values, strict=True):
         cleaned_owner_values.append(cleaner.clean_ownership_name(owner1_value, owner2_value))
     cleaned_owner = pd.Series(cleaned_owner_values, name="cleaned_owner")
     structure_frame = OwnershipStructureSignals.build_batch_frame(owner1, owner2).reset_index(drop=True)
@@ -117,7 +117,7 @@ def _build_feature_frame(
         owner1_values,
         owner2_values,
         cleaned_owner_values,
-        strict=False,
+        strict=True,
     ):
         keyword_resolutions.append(
             resolve_keyword_search(

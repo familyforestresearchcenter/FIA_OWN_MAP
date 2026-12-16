@@ -1,5 +1,15 @@
 from ownership_classifier.core.models import CanonicalKeyword, Keyword, KeywordGroup
-from ownership_classifier.resources.keyword_resources import ClassificationKeywordResources
+from ownership_classifier.resources.keyword_resources import ClassificationKeywordResources, _parse_bool
+
+
+def test_parse_bool_accepts_known_values_and_rejects_typos() -> None:
+    import pytest
+
+    got = [_parse_bool(value) for value in (True, False, None, "true", "Y", "no", "")]
+
+    assert got == [True, False, False, True, True, False, False]
+    with pytest.raises(ValueError, match="ture"):
+        _parse_bool("ture")
 
 
 def test_keyword_respects_boundaries() -> None:
