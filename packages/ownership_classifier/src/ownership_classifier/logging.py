@@ -10,11 +10,11 @@ from ownership_shared.logging import (
     timing_details,
 )
 
-from .schemas.results import TRACE_EVENTS_PER_RESULT
+from .keywords.keyword_search_audit import KeywordSearchAudit
 
 
 PACKAGE_NAME = "ownership_classifier"
-TRACE_EVENT_LIMIT = 25
+DEBUG_RECORD_LIMIT = 25
 
 
 class LogDefinitions:
@@ -95,7 +95,27 @@ def log_batch_start(
     )
 
 
-def log_batch_result(logger: StructuredLogger, batch_result, *, elapsed_seconds: float) -> None:
+def keyword_audit_details(audit: KeywordSearchAudit) -> dict[str, object]:
+    """Keyword vocabulary and counts only; the audit's cleaned_owner text is PII and is left out."""
+    return {
+        "matched_keyword_names": list(audit.matched_keyword_names),
+        "matched_groups": list(audit.matched_groups),
+        "matched_terms": list(audit.matched_terms),
+        "match_count": audit.match_count,
+        "has_acronym_match": audit.has_acronym_match,
+        "multiple_keyword_matches": audit.multiple_keyword_matches,
+        "multiple_hard_matches": audit.multiple_hard_matches,
+    }
+
+
+def log_batch_result(
+    logger: StructuredLogger,
+    batch_result,
+    *,
+    elapsed_seconds: float,
+    keyword_audits: tuple[KeywordSearchAudit | None, ...] = (),
+) -> None:
+    """keyword_audits aligns with the first DEBUG_RECORD_LIMIT results; None where the hard gate skipped features."""
     logger.metric(
         "classification",
         MetricNames.ROW_COUNT,
@@ -126,14 +146,9 @@ def log_batch_result(logger: StructuredLogger, batch_result, *, elapsed_seconds:
         batch_result.used_parallelism,
         source_package=PACKAGE_NAME,
     )
-    logger.metric(
-        "classification",
-        MetricNames.TRACE_EVENT_COUNT,
-        len(batch_result.results) * TRACE_EVENTS_PER_RESULT,
-        source_package=PACKAGE_NAME,
-    )
     if logger.settings.debug_enabled:
-        for result in batch_result.results[:TRACE_EVENT_LIMIT]:
+        for index, result in enumerate(batch_result.results[:DEBUG_RECORD_LIMIT]):
+            audit = keyword_audits[index] if index < len(keyword_audits) else None
             logger.emit(
                 LogDefinitions.CLASSIFICATION_TRACE_CAPTURED,
                 stage_name="classification",
@@ -146,6 +161,7 @@ def log_batch_result(logger: StructuredLogger, batch_result, *, elapsed_seconds:
                     "decision_source": result.reconciliation.source,
                     "decision_reason": result.reconciliation.reason,
                     "trace": list(result.trace),
+                    "keyword_audit": keyword_audit_details(audit) if audit is not None else None,
                 },
             )
     logger.emit(

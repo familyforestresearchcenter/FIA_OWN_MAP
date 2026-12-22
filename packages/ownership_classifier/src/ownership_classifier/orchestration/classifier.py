@@ -10,10 +10,17 @@ from ownership_shared.logging import StructuredLogger
 from ..features.builder import ClassificationFeatureBuilder
 from ..gating.hard_gate import evaluate_hard_gate
 from ..keywords.keyword_resources import ClassificationKeywordResources
-from ..logging import log_batch_failed, log_batch_progress, log_batch_result, log_batch_start
-from ..model.inference import LinearClassifierInference
+from ..keywords.keyword_search_audit import KeywordSearchAudit
+from ..logging import (
+    DEBUG_RECORD_LIMIT,
+    log_batch_failed,
+    log_batch_progress,
+    log_batch_result,
+    log_batch_start,
+)
+from ..model.inference import score_linear_model
 from ..model.model_assets import ClassificationModelAssets
-from ..model.reconcile import ClassificationReconciler
+from ..model.reconcile import reconcile_classification
 from ..schemas.io import ClassificationRow
 from ..schemas.results import (
     ClassificationBatchResult,
@@ -21,7 +28,7 @@ from ..schemas.results import (
     ClassificationResult,
     LinearModelInferenceResult,
 )
-from ..text_cleaning.normalization import OwnershipNormalizer
+from ..text_cleaning.normalization import normalize_row
 from ..text_cleaning.normalization_resources import NormalizationResources
 from .parallel import chunk_rows, resolve_worker_count, run_chunks_in_pool
 
@@ -44,10 +51,7 @@ class ClassificationPipelineAdapter:
     keyword_resources: ClassificationKeywordResources
     normalization_resources: NormalizationResources
     model_assets: ClassificationModelAssets
-    normalizer: OwnershipNormalizer = field(default_factory=OwnershipNormalizer)
     feature_builder: ClassificationFeatureBuilder = field(default_factory=ClassificationFeatureBuilder)
-    inference: LinearClassifierInference = field(default_factory=LinearClassifierInference)
-    reconciler: ClassificationReconciler = field(default_factory=ClassificationReconciler)
     progress_log_interval_seconds: float = 30.0
 
     def classify_rows(
@@ -101,7 +105,7 @@ class ClassificationPipelineAdapter:
                 chunk_size=resolved_chunk_size,
             )
             if logger is not None:
-                log_batch_result(logger, batch_result, elapsed_seconds=perf_counter() - started)
+                self._log_result(logger, batch_result, started)
             return batch_result
 
         normalization_path = self.normalization_resources.source_path
@@ -152,11 +156,31 @@ class ClassificationPipelineAdapter:
             chunk_size=resolved_chunk_size,
         )
         if logger is not None:
-            log_batch_result(logger, batch_result, elapsed_seconds=perf_counter() - started)
+            self._log_result(logger, batch_result, started)
         return batch_result
 
+    def _log_result(
+        self,
+        logger: StructuredLogger,
+        batch_result: ClassificationBatchResult,
+        started: float,
+    ) -> None:
+        keyword_audits: tuple[KeywordSearchAudit | None, ...] = ()
+        if logger.settings.debug_enabled:
+            keyword_audits = tuple(
+                None if result.hard_gate.locked else self._audit_keywords(result.row)
+                for result in batch_result.results[:DEBUG_RECORD_LIMIT]
+            )
+        log_batch_result(
+            logger, batch_result, elapsed_seconds=perf_counter() - started, keyword_audits=keyword_audits
+        )
+
+    def _audit_keywords(self, row: ClassificationRow) -> KeywordSearchAudit:
+        normalized = normalize_row(row, self.normalization_resources)
+        return self.feature_builder.audit_keywords(row, normalized, self.keyword_resources)
+
     def classify_row(self, row: ClassificationRow) -> ClassificationResult:
-        normalized = self.normalizer.normalize_row(row, self.normalization_resources)
+        normalized = normalize_row(row, self.normalization_resources)
 
         hard_gate = evaluate_hard_gate(normalized.owner1, normalized.owner2, self.keyword_resources)
         if hard_gate.locked:
@@ -169,14 +193,14 @@ class ClassificationPipelineAdapter:
             )
         else:
             built_features = self.feature_builder.build(row, normalized, self.keyword_resources)
-            model_result = self.inference.score(built_features, self.model_assets)
+            model_result = score_linear_model(built_features, self.model_assets)
             features = ClassificationFeatureResult(
                 feature_values={name: value for name, value in built_features.feature_values.items() if value},
                 matched_groups={name: terms for name, terms in built_features.matched_groups.items() if terms},
                 feature_count=len(built_features.feature_values),
             )
 
-        reconciliation = self.reconciler.reconcile(hard_gate, model_result)
+        reconciliation = reconcile_classification(hard_gate, model_result)
 
         return ClassificationResult(
             row=row,

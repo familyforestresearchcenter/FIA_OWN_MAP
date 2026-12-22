@@ -10,7 +10,6 @@ from .keyword_group import KeywordGroup
 from .keyword_loader import default_keywords_path, load_keyword_json
 from .keyword_matcher import CompiledKeywordMatcher, normalize_search_text
 from .keyword_search_hit import KeywordSearchHit
-from .keyword_validation import validate_definition, validate_group
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,18 +54,6 @@ class ClassificationKeywordResources:
     def from_json(cls, path: str | Path) -> "ClassificationKeywordResources":
         groups, definitions = load_keyword_json(path)
         return cls(groups=groups, keyword_definitions=definitions, source_path=Path(path))
-
-    def validate(self) -> tuple[str, ...]:
-        errors: list[str] = []
-        for definition in self.keyword_definitions.values():
-            errors.extend(validate_definition(definition))
-        for group in self.groups.values():
-            errors.extend(validate_group(group))
-        return tuple(errors)
-
-    def validate_required_groups(self, required_groups: tuple[str, ...]) -> tuple[str, ...]:
-        missing = [group_name for group_name in required_groups if group_name not in self.groups]
-        return tuple(f"Missing required keyword group: {group_name}" for group_name in missing)
 
     def group(self, name: str) -> KeywordGroup:
         if name not in self.groups:

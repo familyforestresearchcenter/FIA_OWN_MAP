@@ -29,32 +29,33 @@ class NormalizedOwnershipRow:
     combined_text: str
 
 
-@dataclass(slots=True)
-class OwnershipNormalizer:
-    def coerce_text(self, text: object) -> str:
-        if text is None:
-            return ""
-        if text != text:
-            return ""
-        return str(text)
+def coerce_text(text: object) -> str:
+    if text is None:
+        return ""
+    if text != text:
+        return ""
+    return str(text)
 
-    def canonicalize_owner_text(self, text: object) -> str:
-        coerced = self.coerce_text(text)
-        return " ".join(re.sub(r"[^A-Z0-9]+", " ", coerced.upper()).split())
 
-    def is_unavailable_owner_text(self, text: object) -> bool:
-        return self.canonicalize_owner_text(text) in _UNAVAILABLE_OWNER_VALUES
+def canonicalize_owner_text(text: object) -> str:
+    return " ".join(re.sub(r"[^A-Z0-9]+", " ", coerce_text(text).upper()).split())
 
-    def normalize_text(self, text: object, replacements: dict[str, str] | None = None) -> str:
-        if self.is_unavailable_owner_text(text):
-            return ""
-        normalized = " ".join(self.coerce_text(text).upper().split())
-        for source, target in (replacements or {}).items():
-            normalized = normalized.replace(source.upper(), target.upper())
-        return normalized.strip()
 
-    def normalize_row(self, row: ClassificationRow, resources) -> NormalizedOwnershipRow:
-        owner1 = self.normalize_text(row.owner1, dict(resources.replacements))
-        owner2 = self.normalize_text(row.owner2 or "", dict(resources.replacements))
-        combined = " ".join(part for part in (owner1, owner2) if part).strip()
-        return NormalizedOwnershipRow(owner1=owner1, owner2=owner2, combined_text=combined)
+def is_unavailable_owner_text(text: object) -> bool:
+    return canonicalize_owner_text(text) in _UNAVAILABLE_OWNER_VALUES
+
+
+def normalize_text(text: object, replacements: dict[str, str] | None = None) -> str:
+    if is_unavailable_owner_text(text):
+        return ""
+    normalized = " ".join(coerce_text(text).upper().split())
+    for source, target in (replacements or {}).items():
+        normalized = normalized.replace(source.upper(), target.upper())
+    return normalized.strip()
+
+
+def normalize_row(row: ClassificationRow, resources) -> NormalizedOwnershipRow:
+    owner1 = normalize_text(row.owner1, dict(resources.replacements))
+    owner2 = normalize_text(row.owner2 or "", dict(resources.replacements))
+    combined = " ".join(part for part in (owner1, owner2) if part).strip()
+    return NormalizedOwnershipRow(owner1=owner1, owner2=owner2, combined_text=combined)

@@ -87,30 +87,6 @@ class ClassificationModelAssets:
             return False
         return all(len(row) == len(self.feature_schema) for row in self.class_coefficients)
 
-    def validate_exists(self) -> tuple[str, ...]:
-        errors: list[str] = []
-        if not self.feature_schema:
-            errors.append("feature_schema is required")
-        if not self.label_map:
-            errors.append("label_map is required")
-        if not self.class_order:
-            errors.append("class_order is required")
-        if not self.class_coefficients:
-            errors.append("class_coefficients are required")
-        if not self.class_intercepts:
-            errors.append("class_intercepts are required")
-        if self.model_path is None:
-            errors.append("model_path is required")
-        elif not self.model_path.exists():
-            errors.append(f"model_path does not exist: {self.model_path}")
-        if self.class_coefficients and any(len(row) != len(self.feature_schema) for row in self.class_coefficients):
-            errors.append("class_coefficients must align with feature_schema")
-        if self.class_order and len(self.class_order) != len(self.class_intercepts):
-            errors.append("class_order and class_intercepts must be the same length")
-        if self.class_order and len(self.class_order) != len(self.class_coefficients):
-            errors.append("class_order and class_coefficients must be the same length")
-        return tuple(errors)
-
     def aligned_feature_vector(self, feature_values: Mapping[str, object]) -> tuple[float, ...]:
         missing = [name for name in self.feature_schema if name not in feature_values]
         if missing:

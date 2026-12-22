@@ -4,8 +4,8 @@ from pathlib import Path
 from ownership_classifier.orchestration.classifier import ClassificationPipelineAdapter
 from ownership_classifier.logging import default_structured_logger
 from ownership_classifier.features.builder import ClassificationFeatureBuilder
-from ownership_classifier.model.inference import LinearClassifierInference
-from ownership_classifier.text_cleaning.normalization import NormalizedOwnershipRow, OwnershipNormalizer
+from ownership_classifier.model.inference import score_linear_model
+from ownership_classifier.text_cleaning.normalization import NormalizedOwnershipRow, normalize_row
 from ownership_classifier.keywords import CanonicalKeyword, Keyword, KeywordGroup
 from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources
 from ownership_classifier.model.model_assets import ClassificationModelAssets
@@ -124,8 +124,7 @@ def test_linear_classifier_inference_scores_loaded_logistic_bundle(tmp_path: Pat
     )
 
     assets = ClassificationModelAssets.from_json(bundle_path)
-    inference = LinearClassifierInference()
-    result = inference.score(
+    result = score_linear_model(
         ClassificationFeatureResult(feature_values={"feature_one": 1, "feature_two": 0}),
         assets,
     )
@@ -136,40 +135,6 @@ def test_linear_classifier_inference_scores_loaded_logistic_bundle(tmp_path: Pat
     assert result.reason == "logistic_regression"
     assert result.scores[0].label == 25
     assert result.scores[0].score > result.scores[1].score
-
-
-def test_model_assets_validate_exists_reports_why_a_bundle_cannot_score(tmp_path: Path) -> None:
-    expected_valid: tuple[str, ...] = ()
-    expected_empty_errors = {
-        "feature_schema is required",
-        "class_order is required",
-        "class_coefficients are required",
-        "class_intercepts are required",
-        "model_path is required",
-    }
-
-    got_valid = ClassificationModelAssets.from_default_bundle().validate_exists()
-    got_empty = set(ClassificationModelAssets.empty().validate_exists())
-
-    bundle_path = tmp_path / "bundle.json"
-    bundle_path.write_text(
-        json.dumps(
-            {
-                "feature_schema": ["feature_one", "feature_two"],
-                "label_map": {"25": "federal"},
-                "class_order": [25],
-                "class_coefficients": [[1.0]],
-                "class_intercepts": [0.0, 1.0],
-            }
-        ),
-        encoding="utf-8",
-    )
-    got_misaligned = ClassificationModelAssets.from_json(bundle_path).validate_exists()
-
-    assert got_valid == expected_valid
-    assert got_empty == expected_empty_errors
-    assert "class_coefficients must align with feature_schema" in got_misaligned
-    assert "class_order and class_intercepts must be the same length" in got_misaligned
 
 
 def test_pipeline_adapter_uses_default_logistic_bundle() -> None:
@@ -317,11 +282,10 @@ def test_pipeline_adapter_falls_back_to_serial_when_resources_are_not_file_backe
     assert result.worker_count == 1
 
 
-def test_ownership_normalizer_treats_unavailable_owner_placeholders_as_empty() -> None:
-    normalizer = OwnershipNormalizer()
+def test_normalize_row_treats_unavailable_owner_placeholders_as_empty() -> None:
     resources = NormalizationResources.empty()
 
-    normalized = normalizer.normalize_row(
+    normalized = normalize_row(
         ClassificationRow(owner1="Not Available", owner2="NaN"),
         resources,
     )
@@ -387,9 +351,38 @@ def test_pipeline_adapter_emits_structured_logs(tmp_path: Path) -> None:
     payload = json.loads(logger.settings.json_path.read_text(encoding="utf-8"))
 
     assert result.results[0].reconciliation.final_class is not None
-    assert payload["summary"]["metric_count_by_stage"]["classification"] >= 6
+    assert payload["summary"]["metric_count_by_stage"]["classification"] >= 5
     assert any(event["source_package"] == "ownership_classifier" for event in payload["events"]["DEBUG"])
     assert any(event["issue_code"] == "CLASSIFICATION_TIMING_CAPTURED" for event in payload["events"]["DEBUG"])
+
+
+def test_pipeline_adapter_debug_log_carries_keyword_audit_without_owner_text(tmp_path: Path) -> None:
+    adapter = ClassificationPipelineAdapter(
+        keyword_resources=ClassificationKeywordResources.from_default_json(),
+        normalization_resources=NormalizationResources.from_default_csv(),
+        model_assets=ClassificationModelAssets.from_default_bundle(),
+    )
+    logger = default_structured_logger(base_dir=tmp_path, debug_enabled=True, console_output=False)
+    rows = [
+        ClassificationRow(source_id="model", owner1="CITY OF ADAIR"),
+        ClassificationRow(source_id="gated", owner1="None", owner2="NaN"),
+    ]
+
+    adapter.classify_rows(rows, logger=logger)
+
+    payload = json.loads(logger.settings.json_path.read_text(encoding="utf-8"))
+    trace_events = {
+        event["details"]["source_id"]: event["details"]
+        for event in payload["events"]["DEBUG"]
+        if event["issue_code"] == "CLASSIFICATION_TRACE_CAPTURED"
+    }
+    audit = trace_events["model"]["keyword_audit"]
+    assert audit["match_count"] > 0
+    assert audit["matched_groups"] and audit["matched_terms"]
+    assert trace_events["gated"]["keyword_audit"] is None
+    assert "top_scores" in json.dumps(trace_events["model"]["trace"])
+    assert "ADAIR" not in json.dumps(list(trace_events.values()))
+    assert "trace_event_count" not in json.dumps(payload)
 
 
 import pytest

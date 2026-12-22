@@ -9,6 +9,8 @@ import re
 from types import MappingProxyType
 from typing import Mapping, Pattern
 
+from ..text_cleaning.normalization import canonicalize_owner_text
+
 
 _STATE_GOVERNMENT_CONTEXT_TERMS = (
     "AUTHORITY",
@@ -76,7 +78,7 @@ class StateReferenceResources:
             "_full_name_patterns",
             MappingProxyType(
                 {
-                    name: re.compile(rf"\b{re.escape(_normalize_state_text(fixture.full_name))}\b")
+                    name: re.compile(rf"\b{re.escape(canonicalize_owner_text(fixture.full_name))}\b")
                     for name, fixture in fixtures.items()
                 }
             ),
@@ -122,7 +124,7 @@ class StateReferenceResources:
         return cls(fixtures=fixtures)
 
     def analyze(self, text: str) -> StateReferenceSignal:
-        normalized_text = _normalize_state_text(text)
+        normalized_text = canonicalize_owner_text(text)
         if not normalized_text:
             return StateReferenceSignal(source_text="")
 
@@ -173,10 +175,6 @@ def default_state_reference_resources() -> StateReferenceResources:
 
 def default_state_references_path() -> Path:
     return Path(files("ownership_classifier").joinpath("package_data", "default_state_references.json"))
-
-
-def _normalize_state_text(text: str) -> str:
-    return " ".join(re.sub(r"[^A-Z0-9]+", " ", text.upper()).split())
 
 
 def _has_government_context(normalized_text: str) -> bool:

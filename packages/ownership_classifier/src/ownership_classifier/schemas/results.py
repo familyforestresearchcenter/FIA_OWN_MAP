@@ -5,9 +5,6 @@ from dataclasses import dataclass, field
 from .io import ClassificationRow
 
 
-TRACE_EVENTS_PER_RESULT = 5
-
-
 @dataclass(frozen=True, slots=True)
 class TraceEvent:
     stage: str
@@ -62,8 +59,11 @@ class ClassificationResult:
 
     @property
     def trace(self) -> tuple[TraceEvent, ...]:
-        """Decision trace rebuilt on demand from stored fields so it is never retained per row."""
-        events = [TraceEvent("normalization", "Normalized owner names.", {"combined_text": self.normalized})]
+        """Decision trace rebuilt on demand from stored fields so it is never retained per row.
+
+        Carries codes, counts and scores only; owner text is PII and must not appear in trace details.
+        """
+        events = [TraceEvent("normalization", "Normalized owner names.", {"has_text": bool(self.normalized)})]
         if self.hard_gate.locked:
             events += [
                 TraceEvent("hard_gate", "Applied explicit hard gate.", {"reason": self.hard_gate.reason}),
@@ -77,7 +77,11 @@ class ClassificationResult:
                 TraceEvent(
                     "inference",
                     "Model inference step completed.",
-                    {"available": self.model.available, "top_label": self.model.top_label},
+                    {
+                        "available": self.model.available,
+                        "top_label": self.model.top_label,
+                        "top_scores": [[score.label, round(score.score, 4)] for score in self.model.scores[:3]],
+                    },
                 ),
             ]
         events.append(

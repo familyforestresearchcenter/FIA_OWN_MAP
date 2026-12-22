@@ -1,9 +1,9 @@
-from .inference import LinearClassifierInference
+from .inference import score_linear_model
 from .model_assets import ClassificationModelAssets
-from .reconcile import ClassificationReconciler
+from .reconcile import reconcile_classification
 
 __all__ = [
     "ClassificationModelAssets",
-    "ClassificationReconciler",
-    "LinearClassifierInference",
+    "reconcile_classification",
+    "score_linear_model",
 ]

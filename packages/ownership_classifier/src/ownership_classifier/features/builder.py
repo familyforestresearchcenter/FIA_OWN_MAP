@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from ..keywords.keyword_search_audit import KeywordSearchAudit
+from ..keywords.search_result import OwnershipKeywordSearchResult
 from ..schemas.io import ClassificationRow
 from ..schemas.results import ClassificationFeatureResult
 from ..text_cleaning.normalization import NormalizedOwnershipRow
@@ -23,6 +25,30 @@ class ClassificationFeatureBuilder:
         self.cleaner = cleaner or default_ownership_regex_cleaner()
         self.state_reference_resources = state_reference_resources or default_state_reference_resources()
 
+    def _resolve(self, row: ClassificationRow, normalized: NormalizedOwnershipRow, keyword_resources):
+        return resolve_keyword_search(
+            cleaned_owner=normalized.combined_text,
+            owner1_value=row.owner1,
+            owner2_value=row.owner2 or "",
+            keyword_resources=keyword_resources,
+            cleaner=self.cleaner,
+            state_reference_resources=self.state_reference_resources,
+        )
+
+    def audit_keywords(
+        self,
+        row: ClassificationRow,
+        normalized: NormalizedOwnershipRow,
+        keyword_resources,
+    ) -> KeywordSearchAudit:
+        """Debug-only: every keyword hit behind the features, over the text that actually matched."""
+        resolution = self._resolve(row, normalized, keyword_resources)
+        return OwnershipKeywordSearchResult(
+            cleaned_owner=resolution.keyword_search_text,
+            keyword_resources=keyword_resources,
+            debug=True,
+        ).audit
+
     def build(
         self,
         row: ClassificationRow,
@@ -35,14 +61,7 @@ class ClassificationFeatureBuilder:
             "has_state": bool((row.state or "").strip()),
         }
 
-        resolution = resolve_keyword_search(
-            cleaned_owner=normalized.combined_text,
-            owner1_value=row.owner1,
-            owner2_value=row.owner2 or "",
-            keyword_resources=keyword_resources,
-            cleaner=self.cleaner,
-            state_reference_resources=self.state_reference_resources,
-        )
+        resolution = self._resolve(row, normalized, keyword_resources)
 
         structure_signals = OwnershipStructureSignals(owner1=row.owner1, owner2=row.owner2 or "")
         matched_groups = {

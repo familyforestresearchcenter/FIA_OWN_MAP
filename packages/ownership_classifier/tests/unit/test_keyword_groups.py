@@ -79,22 +79,6 @@ def test_acronym_keyword_matches_spaced_variants() -> None:
     assert resources.group_matches_text("federal", "LAND HELD BY U.S.A.")
 
 
-def test_keyword_resources_expose_required_groups() -> None:
-    resources = ClassificationKeywordResources(
-        groups={
-            "corp": KeywordGroup(name="corp", keywords=(Keyword(value="CORP"),)),
-            "family_trust": KeywordGroup(
-                name="family_trust",
-                keywords=(Keyword(value="FAMILY TRUST"),),
-            ),
-        }
-    )
-    assert resources.validate_required_groups(("corp", "family_trust")) == ()
-    assert resources.validate_required_groups(("missing",)) == (
-        "Missing required keyword group: missing",
-    )
-
-
 def test_keyword_resources_load_json_definitions() -> None:
     import json
     import tempfile
