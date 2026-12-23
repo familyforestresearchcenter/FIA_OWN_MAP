@@ -9,10 +9,10 @@ from pathlib import Path
 from time import perf_counter
 from typing import Callable
 
+from ..schemas.models import ReferenceBundle, ResolvedAsset
 from .fetch import USER_AGENT
 from .logging import LogDefinitions, PACKAGE_NAME
 from .manual_download import wait_for_browser_download
-from .models import ReferenceBundle, ResolvedAsset
 from ownership_shared.logging import timing_details
 
 

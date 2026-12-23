@@ -4,9 +4,9 @@ import re
 from pathlib import PureWindowsPath
 from typing import Callable
 
-from ..helpers.fetch import fetch_text
-from ..helpers.logging import TCC_EVENTS, logged_stage
-from ..helpers.models import ResolvedAsset
+from ..schemas.models import ResolvedAsset
+from .fetch import fetch_text
+from .logging import TCC_EVENTS, logged_stage
 
 
 SOURCE_URL = "https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/"

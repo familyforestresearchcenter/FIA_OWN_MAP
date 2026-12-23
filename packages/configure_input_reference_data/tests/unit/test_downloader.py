@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from configure_input_reference_data.helpers.models import ReferenceBundle, ResolvedAsset
-from configure_input_reference_data.helpers.logging import default_structured_logger
-from configure_input_reference_data.helpers.downloader import (
+from configure_input_reference_data.src.schemas.models import ReferenceBundle, ResolvedAsset
+from configure_input_reference_data.src.helpers.logging import default_structured_logger
+from configure_input_reference_data.src.helpers.downloader import (
     _validate_download_preview,
     download_reference_bundle,
 )

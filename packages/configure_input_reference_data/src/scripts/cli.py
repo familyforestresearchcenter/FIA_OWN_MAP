@@ -4,9 +4,9 @@ import argparse
 from pathlib import Path
 from typing import Sequence
 
-from .helpers.downloader import download_reference_bundle
-from .helpers.logging import default_structured_logger
-from .helpers.resolve import resolve_reference_bundle
+from ..helpers.downloader import download_reference_bundle
+from ..helpers.logging import default_structured_logger
+from ..helpers.resolve import resolve_reference_bundle
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:

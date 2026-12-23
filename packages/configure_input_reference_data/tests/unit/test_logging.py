@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from configure_input_reference_data.helpers.logging import NLCD_EVENTS, default_structured_logger, logged_stage
+from configure_input_reference_data.src.helpers.logging import NLCD_EVENTS, default_structured_logger, logged_stage
 
 
 def test_logged_stage_emits_started_completed_and_timing(tmp_path) -> None:

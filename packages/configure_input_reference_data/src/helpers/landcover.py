@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 
 import numpy as np
@@ -8,8 +7,8 @@ import rasterio
 from rasterio.enums import Resampling
 from rasterio.vrt import WarpedVRT
 
-from ..helpers.reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
-from ..helpers.zip_archive import open_zip
+from .reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
+from .zip_archive import open_zip
 
 
 TCC_THRESHOLD = 10
@@ -21,13 +20,6 @@ RECODE_MAP = {
     95: 104,
     31: 105,
 }
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build the prepared landcover input from downloaded reference data.")
-    parser.add_argument("--year", type=int, default=None, help="Reference year under data\\reference_layers. Defaults to the latest downloaded year.")
-    parser.add_argument("--output-path", type=Path, default=None, help="Optional output GeoTIFF path.")
-    return parser.parse_args()
 
 
 def _tif_in_zip(zip_path: Path) -> str:
@@ -52,12 +44,11 @@ def _default_output_path(year: int) -> Path:
     return REPO_ROOT / "data" / f"landcover_nlcd{year}_tcc{year}_forest10.tif"
 
 
-def main() -> int:
-    args = parse_args()
-    year = resolve_reference_year(args.year)
+def build_landcover_asset(year: int | None, output_path: Path | None) -> Path:
+    year = resolve_reference_year(year)
     nlcd_zip_path = reference_asset_path(year, "nlcd_land_cover")
     tcc_zip_path = reference_asset_path(year, "tcc_primary")
-    output_path = args.output_path or _default_output_path(year)
+    output_path = output_path or _default_output_path(year)
     nlcd_dataset_path = _tif_in_zip(nlcd_zip_path)
     tcc_dataset_path = _tif_in_zip(tcc_zip_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -92,9 +83,4 @@ def main() -> int:
                             window=window,
                         )
 
-    print(output_path)
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    return output_path

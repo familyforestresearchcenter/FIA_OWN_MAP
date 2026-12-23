@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 
-REPO_ROOT = Path(__file__).resolve().parents[5]
+REPO_ROOT = Path(__file__).resolve().parents[4]
 REFERENCE_DOWNLOAD_ROOT = REPO_ROOT / "data" / "reference_layers"
 
 

@@ -21,16 +21,21 @@ test = [
 ]
 
 [project.scripts]
-configure-input-reference-data = "configure_input_reference_data.cli:main"
-build-pad-public-fs-overlay = "configure_input_reference_data.transform.pad:main"
-build-landcover-tcc10-asset = "configure_input_reference_data.transform.landcover:main"
+configure-input-reference-data = "configure_input_reference_data.src.scripts.cli:main"
+build-pad-public-fs-overlay = "configure_input_reference_data.src.scripts.build_pad_overlay:main"
+build-landcover-tcc10-asset = "configure_input_reference_data.src.scripts.build_landcover_asset:main"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+packages = [
+  "configure_input_reference_data",
+  "configure_input_reference_data.src",
+  "configure_input_reference_data.src.helpers",
+  "configure_input_reference_data.src.schemas",
+  "configure_input_reference_data.src.scripts",
+]
 
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["configure_input_reference_data*"]
+[tool.setuptools.package-dir]
+configure_input_reference_data = "."
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

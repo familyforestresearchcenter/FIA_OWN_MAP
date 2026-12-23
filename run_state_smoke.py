@@ -15,12 +15,11 @@ for package_name in (
     "ownership_pipeline",
     "ownership_classifier",
     "ownership_shared",
-    "configure_input_reference_data",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
-sys.path.insert(0, str(PACKAGES_ROOT))  # flat packages (input_parcels) import from the packages root
+sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root
 
-from configure_input_reference_data.helpers.reference_manifest import latest_reference_asset_path  # noqa: E402
+from configure_input_reference_data.src.helpers.reference_manifest import latest_reference_asset_path  # noqa: E402
 from input_parcels import build_parcel_table, find_gdb_skip_ranges, layer_skip_ranges, prepare_state_gdb, read_state_boundaries  # noqa: E402
 from ownership_pipeline import (  # noqa: E402
     LoggingSettings,

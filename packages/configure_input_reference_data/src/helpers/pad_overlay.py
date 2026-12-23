@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import argparse
 import tempfile
 from pathlib import Path
 
@@ -9,18 +8,11 @@ import numpy as np
 import pandas as pd
 
 from ownership_shared.schemas.government_flag import FEDERAL_FLAG, GOV_FLAG_COL, LOCAL_FLAG, STATE_FLAG
-from ..helpers.reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
-from ..helpers.zip_archive import open_zip
+from .reference_manifest import REPO_ROOT, reference_asset_path, resolve_reference_year
+from .zip_archive import open_zip
 
 
 OUTPUT_PATH = REPO_ROOT / "data" / "pad_public_fs_overlay.shp"
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build the prepared PAD overlay input from downloaded reference data.")
-    parser.add_argument("--year", type=int, default=None, help="Reference year under data\\reference_layers. Defaults to the latest downloaded year.")
-    parser.add_argument("--output-path", type=Path, default=OUTPUT_PATH, help="Output shapefile path.")
-    return parser.parse_args()
 
 
 def _resolve_layer_name(gdb_path: Path) -> str:
@@ -58,9 +50,8 @@ def classify_owner(own_type: pd.Series, mang_name: pd.Series) -> pd.Series:
     return pd.Series(codes, index=own_type.index, dtype="int16")
 
 
-def main() -> int:
-    args = parse_args()
-    year = resolve_reference_year(args.year)
+def build_pad_overlay(year: int | None, output_path: Path) -> Path:
+    year = resolve_reference_year(year)
     pad_zip_path = reference_asset_path(year, "pad_us")
 
     with open_zip(pad_zip_path) as archive, tempfile.TemporaryDirectory() as temp_dir:
@@ -76,12 +67,7 @@ def main() -> int:
     if table.empty:
         raise ValueError(f"No qualifying public-land or Forest Service features were found in {pad_zip_path.name}.")
 
-    args.output_path.parent.mkdir(parents=True, exist_ok=True)
-    _clear_shapefile(args.output_path)
-    table.to_file(args.output_path, driver="ESRI Shapefile")
-    print(args.output_path)
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    _clear_shapefile(output_path)
+    table.to_file(output_path, driver="ESRI Shapefile")
+    return output_path

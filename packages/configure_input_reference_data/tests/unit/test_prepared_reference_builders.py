@@ -10,8 +10,9 @@ import rasterio
 from rasterio.transform import from_origin
 from shapely.geometry import box
 
-from configure_input_reference_data.helpers import reference_manifest
-from configure_input_reference_data.transform import landcover, pad
+from configure_input_reference_data.src.helpers import landcover, reference_manifest
+from configure_input_reference_data.src.helpers import pad_overlay as pad
+from configure_input_reference_data.src.scripts import build_pad_overlay
 
 
 @pytest.mark.parametrize("relative_path", [True, False])
@@ -40,7 +41,7 @@ def test_landcover_builder_opens_relative_and_absolute_zip_paths(tmp_path: Path,
 
 @pytest.mark.parametrize("source_format", ["codes", "names", "no_public_land"])
 def test_pad_builder_handles_source_codes_names_and_empty_results(tmp_path: Path, monkeypatch, source_format: str) -> None:
-    builder = pad
+    builder = build_pad_overlay
     monkeypatch.chdir(tmp_path)
     rows = [
         (" fed ", "", "", 2),

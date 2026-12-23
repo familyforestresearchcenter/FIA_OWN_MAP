@@ -1,11 +1,12 @@
 # helpers
 
-Shared plumbing for `extract` and `transform`. Nothing here is dataset-specific.
+Business logic for the package's scripts: per-dataset resolvers and transforms, plus shared plumbing. The data types (`ResolvedAsset`, `ReferenceBundle`) live in `..\schemas\models.py`.
 
 | Module | Purpose |
 |---|---|
-| `models.py` | Frozen dataclasses `ResolvedAsset` and `ReferenceBundle` (a year plus its assets) |
-| `resolve.py` | `resolve_reference_bundle(year)` combines the `extract` modules into one bundle; rejects years outside `1985-2025` |
+| `nlcd.py`, `tcc.py`, `pad.py`, `tribal.py` | Per-dataset `resolve_*` functions (see the package README) |
+| `pad_overlay.py`, `landcover.py` | `build_pad_overlay` and `build_landcover_asset` transforms (see the package README) |
+| `resolve.py` | `resolve_reference_bundle(year)` combines the dataset resolvers into one bundle; rejects years outside `1985-2025` |
 | `downloader.py` | `download_reference_bundle(bundle, output_root, overwrite=, dry_run=)` stages each asset and writes `reference_manifest.json` |
 | `zip_archive.py` | `open_zip(path)` opens a zip, raising a clear `ValueError` when a download was really an HTML page |
 | `manual_download.py` | `wait_for_browser_download(asset)` for `manual_download` assets (PAD-US 2022–2025): opens the captcha page, waits for the zip in `~\Downloads`, and the downloader then validates and moves it into place. Non-interactive runs fail with the URL and expected path |

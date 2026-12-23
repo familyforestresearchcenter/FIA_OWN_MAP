@@ -3,9 +3,9 @@ from __future__ import annotations
 from pathlib import PureWindowsPath
 from typing import Any, Callable
 
-from ..helpers.fetch import fetch_json
-from ..helpers.logging import NLCD_EVENTS, logged_stage
-from ..helpers.models import ResolvedAsset
+from ..schemas.models import ResolvedAsset
+from .fetch import fetch_json
+from .logging import NLCD_EVENTS, logged_stage
 
 
 MRLC_BASE_URL = "https://www.mrlc.gov"

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import PureWindowsPath
 
-from ..helpers.logging import PAD_EVENTS, logged_stage
-from ..helpers.models import ResolvedAsset
+from ..schemas.models import ResolvedAsset
+from .logging import PAD_EVENTS, logged_stage
 
 
 SCIENCEBASE_ITEM_PAGE_URL = "https://www.sciencebase.gov/catalog/item/{}"

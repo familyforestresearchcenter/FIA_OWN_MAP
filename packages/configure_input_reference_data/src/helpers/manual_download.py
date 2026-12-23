@@ -6,7 +6,7 @@ from pathlib import Path
 from time import monotonic, sleep
 from typing import Callable
 
-from .models import ResolvedAsset
+from ..schemas.models import ResolvedAsset
 
 
 DEFAULT_TIMEOUT_SECONDS = 30 * 60

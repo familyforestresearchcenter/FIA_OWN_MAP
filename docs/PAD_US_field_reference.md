@@ -3,7 +3,7 @@
 Source: `INPUTS/PADUS4_0Geodatabase/PADUS4_0_Geodatabase.gdb`, layer `PADUS4_0Combined_Proclamation_Marine_Fee_Designation_Easement` (PAD-US 4.0), 651,088 rows.
 The pipeline builds its overlay from PAD-US 4.1 (`data/reference_layers/2025/pad/PADUS4_1Geodatabase.zip`); 4.1 values may differ slightly. Counts are feature counts. Fields with more than 250 unique values show a summary only. Full names come from the geodatabase domain tables (`Agency_Type`, `Agency_Name`, `Designation_Type`, `GAP_Status`, `IUCN_Category`, `Public_Access`, `State_Name`).
 
-## Current selection rule (`packages/configure_input_reference_data/src/configure_input_reference_data/transform/pad.py`)
+## Current selection rule (`packages/configure_input_reference_data/src/helpers/pad_overlay.py`)
 
 - 2 Federal: `Own_Type` is FED or contains FEDERAL, or `Mang_Name` is USFS or contains FOREST SERVICE (any `Own_Type`; tested first). `Mang_Type` is not used.
 - 3 State: `Own_Type` is STAT. 4 Local: `Own_Type` is LOC. The codes are written to the overlay's `GOV_Flag` column.

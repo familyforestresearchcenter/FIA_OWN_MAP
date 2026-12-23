@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from configure_input_reference_data.helpers.manual_download import wait_for_browser_download
-from configure_input_reference_data.helpers.models import ResolvedAsset
+from configure_input_reference_data.src.helpers.manual_download import wait_for_browser_download
+from configure_input_reference_data.src.schemas.models import ResolvedAsset
 
 
 def _asset() -> ResolvedAsset:
