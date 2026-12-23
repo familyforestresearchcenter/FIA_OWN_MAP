@@ -1,6 +1,6 @@
 # ownership-pipeline
 
-Pipeline orchestration: wraps prepared parcel tables in `OwnershipDataset`, runs classification, name matching, overrides, landcover distribution, final output and raster outputs. Input preparation lives in `input_parcels`.
+Pipeline orchestration: wraps prepared parcel tables in `OwnershipDataset`, runs classification, deduplication and grouping, overrides, landcover distribution, final output and raster outputs. Input preparation lives in `input_parcels`.
 
 ## Working pattern
 

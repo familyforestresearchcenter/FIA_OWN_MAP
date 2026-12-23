@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "name-matching"
+name = "deduplication-grouping"
 version = "0.1.0"
-description = "Standalone name matching tools for ownership workflows."
+description = "Deduplicates and groups owner names into shared ownership IDs for ownership workflows."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -14,14 +14,13 @@ dependencies = [
 ]
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+packages = ["deduplication_grouping"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["name_matching*"]
+[tool.setuptools.package-dir]
+deduplication_grouping = "."
 
 [tool.setuptools.package-data]
-name_matching = ["package_data/*.json"]
+deduplication_grouping = ["package_data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

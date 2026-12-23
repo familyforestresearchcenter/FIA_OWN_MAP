@@ -12,10 +12,10 @@ for package_name in (
     "ownership_interpolated_enhancement",
     "ownership_pipeline",
     "ownership_classifier",
-    "name_matching",
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
+sys.path.insert(0, str(PACKAGES_ROOT))  # flat packages (deduplication_grouping) import from the packages root
 
 import geopandas as gpd  # noqa: E402
 import rasterio  # noqa: E402

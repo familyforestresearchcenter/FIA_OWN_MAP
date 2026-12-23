@@ -37,7 +37,7 @@ Package layout (`src\ownership_classifier\`):
 7. `orchestration\` holds the pipeline adapter and its worker functions; `parallel.py` is a generic process-pool runner
 8. `training\` is a stand-alone subpackage that depends only on `features`, `keywords`, and `text_cleaning`
 9. dependencies flow one way: `schemas` ← `keywords` ← `text_cleaning` ← `features`, with `gating` on `keywords`, `model` on `schemas`, and `orchestration` on all of them
-10. name matching lives in `packages\name_matching\` and shared utilities in `packages\ownership_shared\`
+10. deduplication and grouping lives in `packages\deduplication_grouping\` and shared utilities in `packages\ownership_shared\`
 
 Default keyword seed:
 

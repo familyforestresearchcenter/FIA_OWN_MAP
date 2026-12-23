@@ -15,7 +15,6 @@ PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
     "ownership_classifier",
-    "name_matching",
     "ownership_shared",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
@@ -118,7 +117,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--load-classified", type=Path, default=None,
-        help="Skip prep through classification, load a --save-classified pickle, run name matching only, then stop. "
+        help="Skip prep through classification, load a --save-classified pickle, run deduplication and grouping only, then stop. "
         "Only load files you created: pickle is not safe for untrusted input.",
     )
     parser.add_argument(
@@ -220,8 +219,8 @@ def _save_classified(classified, path: Path) -> None:
         pickle.dump(classified, handle, protocol=pickle.HIGHEST_PROTOCOL)
 
 
-def _resume_at_name_matching(args: argparse.Namespace, logger: StructuredLogger) -> int:
-    # Later stages need the parcel geometry table, which is not checkpointed, so a resume ends after name matching.
+def _resume_at_deduplication_grouping(args: argparse.Namespace, logger: StructuredLogger) -> int:
+    # Later stages need the parcel geometry table, which is not checkpointed, so a resume ends after deduplication and grouping.
     def _load():
         with args.load_classified.open("rb") as handle:
             return pickle.load(handle)
@@ -231,13 +230,13 @@ def _resume_at_name_matching(args: argparse.Namespace, logger: StructuredLogger)
     orchestrator.logger = logger
     matched = _run_stage(
         args.console_progress,
-        "name_matching",
+        "deduplication_grouping",
         lambda: orchestrator.match_dataset(
             classified, owner1_col="OWN1", owner2_col="OWN2", max_workers=args.max_classification_workers,
         ),
     )
     logger.flush()
-    _print_progress(args.console_progress, "local_run", "stopped_after_name_matching", rows=len(matched.table))
+    _print_progress(args.console_progress, "local_run", "stopped_after_deduplication_grouping", rows=len(matched.table))
     return 0
 
 
@@ -278,7 +277,7 @@ def main() -> int:
     )
     state_boundary = None
     if args.load_classified is not None:
-        return _resume_at_name_matching(args, logger)
+        return _resume_at_deduplication_grouping(args, logger)
     if not args.no_state_boundary:
         state_boundary = _run_stage(
             args.console_progress,
@@ -332,7 +331,7 @@ def main() -> int:
         )
     matched = _run_stage(
         args.console_progress,
-        "name_matching",
+        "deduplication_grouping",
         lambda: orchestrator.match_dataset(
             classified, owner1_col="OWN1", owner2_col="OWN2", max_workers=args.max_classification_workers,
         ),

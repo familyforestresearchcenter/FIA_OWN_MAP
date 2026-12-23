@@ -10,15 +10,15 @@ from metaphone import doublemetaphone
 
 from .known_entity_resources import KnownEntityResources
 from .name_expander_resources import NameExpanderResources
-from .reduction_models import (
-    MetaphoneCodeSet,
-    NameReductionPlan,
-    NameSeedLookup,
-)
+from .models import MetaphoneCodeSet, NameReductionPlan, NameSeedLookup
+
+
+def _normalize_whitespace(value: str | None) -> str:
+    return " ".join(str(value or "").split())
 
 
 @dataclass(frozen=True, slots=True)
-class OwnershipNameMatchingHelper:
+class DeduplicationGroupingHelper:
     name_expander_resources: NameExpanderResources = field(
         default_factory=NameExpanderResources.from_default_json
     )
@@ -36,37 +36,22 @@ class OwnershipNameMatchingHelper:
         owner1: str | None = None,
         owner2: str | None = None,
     ) -> str:
-        normalized_cleaned_owner = " ".join(str(cleaned_owner or "").split())
+        normalized_cleaned_owner = _normalize_whitespace(cleaned_owner)
         if normalized_cleaned_owner:
             return normalized_cleaned_owner
-        parts: list[str] = []
-        owner1_key = self.normalize_raw_owner_key(owner1 or "")
-        if owner1_key:
-            parts.append(owner1_key)
-        owner2_key = self.normalize_raw_owner_key(owner2 or "")
-        if owner2_key:
-            parts.append(owner2_key)
-        return " ".join(parts).strip()
-
-    def normalize_raw_owner_key(self, value: str) -> str:
-        return self._normalize_raw_owner_key(value)
+        owner_keys = (_normalize_whitespace(owner1), _normalize_whitespace(owner2))
+        return " ".join(key for key in owner_keys if key)
 
     def build_cleaned_owner_key(self, value: str) -> str:
         return self._default_clean_name(value)
 
-    def build_raw_name_index(self, raw_owner_texts: tuple[str, ...]) -> tuple[dict[str, tuple[int, ...]], tuple[int, ...]]:
+    def build_raw_name_index(self, raw_owner_texts: tuple[str, ...]) -> dict[str, tuple[int, ...]]:
         grouped_indices: dict[str, list[int]] = {}
-        skipped_indices: list[int] = []
         for index, raw_owner_text in enumerate(raw_owner_texts):
-            raw_key = self._normalize_raw_owner_key(raw_owner_text)
-            if not raw_key:
-                skipped_indices.append(index)
-                continue
-            grouped_indices.setdefault(raw_key, []).append(index)
-        raw_name_index: dict[str, tuple[int, ...]] = {}
-        for name, indices in grouped_indices.items():
-            raw_name_index[name] = tuple(indices)
-        return raw_name_index, tuple(skipped_indices)
+            raw_key = _normalize_whitespace(raw_owner_text)
+            if raw_key:
+                grouped_indices.setdefault(raw_key, []).append(index)
+        return {name: tuple(indices) for name, indices in grouped_indices.items()}
 
     def build_cleaned_name_index(self, raw_name_index: Mapping[str, tuple[int, ...]]) -> dict[str, tuple[int, ...]]:
         grouped_indices: dict[str, list[int]] = {}
@@ -119,16 +104,6 @@ class OwnershipNameMatchingHelper:
             candidate_metaphone_index[code] = tuple(names)
         return candidate_metaphone_index
 
-    def build_candidate_metaphone_representatives(
-        self,
-        candidate_metaphone_index: Mapping[str, tuple[str, ...]],
-    ) -> dict[str, str]:
-        representatives: dict[str, str] = {}
-        for code, names in candidate_metaphone_index.items():
-            if names:
-                representatives[code] = names[0]
-        return representatives
-
     def build_seed_lookup(
         self,
         cleaned_names: tuple[str, ...],
@@ -150,12 +125,10 @@ class OwnershipNameMatchingHelper:
             for primary_code in code_set.primary_codes:
                 entity_metaphone_lookup.setdefault(primary_code, set()).add(seed_key)
 
-        unresolved_name_list: list[str] = []
-        for name in cleaned_names:
-            if name not in name_to_seed_key:
-                unresolved_name_list.append(name)
-        unresolved_names = tuple(unresolved_name_list)
-        for cleaned_name in unresolved_names:
+        def unresolved_names() -> tuple[str, ...]:
+            return tuple(name for name in cleaned_names if name not in name_to_seed_key)
+
+        for cleaned_name in unresolved_names():
             code_set = self.build_metaphone_code_set(cleaned_name)
             matching_entity_seeds: set[str] = set()
             for primary_code in code_set.primary_codes:
@@ -166,12 +139,7 @@ class OwnershipNameMatchingHelper:
                     name_to_seed_key[cleaned_name] = seed_key
                     break
 
-        unresolved_name_list = []
-        for name in cleaned_names:
-            if name not in name_to_seed_key:
-                unresolved_name_list.append(name)
-        unresolved_names = tuple(unresolved_name_list)
-        for primary_code, grouped_names in self.build_candidate_metaphone_index(unresolved_names).items():
+        for primary_code, grouped_names in self.build_candidate_metaphone_index(unresolved_names()).items():
             seed_key = f"MPH:{primary_code}"
             for grouped_name in grouped_names:
                 name_to_seed_key[grouped_name] = seed_key
@@ -179,58 +147,17 @@ class OwnershipNameMatchingHelper:
         for cleaned_name in cleaned_names:
             name_to_seed_key.setdefault(cleaned_name, f"NAME:{cleaned_name}")
 
-        seed_key_to_names: dict[str, list[str]] = {}
-        metaphone_lookup_index: dict[str, list[str]] = {}
-        for cleaned_name in cleaned_names:
-            seed_key = name_to_seed_key[cleaned_name]
-            seed_key_to_names.setdefault(seed_key, []).append(cleaned_name)
-            code_set = self.build_metaphone_code_set(cleaned_name)
-            for primary_code in code_set.primary_codes:
-                metaphone_lookup_index.setdefault(primary_code, []).append(seed_key)
-
-        frozen_seed_key_to_names: dict[str, tuple[str, ...]] = {}
-        for seed_key, grouped_names in seed_key_to_names.items():
-            frozen_seed_key_to_names[seed_key] = unique_strings(grouped_names)
-        frozen_metaphone_lookup_index: dict[str, tuple[str, ...]] = {}
-        for primary_code, seed_keys in metaphone_lookup_index.items():
-            frozen_metaphone_lookup_index[primary_code] = unique_strings(seed_keys)
-
-        return NameSeedLookup(
-            name_to_seed_key=name_to_seed_key,
-            seed_key_to_names=frozen_seed_key_to_names,
-            metaphone_lookup_index=frozen_metaphone_lookup_index,
-        )
+        return NameSeedLookup(name_to_seed_key=name_to_seed_key)
 
     def build_name_reduction_plan(
         self,
         raw_owner_texts: tuple[str, ...],
         canonical_entity_lookup: Mapping[str, str],
     ) -> NameReductionPlan:
-        raw_name_index, skipped_raw_indices = self.build_raw_name_index(raw_owner_texts)
+        raw_name_index = self.build_raw_name_index(raw_owner_texts)
         cleaned_name_index = self.build_cleaned_name_index(raw_name_index)
-        cleaned_names = tuple(cleaned_name_index.keys())
-        canonical_name_index = self.build_canonical_name_index(cleaned_names, canonical_entity_lookup)
-        seed_lookup = self.build_seed_lookup(cleaned_names, canonical_entity_lookup)
-        unresolved_name_list: list[str] = []
-        for name in cleaned_names:
-            if not seed_lookup.name_to_seed_key[name].startswith("ENTITY:"):
-                unresolved_name_list.append(name)
-        unresolved_names = tuple(unresolved_name_list)
-        candidate_metaphone_index = self.build_candidate_metaphone_index(unresolved_names)
-        candidate_metaphone_representatives = self.build_candidate_metaphone_representatives(
-            candidate_metaphone_index
-        )
-        return NameReductionPlan(
-            raw_name_index=raw_name_index,
-            cleaned_name_index=cleaned_name_index,
-            canonical_name_index=canonical_name_index,
-            candidate_metaphone_index=candidate_metaphone_index,
-            candidate_metaphone_representatives=candidate_metaphone_representatives,
-            seed_lookup=seed_lookup,
-            skipped_raw_indices=skipped_raw_indices,
-            unresolved_names=unresolved_names,
-            should_run_metaphone=len(unresolved_names) > 1,
-        )
+        seed_lookup = self.build_seed_lookup(tuple(cleaned_name_index), canonical_entity_lookup)
+        return NameReductionPlan(cleaned_name_index=cleaned_name_index, seed_lookup=seed_lookup)
 
     def build_name_reduction_plan_for_owncd(
         self,
@@ -243,10 +170,6 @@ class OwnershipNameMatchingHelper:
             canonical_entity_lookup=canonical_entity_lookup,
         )
 
-    @staticmethod
-    def _normalize_raw_owner_key(value: str) -> str:
-        return " ".join(str(value or "").split())
-
     def _default_clean_name(self, value: str) -> str:
         expanded_value = self.name_expander_resources.expand_text(str(value or ""))
         without_periods = expanded_value.replace(".", "")
@@ -256,35 +179,21 @@ class OwnershipNameMatchingHelper:
 
 
 @lru_cache(maxsize=1)
-def default_ownership_name_matching_helper() -> OwnershipNameMatchingHelper:
-    return OwnershipNameMatchingHelper()
+def default_deduplication_grouping_helper() -> DeduplicationGroupingHelper:
+    return DeduplicationGroupingHelper()
 
 
 # Bounded: the same cleaned names recur across addresses, but a full state has millions of distinct names.
 @lru_cache(maxsize=20_000)
 def _metaphone_code_set(cleaned_owner: str) -> MetaphoneCodeSet:
     primary_codes: list[str] = []
-    secondary_codes: list[str] = []
 
     for parts in _name_combinations(cleaned_owner):
-        primary_code, secondary_code = doublemetaphone("".join(sorted(parts)))
+        primary_code, _ = doublemetaphone("".join(sorted(parts)))
         if primary_code:
             primary_codes.append(primary_code)
-        if secondary_code:
-            secondary_codes.append(secondary_code)
 
-    unique_primary = unique_strings(primary_codes)
-    unique_secondary = unique_strings(secondary_codes)
-    all_codes: list[str] = []
-    all_codes.extend(unique_primary)
-    all_codes.extend(unique_secondary)
-    unique_all = unique_strings(all_codes)
-    return MetaphoneCodeSet(
-        cleaned_owner=cleaned_owner,
-        primary_codes=unique_primary,
-        secondary_codes=unique_secondary,
-        all_codes=unique_all,
-    )
+    return MetaphoneCodeSet(cleaned_owner=cleaned_owner, primary_codes=unique_strings(primary_codes))
 
 
 def _name_combinations(cleaned_owner: str) -> tuple[tuple[str, ...], ...]:

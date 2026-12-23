@@ -7,7 +7,7 @@ This repository contains the refactored ownership mapping pipeline.
 - `packages\input_parcels` - raw state GDB/parcel extraction and parcel table assembly
 - `packages\ownership_pipeline` - orchestration, overrides, final table, and raster outputs
 - `packages\ownership_classifier` - ownership classification
-- `packages\name_matching` - name matching
+- `packages\deduplication_grouping` - deduplication and grouping
 - `packages\ownership_shared` - shared logging and utilities
 - `packages\configure_input_reference_data` - yearly reference-layer download (extract) and prepared-input builds (transform)
 
@@ -134,7 +134,7 @@ four distinct polygons sharing the APN label `ROW`, with no corresponding
 `ROW` points. These four received unique synthetic IDs. All 14 repaired
 missing-ID polygons remained valid after GDB writing within the coordinate
 tolerance, and all 908 synthetic parcels remained Unknown through
-classification/name matching without reference overlays. Source APNs and files
+classification/deduplication and grouping without reference overlays. Source APNs and files
 were preserved. Structured warnings record the county, source filename, affected
 count, and counts per placeholder label, including all four `ROW` records.
 Conflicting explicitly supplied parcel IDs still stop preparation.

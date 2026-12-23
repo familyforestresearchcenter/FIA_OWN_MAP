@@ -13,4 +13,3 @@ PARCEL_COVERAGE_CHANGED,Parcel coverage changed during a parcel-preserving step,
 COUNTY_FALLBACK_APPLIED,County assignment required intersects fallback,WARN,Review fallback rows if the count is materially higher than expected,false,The primary within join did not resolve every parcel.
 COUNTY_UNRESOLVED_ROWS,Some parcels remained without county assignment after fallback,WARN,Inspect unresolved parcel centroids and county source coverage,false,The pipeline currently tolerates these rows.
 PAD_OVERLAP_REDUCED,Multiple PAD overlaps were reduced to a single ranked parcel result,WARN,Review ranking inputs when overlap counts are unexpectedly high,false,The deterministic overlap reduction preserved parcel coverage.
-UNLABELED_ROWS_PRESENT,Name matching received rows without class labels and used the unlabeled plan,WARN,Resolve upstream classification gaps before production use,false,The unlabeled path disables class-specific blocking.

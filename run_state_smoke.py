@@ -14,7 +14,6 @@ PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
     "ownership_classifier",
-    "name_matching",
     "ownership_shared",
     "configure_input_reference_data",
 ):
@@ -152,7 +151,7 @@ def main() -> int:
     orchestrator = default_ownership_pipeline_orchestrator()
     orchestrator.logger = logger
 
-    print("Running classifier and name matching...")
+    print("Running classifier and deduplication and grouping...")
     classified = orchestrator.classify_dataset(
         dataset,
         owner1_col="OWN1",

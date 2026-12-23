@@ -89,7 +89,7 @@ def _build_orchestrator(tmp_path: Path) -> OwnershipPipelineOrchestrator:
     return OwnershipPipelineOrchestrator(
         runtime=runtime,
         classifier=StubClassificationAdapter(),
-        name_matcher=StubNameMatcher(),
+        deduplication_grouper=StubNameMatcher(),
         logger=logger,
     )
 
@@ -129,7 +129,7 @@ def test_ownership_pipeline_orchestrator_classifies_unique_contexts_once(tmp_pat
     orchestrator = OwnershipPipelineOrchestrator(
         runtime=RuntimeSettings.from_system(cpu_total=4, classification_chunk_size=250),
         classifier=adapter,
-        name_matcher=StubNameMatcher(),
+        deduplication_grouper=StubNameMatcher(),
         logger=StructuredLogger(settings=LoggingSettings(json_path=tmp_path / "logs" / "pipeline.json", debug_enabled=True)),
     )
     dataset = OwnershipDataset(
@@ -164,7 +164,7 @@ def test_ownership_pipeline_orchestrator_match_dataset_adds_matching_columns(tmp
 
     result = orchestrator.match_dataset(dataset)
 
-    assert result.stage == "name_matching"
+    assert result.stage == "deduplication_grouping"
     assert result.table.loc[0, "ownership_id"] == "own-1"
 
 
@@ -185,7 +185,7 @@ def test_ownership_pipeline_orchestrator_classification_logs_stage_timing(tmp_pa
     assert MetricNames.ROWS_PER_SECOND in metric_names
 
 
-def test_ownership_pipeline_orchestrator_name_matching_logs_stage_timing(tmp_path: Path) -> None:
+def test_ownership_pipeline_orchestrator_deduplication_grouping_logs_stage_timing(tmp_path: Path) -> None:
     orchestrator = _build_orchestrator(tmp_path)
     dataset = OwnershipDataset(
         table=pd.DataFrame(
@@ -201,8 +201,8 @@ def test_ownership_pipeline_orchestrator_name_matching_logs_stage_timing(tmp_pat
     orchestrator.match_dataset(dataset)
 
     payload = json.loads((tmp_path / "logs" / "pipeline.json").read_text(encoding="utf-8"))
-    debug_codes = [event["issue_code"] for event in payload["events"]["DEBUG"] if event["stage_name"] == "name_matching"]
-    metric_names = [record["name"] for record in payload["metrics"]["name_matching"]]
+    debug_codes = [event["issue_code"] for event in payload["events"]["DEBUG"] if event["stage_name"] == "deduplication_grouping"]
+    metric_names = [record["name"] for record in payload["metrics"]["deduplication_grouping"]]
 
     assert "STAGE_STARTED" in debug_codes
     assert "STEP_TIMING_CAPTURED" in debug_codes

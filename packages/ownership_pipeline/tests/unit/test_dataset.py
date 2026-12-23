@@ -260,9 +260,9 @@ def test_build_final_output_table_keeps_mailing_block_text_and_combined_address_
         "MUNITPRFX": "APT", "MUNITNUM": "007", "MCITY": "TUCSON", "MSTATE": "AZ", "MZIP": "01234", "MZIP4": "0056",
     }
     assert expected == {column: got[column] for column in expected}
-    # combined_address (name-matching input) must ignore the new mailing fields.
+    # combined_address (deduplication/grouping input) must ignore the new mailing fields.
     expected_address = "12 N PINE RD"
-    got_address = OwnershipDataset(table=dataset.table.assign(owncd=45)).to_name_match_columns().to_rows()[0].combined_address
+    got_address = OwnershipDataset(table=dataset.table.assign(owncd=45)).to_grouping_columns().to_rows()[0].combined_address
     assert expected_address == got_address
 
 
@@ -369,12 +369,12 @@ def _classification_result(source_id: str, feature_values: dict[str, bool]) -> C
     )
 
 
-def test_with_classification_results_sets_is_junior_and_propagates_to_name_match_columns() -> None:
+def test_with_classification_results_sets_is_junior_and_propagates_to_grouping_columns() -> None:
     dataset = OwnershipDataset(table=pd.DataFrame({"source_id": ["1"], "owner1": ["ALPHA"]}))
 
     result = dataset.with_classification_results([_classification_result("1", {"contains_junior": True})])
 
-    got = (bool(result.table.loc[0, "is_junior"]), result.to_name_match_columns().to_rows()[0].is_junior)
+    got = (bool(result.table.loc[0, "is_junior"]), result.to_grouping_columns().to_rows()[0].is_junior)
     expected = (True, True)
     assert got == expected
 
@@ -384,12 +384,12 @@ def test_with_classification_results_is_junior_false_when_features_empty() -> No
 
     result = dataset.with_classification_results([_classification_result("1", {})])
 
-    got = (bool(result.table.loc[0, "is_junior"]), result.to_name_match_columns().to_rows()[0].is_junior)
+    got = (bool(result.table.loc[0, "is_junior"]), result.to_grouping_columns().to_rows()[0].is_junior)
     expected = (False, False)
     assert got == expected
 
 
-def test_to_name_match_columns_defaults_missing_flags_and_builds_mailing_address() -> None:
+def test_to_grouping_columns_defaults_missing_flags_and_builds_mailing_address() -> None:
     dataset = OwnershipDataset(
         table=pd.DataFrame(
             {
@@ -407,16 +407,16 @@ def test_to_name_match_columns_defaults_missing_flags_and_builds_mailing_address
         id_col="source_id",
     )
 
-    got = dataset.to_name_match_columns().to_rows()[0]
+    got = dataset.to_grouping_columns().to_rows()[0]
 
     expected = ("12 PINE RD", False, False)
     assert (got.combined_address, got.is_junior, got.is_unavailable) == expected
 
 
-def test_to_name_match_columns_zero_row_table_returns_empty_rows() -> None:
+def test_to_grouping_columns_zero_row_table_returns_empty_rows() -> None:
     table = pd.DataFrame({"source_id": [], "owner1": [], "MHSNUMB": [], "MSTNAME": []}, dtype=object)
 
-    got = OwnershipDataset(table=table).to_name_match_columns().to_rows()
+    got = OwnershipDataset(table=table).to_grouping_columns().to_rows()
 
     assert got == ()
 
@@ -455,19 +455,19 @@ def test_to_name_match_columns_zero_row_table_returns_empty_rows() -> None:
         pytest.param({"MHSNUMB": ["N15084"], "MSTNAME": ["PINE"]}, "N15084 PINE", id="text-house-number-kept"),
     ],
 )
-def test_to_name_match_columns_combined_address(columns: dict[str, list[object]], expected: str) -> None:
+def test_to_grouping_columns_combined_address(columns: dict[str, list[object]], expected: str) -> None:
     size = max((len(values) for values in columns.values()), default=1)
     table = pd.DataFrame({"source_id": [str(index) for index in range(size)], "owncd": 45, **columns})
 
-    got = OwnershipDataset(table=table).to_name_match_columns().to_rows()[0].combined_address
+    got = OwnershipDataset(table=table)    .to_grouping_columns().to_rows()[0].combined_address
 
     assert got == expected
 
 
-def test_to_name_match_columns_nan_house_number_row_is_empty_part() -> None:
+def test_to_grouping_columns_nan_house_number_row_is_empty_part() -> None:
     table = pd.DataFrame({"source_id": ["1", "2"], "owncd": 45, "MHSNUMB": [12.0, None], "MSTNAME": ["PINE", "OAK"]})
 
-    got = tuple(row.combined_address for row in OwnershipDataset(table=table).to_name_match_columns().to_rows())
+    got = tuple(row.combined_address for row in OwnershipDataset(table=table).to_grouping_columns().to_rows())
 
     expected = ("12 PINE", "OAK")
     assert got == expected
@@ -480,7 +480,7 @@ def test_to_name_match_columns_nan_house_number_row_is_empty_part() -> None:
         pytest.param([True, False, None], [False, True, None], ((True, False), (False, True), (False, False)), id="mixed-bool-none"),
     ],
 )
-def test_to_name_match_columns_flags_treat_missing_as_false(
+def test_to_grouping_columns_flags_treat_missing_as_false(
     junior: list[object], unavailable: list[object], expected: tuple[tuple[bool, bool], ...]
 ) -> None:
     table = pd.DataFrame(
@@ -492,15 +492,15 @@ def test_to_name_match_columns_flags_treat_missing_as_false(
         }
     )
 
-    got = tuple((row.is_junior, row.is_unavailable) for row in OwnershipDataset(table=table).to_name_match_columns().to_rows())
+    got = tuple((row.is_junior, row.is_unavailable) for row in OwnershipDataset(table=table).to_grouping_columns().to_rows())
 
     assert got == expected
 
 
-def test_to_name_match_columns_cleaned_owner_nan_becomes_empty() -> None:
+def test_to_grouping_columns_cleaned_owner_nan_becomes_empty() -> None:
     table = pd.DataFrame({"source_id": ["1", "2"], "owncd": 45, "cleaned_owner": [None, "ALPHA"]})
 
-    got = tuple(row.cleaned_owner for row in OwnershipDataset(table=table).to_name_match_columns().to_rows())
+    got = tuple(row.cleaned_owner for row in OwnershipDataset(table=table).to_grouping_columns().to_rows())
 
     expected = ("", "ALPHA")
     assert got == expected

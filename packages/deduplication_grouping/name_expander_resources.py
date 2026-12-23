@@ -116,7 +116,7 @@ class NameExpanderResources:
 
 
 def default_name_expander_path() -> Path:
-    return Path(files("name_matching").joinpath("package_data", "default_common_name_abbreviations.json"))
+    return Path(files("deduplication_grouping").joinpath("package_data", "default_common_name_abbreviations.json"))
 
 
 def _compile_abbreviation_pattern(abbreviation: str) -> Pattern[str]:

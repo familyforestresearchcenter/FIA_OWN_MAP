@@ -393,7 +393,7 @@ def test_run_state_production_main_rasterizes_geospatial_preprocessing_output(tm
 
         def match_dataset(self, dataset, **kwargs):
             return dataset.assign(
-                stage="name_matching",
+                stage="deduplication_grouping",
                 ownership_id=["own-1"],
                 ownership_seed_key=["seed-1"],
                 household_id=[None],
@@ -533,7 +533,7 @@ def test_run_state_production_main_prints_local_progress_when_enabled(tmp_path: 
 
         def match_dataset(self, dataset, **kwargs):
             return dataset.assign(
-                stage="name_matching",
+                stage="deduplication_grouping",
                 ownership_id=["own-1"],
                 ownership_seed_key=["seed-1"],
                 household_id=[None],

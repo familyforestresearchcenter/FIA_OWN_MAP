@@ -1,4 +1,4 @@
-from name_matching import KnownEntityResources, OwnershipNameMatchingHelper
+from deduplication_grouping import KnownEntityResources, DeduplicationGroupingHelper
 
 
 def test_known_entity_resources_load_default_json() -> None:
@@ -11,7 +11,7 @@ def test_known_entity_resources_load_default_json() -> None:
 
 
 def test_matching_helper_builds_known_entity_lookup_by_owncd() -> None:
-    helper = OwnershipNameMatchingHelper()
+    helper = DeduplicationGroupingHelper()
     lookup = helper.build_canonical_entity_lookup_for_owncd(25)
 
     assert lookup["USFS"] == "Forest Service"
@@ -22,7 +22,7 @@ def test_matching_helper_builds_known_entity_lookup_by_owncd() -> None:
 
 
 def test_matching_helper_seeds_known_entities_before_metaphone_for_matching_blocks() -> None:
-    helper = OwnershipNameMatchingHelper()
+    helper = DeduplicationGroupingHelper()
     plan = helper.build_name_reduction_plan_for_owncd(
         (
             "u.s. forest service",
@@ -38,11 +38,11 @@ def test_matching_helper_seeds_known_entities_before_metaphone_for_matching_bloc
     assert plan.seed_lookup.name_to_seed_key["USFS"] == "ENTITY:Forest Service"
     assert plan.seed_lookup.name_to_seed_key["BIA"] == "ENTITY:Bureau OF Indian Affairs"
     assert plan.seed_lookup.name_to_seed_key["BUREAU OF INDIAN AFFAIRS"] == "ENTITY:Bureau OF Indian Affairs"
-    assert "USFS" not in set().union(*plan.candidate_metaphone_index.values())
+    assert not plan.seed_lookup.name_to_seed_key["USFS"].startswith("MPH:")
 
 
 def test_matching_helper_seeds_usfws_to_fish_and_wildlife_entity() -> None:
-    helper = OwnershipNameMatchingHelper()
+    helper = DeduplicationGroupingHelper()
     plan = helper.build_name_reduction_plan_for_owncd(
         (
             "US FISH AND WILDLIFE SERVICE",
@@ -56,7 +56,7 @@ def test_matching_helper_seeds_usfws_to_fish_and_wildlife_entity() -> None:
 
 
 def test_matching_helper_does_not_seed_generic_wildlife_service_terms_as_usfws_entity() -> None:
-    helper = OwnershipNameMatchingHelper()
+    helper = DeduplicationGroupingHelper()
     plan = helper.build_name_reduction_plan_for_owncd(
         (
             "FISH AND WILDLIFE SERVICE",
@@ -72,7 +72,7 @@ def test_matching_helper_does_not_seed_generic_wildlife_service_terms_as_usfws_e
 
 
 def test_matching_helper_bridges_entity_typo_variants_back_to_seeded_entity_bucket() -> None:
-    helper = OwnershipNameMatchingHelper()
+    helper = DeduplicationGroupingHelper()
     plan = helper.build_name_reduction_plan_for_owncd(
         (
             "US FOREST SERVICE",

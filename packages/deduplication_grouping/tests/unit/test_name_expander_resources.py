@@ -1,4 +1,4 @@
-from name_matching import NameExpanderResources, OwnershipNameMatchingHelper
+from deduplication_grouping import NameExpanderResources, DeduplicationGroupingHelper
 
 
 def test_name_expander_resources_load_default_json() -> None:
@@ -45,7 +45,7 @@ def test_name_expander_resources_match_sequential_regex_reference_with_cache() -
 
 
 def test_matching_helper_uses_name_expander_during_cleaning() -> None:
-    helper = OwnershipNameMatchingHelper()
+    helper = DeduplicationGroupingHelper()
     plan = helper.build_name_reduction_plan(
         (
             "Benj. Wyatt",
@@ -64,7 +64,7 @@ def test_matching_helper_uses_name_expander_during_cleaning() -> None:
 
 
 def test_matching_helper_expands_added_undotted_aliases_from_master_data() -> None:
-    helper = OwnershipNameMatchingHelper()
+    helper = DeduplicationGroupingHelper()
     plan = helper.build_name_reduction_plan(
         (
             "GEO Smith",

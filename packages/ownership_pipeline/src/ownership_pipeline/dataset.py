@@ -6,7 +6,7 @@ from time import perf_counter
 
 import geopandas as gpd
 import pandas as pd
-from name_matching import NameMatchColumns
+from deduplication_grouping import GroupingColumns
 from input_parcels import build_parcel_table
 
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics, log_step_timing
@@ -90,7 +90,7 @@ class OwnershipDataset:
             is_junior=[bool(item.features.feature_values.get("contains_junior", False)) for item in results],
         )
 
-    def to_name_match_columns(
+    def to_grouping_columns(
         self,
         *,
         owncd_col: str = "owncd",
@@ -100,8 +100,8 @@ class OwnershipDataset:
         combined_address_col: str = "combined_address",
         is_junior_col: str = "is_junior",
         is_unavailable_col: str = "is_unavailable",
-    ) -> NameMatchColumns:
-        frame = self._name_match_frame(
+    ) -> GroupingColumns:
+        frame = self._grouping_frame(
             owncd_col=owncd_col,
             owner1_col=owner1_col,
             owner2_col=owner2_col,
@@ -110,7 +110,7 @@ class OwnershipDataset:
             is_junior_col=is_junior_col,
             is_unavailable_col=is_unavailable_col,
         )
-        return NameMatchColumns(
+        return GroupingColumns(
             source_id=[str(value) for value in frame[self.id_col]],
             owncd=[_optional_int(value) for value in frame[owncd_col]],
             owner1=[_optional_text(value) for value in frame[owner1_col]],
@@ -121,7 +121,7 @@ class OwnershipDataset:
             is_unavailable=[bool(value) for value in frame[is_unavailable_col]],
         )
 
-    def _name_match_frame(
+    def _grouping_frame(
         self,
         *,
         owncd_col: str,
@@ -146,8 +146,8 @@ class OwnershipDataset:
                 columns.append(column)
         frame = self.table.reindex(columns=columns)
         # Absent flag columns mean "not flagged"; NaN would otherwise be truthy.
-        # owncd -99 rows already get singleton IDs from the -99 matcher plan, so
-        # is_unavailable only matters on the unlabeled path, which this pipeline does not use.
+        # owncd -99 rows already get singleton IDs from the -99 matcher plan; is_unavailable
+        # routes any row to that plan too, so it is normally all False in this pipeline.
         for flag_col in (is_junior_col, is_unavailable_col):
             frame[flag_col] = frame[flag_col].astype("boolean").fillna(False).astype(bool)
         if combined_address_col not in self.table.columns:
@@ -160,9 +160,9 @@ class OwnershipDataset:
         frame[cleaned_owner_col] = frame[cleaned_owner_col].fillna("")
         return frame
 
-    def with_name_match_columns(self, result) -> "OwnershipDataset":
+    def with_grouping_columns(self, result) -> "OwnershipDataset":
         return self.assign(
-            stage="name_matching",
+            stage="deduplication_grouping",
             ownership_id=result.ownership_id,
             ownership_seed_key=result.ownership_seed_key,
             household_id=result.household_id,

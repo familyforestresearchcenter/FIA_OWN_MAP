@@ -11,7 +11,7 @@ import time
 DEFAULT_STAGE_ORDER = (
     "preprocessing",
     "classification",
-    "name_matching",
+    "deduplication_grouping",
     "ownership_overrides",
     "landcover_distribution",
     "final_output",
@@ -19,7 +19,7 @@ DEFAULT_STAGE_ORDER = (
 
 PRODUCTION_CHECKPOINTS = (
     "state_boundary", "state_input", "gdb_prep", "preprocessing_table",
-    "preprocessing_finalize", "classification", "name_matching",
+    "preprocessing_finalize", "classification", "deduplication_grouping",
     "ownership_overrides", "join_index_raster", "landcover_crop",
     "landcover_distribution", "final_output_table", "final_output_write",
     "encoded_raster", "state_packaging",

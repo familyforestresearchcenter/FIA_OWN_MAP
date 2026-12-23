@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 
-from name_matching import NameMatchingOrchestrator, default_name_matching_orchestrator
+from deduplication_grouping import DeduplicationGroupingOrchestrator, default_deduplication_grouping_orchestrator
 from ownership_classifier.keywords.keyword_resources import ClassificationKeywordResources
 from ownership_classifier.model.model_assets import ClassificationModelAssets
 from ownership_classifier.orchestration.classifier import ClassificationPipelineAdapter
@@ -33,7 +33,7 @@ from .settings import RuntimeSettings
 class OwnershipPipelineOrchestrator:
     runtime: RuntimeSettings
     classifier: ClassificationPipelineAdapter
-    name_matcher: NameMatchingOrchestrator = field(default_factory=default_name_matching_orchestrator)
+    deduplication_grouper: DeduplicationGroupingOrchestrator = field(default_factory=default_deduplication_grouping_orchestrator)
     logger: StructuredLogger = field(default_factory=StructuredLogger)
 
     def classify_dataset(
@@ -125,12 +125,12 @@ class OwnershipPipelineOrchestrator:
     ) -> OwnershipDataset:
         self.logger.emit(
             LogDefinitions.STAGE_STARTED,
-            stage_name="name_matching",
+            stage_name="deduplication_grouping",
             source_package=PACKAGE_NAME,
         )
         started = perf_counter()
         start_ids = id_set(dataset.table, dataset.id_col)
-        columns = dataset.to_name_match_columns(
+        columns = dataset.to_grouping_columns(
             owncd_col=owncd_col,
             owner1_col=owner1_col,
             owner2_col=owner2_col,
@@ -139,33 +139,33 @@ class OwnershipPipelineOrchestrator:
             is_junior_col=is_junior_col,
             is_unavailable_col=is_unavailable_col,
         )
-        result = self.name_matcher.run_columns(
+        result = self.deduplication_grouper.run_columns(
             columns,
             max_workers=max_workers or self.runtime.num_processes,
             logger=self.logger,
         )
         del columns
-        matched = dataset.with_name_match_columns(result)
+        matched = dataset.with_grouping_columns(result)
         del result
-        self._assert_coverage("name_matching", start_ids, matched.table, matched.id_col)
+        self._assert_coverage("deduplication_grouping", start_ids, matched.table, matched.id_col)
         ownership_id_count = (
             int(matched.table["ownership_id"].nunique(dropna=True)) if "ownership_id" in matched.table.columns else 0
         )
         self._log_dataset_metrics(
-            "name_matching",
+            "deduplication_grouping",
             matched,
             extra_metrics={MetricNames.OWNERSHIP_ID_COUNT: ownership_id_count},
         )
         log_step_timing(
             self.logger,
-            stage_name="name_matching",
-            step_name="name_matching_total",
+            stage_name="deduplication_grouping",
+            step_name="deduplication_grouping_total",
             elapsed_seconds=perf_counter() - started,
             row_count=len(matched.table),
         )
         self.logger.emit(
             LogDefinitions.STAGE_COMPLETED,
-            stage_name="name_matching",
+            stage_name="deduplication_grouping",
             source_package=PACKAGE_NAME,
             details={"target_stage": matched.stage},
         )
