@@ -4,7 +4,7 @@ from .gdb import prepare_state_gdb
 from .manifest import load_prepared_gdb_manifest, prepared_input_provenance, write_prepared_gdb_manifest
 from .skip_ranges import find_gdb_skip_ranges, layer_skip_ranges
 from .points import DEFAULT_POINT_COLUMNS
-from .log_events import LogDefinitions, LoggingSettings, StructuredLogger, default_structured_logger
+from .logging import LogDefinitions, LoggingSettings, StructuredLogger, default_structured_logger
 from .assembly import build_parcel_table
 
 __all__ = [

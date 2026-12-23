@@ -16,7 +16,7 @@ from shapely.geometry.base import BaseGeometry
 
 from .errors import StateInputError
 from .helpers.geometry import TARGET_CRS
-from .log_events import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
+from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
 
 
 GEOMETRY_BOUNDARY_TOLERANCE_DEGREES = 1e-9

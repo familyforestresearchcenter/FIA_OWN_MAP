@@ -12,7 +12,7 @@ from .parcels import preprocess_parcels_from_gdb
 from .points import DEFAULT_POINT_COLUMNS, apply_points_to_parcels, clean_points, read_points
 from .tribal import apply_tribal_to_parcels, read_tribal_footprint
 from .helpers.geometry import unique_columns
-from .log_events import (
+from .logging import (
     LogDefinitions,
     PACKAGE_NAME,
     StructuredLogger,

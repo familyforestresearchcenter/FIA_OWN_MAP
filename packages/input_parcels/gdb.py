@@ -11,7 +11,7 @@ import pyogrio
 
 from .county_input import read_county_input
 from .errors import StateInputError, state_input_failure_details
-from .log_events import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
+from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
 from .points import DEFAULT_POINT_COLUMNS
 from .helpers.geometry import TARGET_CRS
 

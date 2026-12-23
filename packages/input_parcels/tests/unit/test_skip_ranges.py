@@ -8,7 +8,7 @@ import pyogrio
 import pytest
 from shapely.geometry import Polygon
 
-from input_parcels.log_events import LoggingSettings, StructuredLogger
+from input_parcels.logging import LoggingSettings, StructuredLogger
 from input_parcels.skip_ranges import _scan_layer_bad_ranges, find_gdb_skip_ranges, layer_skip_ranges
 
 

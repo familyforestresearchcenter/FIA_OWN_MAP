@@ -2,7 +2,7 @@ from pathlib import Path
 
 import geopandas as gpd
 
-from .log_events import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
+from .logging import LogDefinitions, MetricNames, PACKAGE_NAME, StructuredLogger
 from ownership_shared.schemas.government_flag import GOV_FLAG_COL, GOV_FLAG_RANK, GOV_FLAGS
 from ownership_shared.schemas.parcel_columns import GEOMETRY_COL, PARCEL_ID_COL
 from .helpers.geometry import TARGET_CRS, ensure_crs

@@ -6,7 +6,7 @@ from pathlib import Path
 import geopandas as gpd
 import pyogrio
 
-from .log_events import LogDefinitions, PACKAGE_NAME, StructuredLogger
+from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger
 
 
 def layer_skip_ranges(skip_ranges: dict[str, list[tuple[int, int]]], *layer_candidates: str) -> list[tuple[int, int]] | None:
