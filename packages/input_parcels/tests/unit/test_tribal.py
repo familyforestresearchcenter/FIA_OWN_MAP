@@ -6,7 +6,7 @@ from pathlib import Path
 import geopandas as gpd
 from shapely.geometry import Point, Polygon
 
-from input_parcels.tribal import apply_tribal_to_parcels, read_tribal_footprint
+from input_parcels.src.helpers.tribal import apply_tribal_to_parcels, read_tribal_footprint
 
 
 INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", Path(__file__).resolve().parents[4] / "INPUTS"))

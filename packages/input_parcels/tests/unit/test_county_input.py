@@ -3,7 +3,7 @@ import pytest
 from shapely.geometry import box
 
 from county_fixtures import write_county
-from input_parcels.county_input import read_county_input
+from input_parcels.src.helpers.county_input import read_county_input
 
 
 def test_read_county_input_builds_ids_and_keeps_target_crs(tmp_path, prep_logger) -> None:

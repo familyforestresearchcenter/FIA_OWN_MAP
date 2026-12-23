@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from input_parcels.helpers.ranges import slice_around_skip_ranges
+from input_parcels.src.helpers.ranges import slice_around_skip_ranges
 
 
 @pytest.mark.parametrize(

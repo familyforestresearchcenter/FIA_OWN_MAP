@@ -8,8 +8,8 @@ import pyogrio
 import pytest
 from shapely.geometry import Polygon
 
-from input_parcels.logging import LoggingSettings, StructuredLogger
-from input_parcels.skip_ranges import _scan_layer_bad_ranges, find_gdb_skip_ranges, layer_skip_ranges
+from input_parcels.src.helpers.logging import LoggingSettings, StructuredLogger
+from input_parcels.src.helpers.skip_ranges import _scan_layer_bad_ranges, find_gdb_skip_ranges, layer_skip_ranges
 
 
 def test_layer_skip_ranges_returns_first_matching_layer_or_none() -> None:
@@ -32,15 +32,15 @@ def test_find_gdb_skip_ranges_returns_empty_map_when_scan_is_healthy(tmp_path: P
     )
 
     monkeypatch.setattr(
-        "input_parcels.skip_ranges.pyogrio.list_layers",
+        "input_parcels.src.helpers.skip_ranges.pyogrio.list_layers",
         lambda path: np.array([["Parcels", "MultiPolygon"]], dtype=object),
     )
     monkeypatch.setattr(
-        "input_parcels.skip_ranges.pyogrio.read_info",
+        "input_parcels.src.helpers.skip_ranges.pyogrio.read_info",
         lambda path, *, layer: {"features": 2, "fields": np.array(["PRCLDMPID"], dtype=object)},
     )
     monkeypatch.setattr(
-        "input_parcels.skip_ranges.gpd.read_file",
+        "input_parcels.src.helpers.skip_ranges.gpd.read_file",
         lambda path, *, layer, engine, rows, **kwargs: gpd.GeoDataFrame(
             {
                 "PRCLDMPID": [f"id-{index}" for index in range(rows.start, rows.stop)],
@@ -71,7 +71,7 @@ def test_find_gdb_skip_ranges_reports_bad_ranges_when_scan_fails(tmp_path: Path,
     )
 
     monkeypatch.setattr(
-        "input_parcels.skip_ranges.pyogrio.list_layers",
+        "input_parcels.src.helpers.skip_ranges.pyogrio.list_layers",
         lambda path: np.array([["Parcels", "MultiPolygon"], ["Propertypoints", "Point"]], dtype=object),
     )
 
@@ -81,7 +81,7 @@ def test_find_gdb_skip_ranges_reports_bad_ranges_when_scan_fails(tmp_path: Path,
             "fields": np.array(["PRCLDMPID"], dtype=object),
         }
 
-    monkeypatch.setattr("input_parcels.skip_ranges.pyogrio.read_info", fake_read_info)
+    monkeypatch.setattr("input_parcels.src.helpers.skip_ranges.pyogrio.read_info", fake_read_info)
 
     def fake_read_file(path, *, layer, engine, rows, columns=None, ignore_geometry=False):
         start = rows.start
@@ -98,7 +98,7 @@ def test_find_gdb_skip_ranges_reports_bad_ranges_when_scan_fails(tmp_path: Path,
             crs="EPSG:4326",
         )
 
-    monkeypatch.setattr("input_parcels.skip_ranges.gpd.read_file", fake_read_file)
+    monkeypatch.setattr(    "input_parcels.src.helpers.skip_ranges.gpd.read_file", fake_read_file)
     skip_ranges = find_gdb_skip_ranges(gdb_path, logger=logger, chunk_size=2, window_size=2, probe_timeout_seconds=None)
 
     payload = logger.settings.json_path.read_text(encoding="utf-8")
@@ -141,7 +141,7 @@ def test_scan_layer_bad_ranges_skips_failed_windows_without_row_probes(monkeypat
             crs="EPSG:4326",
         )
 
-    monkeypatch.setattr("input_parcels.skip_ranges.gpd.read_file", fake_read_file)
+    monkeypatch.setattr(    "input_parcels.src.helpers.skip_ranges.gpd.read_file", fake_read_file)
 
     bad_ranges = _scan_layer_bad_ranges(Path("AZ.gdb"), "Propertypoints", 8, 8, 2, None, logger)
 
@@ -166,7 +166,7 @@ def test_scan_layer_bad_ranges_marks_timed_out_window_as_bad_range(tmp_path: Pat
             return False, True
         return True, False
 
-    monkeypatch.setattr("input_parcels.skip_ranges._run_probe", fake_run_probe)
+    monkeypatch.setattr("input_parcels.src.helpers.skip_ranges._run_probe", fake_run_probe)
 
     bad_ranges = _scan_layer_bad_ranges(Path("AZ.gdb"), "Propertypoints", 8, 8, 2, 2.0, logger)
 

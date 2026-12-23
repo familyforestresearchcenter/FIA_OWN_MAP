@@ -6,7 +6,7 @@ import pandas as pd
 from shapely.geometry import Point, Polygon
 
 from input_parcels import LoggingSettings, StructuredLogger, build_parcel_table
-from input_parcels import assembly as preprocessing_module
+from input_parcels.src.scripts import assembly as preprocessing_module
 
 
 def test_build_parcel_table_logs_unreported_failure_once(tmp_path: Path, monkeypatch) -> None:

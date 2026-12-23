@@ -4,24 +4,26 @@ Converts raw state parcel inputs into the parcel table the ownership pipeline co
 
 ## Layout
 
-Flat modules directly in the package folder (`packages\input_parcels\`, imported as `input_parcels` with `packages\` on the path; no `src\` and no nested folder), one per capability:
+Modules live under `packages\input_parcels\src\` (imported as `input_parcels` with `packages\` on the path); the package root `__init__.py` re-exports the public API from `.src.helpers.*` and `.src.scripts.assembly`.
 
-- `gdb.py` compiles and validates a state GDB (source discovery, county compile, GDB validation).
-- `county_input.py` reads and normalizes one loose county shapefile (keys, synthetic IDs, point cleanup).
-- `errors.py` holds `StateInputError` and its failure-detail mapping.
-- `geometry_repair.py` repairs invalid missing-ID parcel polygons with footprint-preservation checks.
-- `manifest.py` writes and verifies the prepared-input manifest (provenance, counts, checksums, skip ranges).
-- `skip_ranges.py` scans GDB layers for unreadable row ranges.
-- `parcels.py`, `points.py`, `counties.py`, `pad.py` and `tribal.py` read one source each and apply it to the parcel table.
-- `assembly.py` joins them into the parcel table (`build_parcel_table`).
-- `helpers\geometry.py` holds shared geometry utilities.
-- `logging.py` defines package-owned events; callers pass a `StructuredLogger`, and events flow upward with `source_package="input_parcels"`.
+- `src\scripts\assembly.py` joins the helpers into the parcel table (`build_parcel_table`).
+- `src\schemas\` is empty and reserved.
+- `src\helpers\` holds one module per capability:
+  - `gdb.py` compiles and validates a state GDB (source discovery, county compile, GDB validation).
+  - `county_input.py` reads and normalizes one loose county shapefile (keys, synthetic IDs, point cleanup).
+  - `errors.py` holds `StateInputError` and its failure-detail mapping.
+  - `geometry_repair.py` repairs invalid missing-ID parcel polygons with footprint-preservation checks.
+  - `manifest.py` writes and verifies the prepared-input manifest (provenance, counts, checksums, skip ranges).
+  - `skip_ranges.py` scans GDB layers for unreadable row ranges.
+  - `parcels.py`, `points.py`, `counties.py`, `pad.py` and `tribal.py` read one source each and apply it to the parcel table.
+  - `geometry.py` and `ranges.py` hold shared geometry and row-range utilities.
+  - `logging.py` defines package-owned events; callers pass a `StructuredLogger`, and events flow upward with `source_package="input_parcels"`.
 
 Shared column names live in `ownership_shared.schemas.parcel_columns`. Dataset construction belongs to `ownership_pipeline`.
 
 ## State input preparation
 
-State input preparation is owned by `gdb.py`.
+State input preparation is owned by `src\helpers\gdb.py`.
 `prepare_state_gdb` passes schema-valid state GDBs through unchanged or builds
 the same two-layer contract from loose county shapefiles. It uses county FIPS
 and parcel APN for missing join identifiers, preserves existing nonblank

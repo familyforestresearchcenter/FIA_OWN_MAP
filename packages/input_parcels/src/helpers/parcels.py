@@ -5,8 +5,8 @@ import pandas as pd
 import pyogrio
 
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics
-from .helpers.geometry import TARGET_CRS, ensure_crs, unique_columns
-from .helpers.ranges import slice_around_skip_ranges
+from .geometry import TARGET_CRS, ensure_crs, unique_columns
+from .ranges import slice_around_skip_ranges
 from ownership_shared.schemas.parcel_columns import (
     AREA_COL,
     CENTROID_COL,

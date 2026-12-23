@@ -4,7 +4,7 @@ import geopandas as gpd
 import pytest
 from shapely.geometry import Point
 
-from input_parcels.helpers.geometry import TARGET_CRS, ensure_crs, unique_columns
+from input_parcels.src.helpers.geometry import TARGET_CRS, ensure_crs, unique_columns
 
 
 def _table(crs):

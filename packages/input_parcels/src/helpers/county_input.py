@@ -8,7 +8,7 @@ import pyogrio
 
 from .errors import StateInputError
 from .geometry_repair import repair_missing_parcel_geometry
-from .helpers.geometry import TARGET_CRS
+from .geometry import TARGET_CRS
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger
 from .points import DEFAULT_POINT_COLUMNS
 

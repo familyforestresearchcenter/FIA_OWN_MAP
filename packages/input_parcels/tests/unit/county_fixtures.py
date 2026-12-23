@@ -4,7 +4,7 @@ import geopandas as gpd
 import pyogrio
 from shapely.geometry import Point, box
 
-from input_parcels.points import DEFAULT_POINT_COLUMNS
+from input_parcels.src.helpers.points import DEFAULT_POINT_COLUMNS
 
 
 def write_county(

@@ -15,7 +15,7 @@ from shapely.geometry import GeometryCollection, MultiPolygon, Polygon
 from shapely.geometry.base import BaseGeometry
 
 from .errors import StateInputError
-from .helpers.geometry import TARGET_CRS
+from .geometry import TARGET_CRS
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
 
 

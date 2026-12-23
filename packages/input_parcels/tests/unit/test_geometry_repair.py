@@ -1,7 +1,7 @@
 import geopandas as gpd
 from shapely.geometry import Polygon, box
 
-from input_parcels.geometry_repair import repair_missing_parcel_geometry
+from input_parcels.src.helpers.geometry_repair import repair_missing_parcel_geometry
 
 PINCHED = Polygon([(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (-1, 0), (-1, -1), (0, -1), (0, 0)])
 

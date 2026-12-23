@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 from county_fixtures import write_county
-from input_parcels.gdb import prepare_state_gdb
-from input_parcels.manifest import (
+from input_parcels.src.helpers.gdb import prepare_state_gdb
+from input_parcels.src.helpers.manifest import (
     load_prepared_gdb_manifest, prepared_input_provenance, write_prepared_gdb_manifest,
 )
 

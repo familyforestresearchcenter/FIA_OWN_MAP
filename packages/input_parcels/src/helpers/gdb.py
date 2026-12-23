@@ -13,7 +13,7 @@ from .county_input import read_county_input
 from .errors import StateInputError, state_input_failure_details
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, log_step_timing
 from .points import DEFAULT_POINT_COLUMNS
-from .helpers.geometry import TARGET_CRS
+from .geometry import TARGET_CRS
 
 
 def _scan_source(source: Path) -> tuple[dict[tuple[str, str], Path], list[Path]]:

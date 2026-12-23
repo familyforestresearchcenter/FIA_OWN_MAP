@@ -7,7 +7,7 @@ import geopandas as gpd
 import pytest
 from shapely.geometry import Point, Polygon
 
-from input_parcels.counties import (
+from input_parcels.src.helpers.counties import (
     apply_counties_to_parcels,
     read_counties,
     read_state_boundaries,

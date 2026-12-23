@@ -1,8 +1,8 @@
 import pytest
 
 from county_fixtures import write_county
-from input_parcels.errors import StateInputError
-from input_parcels.gdb import prepare_state_gdb, validate_state_gdb
+from input_parcels.src.helpers.errors import StateInputError
+from input_parcels.src.helpers.gdb import prepare_state_gdb, validate_state_gdb
 
 
 def test_validate_state_gdb_returns_layer_counts(tmp_path, prep_logger) -> None:

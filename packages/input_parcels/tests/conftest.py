@@ -18,7 +18,7 @@ for package_dir in sorted(path for path in PACKAGES_ROOT.iterdir() if path.is_di
 
 @pytest.fixture
 def prep_logger(tmp_path: Path):
-    from input_parcels.logging import LoggingSettings, StructuredLogger
+    from input_parcels.src.helpers.logging import LoggingSettings, StructuredLogger
 
     return StructuredLogger(
         state_or_region="AZ",

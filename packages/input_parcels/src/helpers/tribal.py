@@ -4,7 +4,7 @@ import geopandas as gpd
 
 from .logging import MetricNames, PACKAGE_NAME, StructuredLogger
 from ownership_shared.schemas.parcel_columns import CENTROID_COL, GEOMETRY_COL, PARCEL_ID_COL
-from .helpers.geometry import TARGET_CRS, ensure_crs
+from .geometry import TARGET_CRS, ensure_crs
 
 
 def read_tribal_footprint(

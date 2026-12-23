@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from input_parcels.parcels import (
+from input_parcels.src.helpers.parcels import (
     assign_join_index,
     calculate_parcel_metrics,
     clean_parcels,
@@ -82,7 +82,7 @@ def test_read_parcels_skips_supplied_bad_ranges(monkeypatch) -> None:
     calls: list[tuple[int, int]] = []
 
     monkeypatch.setattr(
-        "input_parcels.parcels.pyogrio.read_info",
+        "input_parcels.src.helpers.parcels.pyogrio.read_info",
         lambda path, *, layer: {"features": 6},
     )
 
@@ -90,7 +90,7 @@ def test_read_parcels_skips_supplied_bad_ranges(monkeypatch) -> None:
         calls.append((rows.start, rows.stop))
         return pd.DataFrame({"PRCLDMPID": [f"id-{index}" for index in range(rows.start, rows.stop)], "geometry": [None] * (rows.stop - rows.start)})
 
-    monkeypatch.setattr("input_parcels.parcels.gpd.read_file", fake_read_file)
+    monkeypatch.setattr("input_parcels.src.helpers.parcels.gpd.read_file", fake_read_file)
 
     parcel_table = read_parcels("AZ.gdb", keep_columns=("PRCLDMPID",), skip_ranges=[(2, 4)])
 

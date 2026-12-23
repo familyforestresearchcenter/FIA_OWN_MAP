@@ -8,7 +8,7 @@ from pathlib import Path
 from . import gdb
 from .errors import StateInputError
 from .gdb import validate_state_gdb
-from .helpers.geometry import TARGET_CRS
+from .geometry import TARGET_CRS
 from .points import DEFAULT_POINT_COLUMNS
 
 
