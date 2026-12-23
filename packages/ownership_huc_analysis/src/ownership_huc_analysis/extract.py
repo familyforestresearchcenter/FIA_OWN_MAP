@@ -29,8 +29,8 @@ PARCEL_ID_COL = "PRCLDMPID"
 TARGET_CRS = "EPSG:4269"
 TARGET_EPSG = 4269
 POINT_CHUNK_SIZE = 500_000
-PARCEL_SELECTION = "parcels_clipped_to_huc"
-FULL_AREA_COL = "PARCEL_AREA_FULL"
+PARCEL_SELECTION = "whole_parcels_intersecting_huc"
+IN_HUC_AREA_COL = "PARCEL_AREA_IN_HUC"
 PCT_IN_HUC_COL = "PCT_IN_HUC"
 SQUARE_METERS_PER_ACRE = 4046.8564224
 HUC8_PATTERN = re.compile(r"[0-9]{8}")
@@ -61,10 +61,10 @@ def read_huc_polygon(huc_json_path: Path, huc8: str, logger: StructuredLogger | 
 
 
 def select_state_parcels(state_gdb: Path, huc_polygon, logger: StructuredLogger | None = None) -> gpd.GeoDataFrame:
-    """Parcels clipped to the HUC, one row per PRCLDMPID, with PARCEL_AREA_FULL and PCT_IN_HUC.
+    """Whole parcels that intersect the HUC, one row per PRCLDMPID, with PARCEL_AREA_IN_HUC and PCT_IN_HUC.
 
-    Only parcels not fully inside the HUC are cut; empty or non-polygon clip results are dropped.
-    Counts are in `result.attrs` (parcels_intersecting, parcels_clipped, parcels_dropped_empty).
+    Geometry is not cut. Parcels whose overlap with the HUC has no polygon area (edge-touching only) are dropped.
+    Counts are in `result.attrs` (parcels_intersecting, parcels_crossing, parcels_dropped_empty).
     """
     parcels = pyogrio.read_dataframe(state_gdb, layer=_layer_name(state_gdb, "parcels"), bbox=huc_polygon.bounds)
     if parcels.crs is None or parcels.crs.to_epsg() != TARGET_EPSG:
@@ -76,27 +76,29 @@ def select_state_parcels(state_gdb: Path, huc_polygon, logger: StructuredLogger 
     parcels.geometry = parcels.geometry.make_valid()
     parcels = parcels.loc[parcels.geometry.intersects(huc_polygon)].reset_index(drop=True)  # unique index for boolean-mask assignment
     intersecting = len(parcels)
-    parcels[FULL_AREA_COL] = _acres(parcels.geometry)  # before clipping
+    full_acres = _acres(parcels.geometry)
     crossing = ~parcels.geometry.within(huc_polygon)
-    clipped = gpd.GeoSeries(
+    in_huc_geometry = gpd.GeoSeries(
         [_polygon_parts(geometry.intersection(huc_polygon)) if is_crossing else geometry
          for geometry, is_crossing in zip(parcels.geometry, crossing)],
         index=parcels.index, crs=parcels.crs,
     )
-    parcels.geometry = clipped
-    empty = parcels.geometry.is_empty
+    empty = in_huc_geometry.is_empty  # parcels that only touch the HUC edge
     dropped_empty = int((crossing & empty).sum())
-    parcels, crossing = parcels.loc[~empty].copy(), crossing.loc[~empty]
-    parcels["_in_huc_acres"] = parcels[FULL_AREA_COL]
-    parcels.loc[crossing, "_in_huc_acres"] = _acres(parcels.geometry[crossing])
-    clipped_count = int(crossing.sum())
+    keep = ~empty
+    parcels = parcels.loc[keep].copy()  # whole parcels are kept; the clip is only used to measure the in-HUC part
+    in_huc_geometry, crossing = in_huc_geometry.loc[keep], crossing.loc[keep]
+    parcels["_full_acres"] = full_acres.loc[keep]
+    parcels[IN_HUC_AREA_COL] = parcels["_full_acres"]
+    parcels.loc[crossing, IN_HUC_AREA_COL] = _acres(in_huc_geometry[crossing])
+    crossing_count = int(crossing.sum())
     if parcels[PARCEL_ID_COL].duplicated().any():  # multipart sources: one row per parcel ID
-        sums = {FULL_AREA_COL: "sum", "_in_huc_acres": "sum"}
+        sums = {"_full_acres": "sum", IN_HUC_AREA_COL: "sum"}
         aggregation = {column: sums.get(column, "first") for column in parcels.columns if column not in ("geometry", PARCEL_ID_COL)}
         parcels = parcels.dissolve(by=PARCEL_ID_COL, aggfunc=aggregation, sort=False, dropna=False, as_index=False)
-    parcels[PCT_IN_HUC_COL] = (100 * parcels["_in_huc_acres"] / parcels[FULL_AREA_COL]).clip(0, 100).round(4)
-    parcels = parcels.drop(columns="_in_huc_acres")
-    parcels.attrs.update(parcels_intersecting=intersecting, parcels_clipped=clipped_count, parcels_dropped_empty=dropped_empty)
+    parcels[PCT_IN_HUC_COL] = (100 * parcels[IN_HUC_AREA_COL] / parcels["_full_acres"]).clip(0, 100).round(4)
+    parcels = parcels.drop(columns="_full_acres")
+    parcels.attrs.update(parcels_intersecting=intersecting, parcels_crossing=crossing_count, parcels_dropped_empty=dropped_empty)
     return parcels
 
 
@@ -234,7 +236,7 @@ def build_huc_gdb(
             "sources": sources,
             "parcel_count": sum(item["parcel_count"] for item in sources),
             "point_count": sum(item["point_count"] for item in sources),
-            **{key: sum(item[key] for item in sources) for key in ("parcels_intersecting", "parcels_clipped", "parcels_dropped_empty")},
+            **{key: sum(item[key] for item in sources) for key in ("parcels_intersecting", "parcels_crossing", "parcels_dropped_empty")},
             "elapsed_seconds": round(time.monotonic() - started, 2),
         }
         logger.metric(EXTRACT_STAGE_NAME, "parcel_count", metrics["parcel_count"], unit="rows", source_package=PACKAGE_NAME, details=details)

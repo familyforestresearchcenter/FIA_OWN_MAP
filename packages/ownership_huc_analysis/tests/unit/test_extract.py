@@ -36,7 +36,7 @@ def _write_state_gdb(
     pyogrio.write_dataframe(points, path, layer="Propertypoints", driver="OpenFileGDB", append=False, geometry_type="Point")
 
 
-def test_build_huc_gdb_clips_crossing_parcels_and_keeps_matching_points(tmp_path) -> None:
+def test_build_huc_gdb_keeps_whole_parcels_and_reports_in_huc_part(tmp_path) -> None:
     state_gdb = tmp_path / "AA.gdb"
     _write_state_gdb(
         state_gdb,
@@ -54,20 +54,20 @@ def test_build_huc_gdb_clips_crossing_parcels_and_keeps_matching_points(tmp_path
     got_parcels = pyogrio.read_dataframe(gdb, layer="parcels").set_index("PRCLDMPID")
     got_points = pyogrio.read_dataframe(gdb, layer="Propertypoints", read_geometry=False)
     assert ["bowtie", "crossing", "inside", "multi"] == sorted(got_parcels.index)
-    assert (3.0, 1.0, 4.0, 2.0) == tuple(got_parcels.loc["crossing"].geometry.bounds)
+    assert (3.0, 1.0, 6.0, 2.0) == tuple(got_parcels.loc["crossing"].geometry.bounds)
     expected_crossing_pct = 100 / 3
     assert 100.0 == got_parcels.loc["inside", "PCT_IN_HUC"]
     assert 100.0 == got_parcels.loc["bowtie", "PCT_IN_HUC"]
     assert expected_crossing_pct == pytest.approx(got_parcels.loc["crossing", "PCT_IN_HUC"], abs=0.01)
     assert 50.0 == pytest.approx(got_parcels.loc["multi", "PCT_IN_HUC"], abs=0.01)
-    expected_full_acres = gpd.GeoSeries([box(3, 1, 6, 2)], crs="EPSG:4269").to_crs("EPSG:5070").area.iloc[0] / 4046.8564224
-    assert expected_full_acres == pytest.approx(got_parcels.loc["crossing", "PARCEL_AREA_FULL"])
+    expected_in_huc_acres = gpd.GeoSeries([box(3, 1, 4, 2)], crs="EPSG:4269").to_crs("EPSG:5070").area.iloc[0] / 4046.8564224
+    assert expected_in_huc_acres == pytest.approx(got_parcels.loc["crossing", "PARCEL_AREA_IN_HUC"])
     assert ["inside", "crossing", "crossing"] == list(got_points["PRCLDMPID"])
     assert (4, 3, 5, 2, 1) == (
         manifest["parcel_count"], manifest["point_count"], manifest["parcels_intersecting"],
-        manifest["parcels_clipped"], manifest["parcels_dropped_empty"],
+        manifest["parcels_crossing"], manifest["parcels_dropped_empty"],
     )
-    assert "parcels_clipped_to_huc" == manifest["parcel_selection"]
+    assert "whole_parcels_intersecting_huc" == manifest["parcel_selection"]
 
 
 def test_select_state_parcels_dissolves_repeated_ids_into_one_row(tmp_path) -> None:

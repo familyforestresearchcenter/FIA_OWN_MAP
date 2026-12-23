@@ -43,7 +43,7 @@ COLUMN_DOCS = {
     "Centroid and area": {
         "CENTROID_LONG_EPSG4269": "Parcel centroid longitude (EPSG:4269).",
         "CENTROID_LAT_EPSG4269": "Parcel centroid latitude (EPSG:4269).",
-        "PARCEL_AREA": "Area in acres of the parcel portion inside the HUC (parcels are clipped to the HUC boundary).",
+        "PARCEL_AREA": "Area in acres of the whole parcel, including any part outside the HUC.",
     },
     "Flags": {
         "IL_Flag": "1 when the parcel overlaps Indigenous lands, else 0.",
@@ -70,7 +70,7 @@ COLUMN_DOCS = {
         "OWNERSHIP_ID": "Name-matched owner grouping. Parcels that share an OWNERSHIP_ID belong to the same owner.",
         "OWNCD": "Ownership class code; see the OWNCD table below.",
         "household_id": (
-            "Groups family-owner records that the name matching placed in one household "
+            "Groups family-owner records that the deduplication and grouping placed in one household "
             "(HOUSE-nnnnnnn, blank when none). IDs are numbered per pipeline run and are not comparable between HUC folders."
         ),
         "is_junior": "True when the owner name contains a junior (Jr) marker.",
@@ -87,8 +87,8 @@ COLUMN_DOCS = {
     },
 }
 EXTRA_COLUMN_DOCS = {
-    "PCT_IN_HUC": "Percent (0-100) of the original parcel that lies inside the HUC; 100 for parcels entirely inside.",
-    "PARCEL_AREA_FULL": "Area in acres of the original whole parcel, before clipping to the HUC.",
+    "PARCEL_AREA_IN_HUC": "Area in acres of the part of the parcel that lies inside the HUC boundary; equals PARCEL_AREA for parcels entirely inside.",
+    "PCT_IN_HUC": "Percent (0-100) of the whole parcel that lies inside the HUC; 100 for parcels entirely inside.",
 }
 EXTRA_COLUMNS = tuple(EXTRA_COLUMN_DOCS)
 
@@ -142,7 +142,7 @@ def build_parcel_layer(gdb_path: Path, table: pd.DataFrame, logger: StructuredLo
 
 
 def write_delivery_csv(csv_path: Path, target: Path, parcels: gpd.GeoDataFrame) -> None:
-    """Copy the run CSV with PCT_IN_HUC and PARCEL_AREA_FULL appended as the last two columns."""
+    """Copy the run CSV with PARCEL_AREA_IN_HUC and PCT_IN_HUC appended as the last two columns."""
     table = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
     by_id = parcels.set_index(PARCEL_ID_COL)
     for column in EXTRA_COLUMNS:
@@ -180,14 +180,14 @@ def build_readme(huc8: str, name: str, table: pd.DataFrame) -> str:
         f"- Watershed: HUC-8 {huc8} ({title}).",
         f"- States: {', '.join(state_counts.index)}.",
         f"- Parcels: {len(table)} (" + ", ".join(f"{state} {count}" for state, count in state_counts.items()) + ").",
-        "- Parcels are clipped to the HUC boundary. `PARCEL_AREA`, `LC_*_PROP`, `Forest_*` and `Total_*` columns "
-        "describe only the portion of each parcel inside the HUC; `PCT_IN_HUC` and `PARCEL_AREA_FULL` give the share and whole-parcel area of the original parcel.",
+        "- Every parcel that crosses the HUC boundary is included whole. All pipeline columns (`PARCEL_AREA`, `LC_*_PROP`, `Forest_*`, `Total_*`) describe the whole parcel; "
+        "`PARCEL_AREA_IN_HUC` and `PCT_IN_HUC` report the part of each parcel inside the HUC boundary.",
         "- No filters were applied: every parcel is included, whatever its owner class, size, or forest cover.",
         f"- Data year: {DATA_YEAR_NOTE}", "",
         "Files:", "",
         f"- `{huc8}_Full_Data_Table.csv`: one row per parcel, {len(schema.columns) + len(EXTRA_COLUMNS)} columns "
         f"({len(schema.columns)} pipeline columns, then {' and '.join(f'`{column}`' for column in EXTRA_COLUMNS)}).",
-        f"- `{huc8}_Parcels.gpkg`: GeoPackage, layer `{PARCEL_LAYER}`, parcel polygons (clipped to the HUC) in {TARGET_CRS} with only "
+        f"- `{huc8}_Parcels.gpkg`: GeoPackage, layer `{PARCEL_LAYER}`, parcel polygons (whole parcels) in {TARGET_CRS} with only "
         + ", ".join(f"`{column}`" for column in (*GPKG_ID_COLUMNS, "PARCEL_AREA", "STATE", *EXTRA_COLUMNS))
         + ". `PARCEL_AREA` is in acres. It has no owner fields.",
         f"- `{huc8}_symbology_preview.png`: map preview of the watershed using the standard ownership/land-cover colors, clipped to the HUC outline (red) with state lines (black).",
@@ -197,10 +197,10 @@ def build_readme(huc8: str, name: str, table: pd.DataFrame) -> str:
     for group, columns in COLUMN_DOCS.items():
         lines += [f"### {group}", ""] + _markdown_table(("Column", "Definition"), list(columns.items())) + [""]
     lines += [
-        "### HUC clip reference (last two CSV columns)", "",
+        "### HUC boundary reference (last two CSV columns)", "",
         *_markdown_table(("Column", "Definition"), list(EXTRA_COLUMN_DOCS.items())), "",
         "### Land cover (LC_ codes)", "",
-        "`LC_<code>_PROP` is the proportion (0-1) of the in-HUC parcel portion covered by that land-cover class.", "",
+        "`LC_<code>_PROP` is the proportion (0-1) of the whole parcel covered by that land-cover class.", "",
         *_markdown_table(("Column", "Class", "Forested"), landcover_rows), "",
         "## Ownership classes (OWNCD)", "",
         f"`{FAMILY_OWNCD}` is Family; `-99` means ownership attributes were missing or incomplete.", "",

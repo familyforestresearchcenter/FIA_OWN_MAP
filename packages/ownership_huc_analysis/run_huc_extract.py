@@ -9,8 +9,9 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = PACKAGE_ROOT.parents[1]
 INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
 PACKAGES_ROOT = REPO_ROOT / "packages"
-for package_name in ("ownership_huc_analysis", "ownership_pipeline", "ownership_classifier", "name_matching", "ownership_shared"):
+for package_name in ("ownership_huc_analysis", "ownership_pipeline", "ownership_classifier", "ownership_shared"):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
+sys.path.insert(0, str(PACKAGES_ROOT))  # flat packages (deduplication_grouping) import from the packages root
 
 from ownership_huc_analysis.extract import extract_huc_gdb  # noqa: E402
 from ownership_huc_analysis.logging import ISSUE_REGISTRY_PATH, build_huc_logger  # noqa: E402

@@ -16,7 +16,7 @@ def _write_inputs(tmp_path, csv_ids=("0001", "0002", "0003"), gdb_ids=("0001", "
     parcels = gpd.GeoDataFrame(
         {
             "PRCLDMPID": list(gdb_ids), "PARCELAPN": [f"APN{i}" for i in gdb_ids], "FIPS": "36031", "SOURCE_STATE": "NY",
-            "PCT_IN_HUC": list(pct)[: len(gdb_ids)], "PARCEL_AREA_FULL": [12.5, 33.75, 266.0][: len(gdb_ids)],
+            "PCT_IN_HUC": list(pct)[: len(gdb_ids)], "PARCEL_AREA_IN_HUC": [12.5, 13.5, 14.5][: len(gdb_ids)],
         },
         geometry=[box(i, 0, i + 1, 1) for i, _ in enumerate(gdb_ids)], crs="EPSG:4269",
     )
@@ -41,16 +41,16 @@ def test_delivery_gpkg_has_only_approved_fields_and_preserves_strings(tmp_path) 
     metrics = build_delivery_package(HUC8, gdb, csv, tmp_path / "out")
 
     got = pyogrio.read_dataframe(tmp_path / "out" / FOLDER / f"{HUC8}_Parcels.gpkg", layer="parcels")
-    expected_columns = ["PRCLDMPID", "FIPS", "PARCELAPN", "PARCEL_AREA", "STATE", "PCT_IN_HUC", "PARCEL_AREA_FULL", "geometry"]
+    expected_columns = ["PRCLDMPID", "FIPS", "PARCELAPN", "PARCEL_AREA", "STATE", "PARCEL_AREA_IN_HUC", "PCT_IN_HUC", "geometry"]
     assert expected_columns == list(got.columns)
     assert ["0001", "0002", "0003"] == sorted(got["PRCLDMPID"])
     assert [12.5, 13.5, 14.5] == sorted(got["PARCEL_AREA"])
     assert 4269 == got.crs.to_epsg()
     assert 3 == metrics["parcel_count"]
     got_csv = pd.read_csv(tmp_path / "out" / FOLDER / f"{HUC8}_Full_Data_Table.csv", dtype=str, keep_default_na=False)
-    expected_csv_columns = [*default_final_output_schema().columns, "PCT_IN_HUC", "PARCEL_AREA_FULL"]
+    expected_csv_columns = [*default_final_output_schema().columns, "PARCEL_AREA_IN_HUC", "PCT_IN_HUC"]
     assert expected_csv_columns == list(got_csv.columns)
-    assert [("100.0", "12.5"), ("40.0", "33.75"), ("5.5", "266.0")] == list(zip(got_csv["PCT_IN_HUC"], got_csv["PARCEL_AREA_FULL"]))
+    assert [("12.5", "100.0"), ("13.5", "40.0"), ("14.5", "5.5")] == list(zip(got_csv["PARCEL_AREA_IN_HUC"], got_csv["PCT_IN_HUC"]))
     assert pd.read_csv(csv, dtype=str).equals(got_csv[list(default_final_output_schema().columns)])
     assert b"synthetic-png" == (tmp_path / "out" / FOLDER / f"{HUC8}_symbology_preview.png").read_bytes()
     assert not (tmp_path / "out" / f"{FOLDER}.staging").exists()
@@ -60,7 +60,7 @@ def test_delivery_fails_when_clip_values_are_missing(tmp_path) -> None:
     gdb, csv = _write_inputs(tmp_path, pct=(100.0, float("nan"), 5.5))
     logger = build_huc_logger(None)
 
-    with pytest.raises(HucValueError, match="missing PCT_IN_HUC"):
+    with pytest.raises(HucValueError, match="missing PARCEL_AREA_IN_HUC"):
         build_delivery_package(HUC8, gdb, csv, tmp_path / "out", logger)
 
     assert not (tmp_path / "out" / FOLDER).exists()
@@ -90,7 +90,7 @@ def test_readme_contains_counts_and_all_schema_columns(tmp_path) -> None:
     assert "| 45 | Family | classifier | 2 |" in got
     assert "| -99 | Missing or incomplete ownership attributes | missing_or_incomplete_attributes | 1 |" in got
     assert "| LC_41_PROP | " in got
-    assert "| PCT_IN_HUC | " in got and "| PARCEL_AREA_FULL | " in got
+    assert "| PCT_IN_HUC | " in got and "| PARCEL_AREA_IN_HUC | " in got
     assert f"{len(default_final_output_schema().columns) + 2} columns" in got
     missing = [column for column in default_final_output_schema().columns if f"`{column}`" not in got and f"| {column} |" not in got]
     assert [] == missing
