@@ -85,4 +85,4 @@ class KnownEntityResources:
 
 
 def default_known_entities_path() -> Path:
-    return Path(files("deduplication_grouping").joinpath("package_data", "default_known_entities.json"))
+    return Path(files("deduplication_grouping.src").joinpath("resources", "default_known_entities.json"))

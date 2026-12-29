@@ -20,8 +20,13 @@ Import from `deduplication_grouping` (see `__init__.py` for the full `__all__`):
 
 ## Layout
 
-Flat: modules (`orchestrator.py`, `matching.py`, `models.py`, `logging.py`, ...) live
-directly in the package folder. JSON resources are in `package_data\`. Tests are in `tests\`.
+- `src\scripts\` - `orchestrator.py`
+- `src\helpers\` - `matching.py`, `known_entity_resources.py`, `name_expander_resources.py`, `logging.py`
+- `src\schemas\` - `models.py`
+- `src\resources\` - JSON reference data
+- `tests\` - unit tests
+
+The package root `__init__.py` re-exports the public API.
 
 ## Logging
 
@@ -34,7 +39,7 @@ directly in the package folder. JSON resources are in `package_data\`. Tests are
 Run from the `packages\` folder:
 
 ```
-python -m pytest deduplication_grouping
+python -m pytest deduplication_grouping -q --no-header
 ```
 
-Do not run pytest from inside the package folder: the flat `logging.py` would shadow the stdlib `logging` module.
+Do not run pytest from inside the package folder: `src\helpers\logging.py` could shadow the stdlib `logging` module.

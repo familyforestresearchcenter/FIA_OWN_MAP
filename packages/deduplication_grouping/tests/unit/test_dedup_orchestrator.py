@@ -232,7 +232,7 @@ def test_orchestrator_defaults_are_immutable() -> None:
 def test_orchestrator_emits_progress_checkpoints(monkeypatch) -> None:
     from unittest.mock import MagicMock
 
-    from deduplication_grouping import orchestrator as orchestrator_module
+    from deduplication_grouping.src.scripts import orchestrator as orchestrator_module
 
     monkeypatch.setattr(orchestrator_module, "_PROGRESS_LOG_INTERVAL_SECONDS", 0.0)
     cases = [
@@ -405,7 +405,7 @@ def test_run_columns_process_pool_matches_single_process() -> None:
 
 
 def test_run_columns_groups_correctly_across_many_family_task_chunks(monkeypatch) -> None:
-    monkeypatch.setattr("deduplication_grouping.orchestrator._FAMILY_TASK_ROWS", 2)
+    monkeypatch.setattr("deduplication_grouping.src.scripts.orchestrator._FAMILY_TASK_ROWS", 2)
 
     _, got = _run(_mixed_rows(), max_workers=2)
 

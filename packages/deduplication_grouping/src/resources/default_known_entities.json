@@ -1,6 +1,6 @@
 {
   "resource_name": "known_entities",
-  "resource_version": "derived-from-ownership-classifier-default-keywords",
+  "resource_version": "derived-from-classifier-default-keywords",
   "canonical_entities": {
     "Alawest": { "owncd": 41, "search_terms": ["ALAWEST"] },
     "Allagash": { "owncd": 41, "search_terms": ["ALLAGASH"] },

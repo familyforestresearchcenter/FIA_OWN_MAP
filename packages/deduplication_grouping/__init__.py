@@ -1,15 +1,15 @@
-from .known_entity_resources import (
+from .src.helpers.known_entity_resources import (
     KnownEntityDefinition,
     KnownEntityResources,
     default_known_entities_path,
 )
-from .logging import LogDefinitions as DeduplicationGroupingLogDefinitions, default_structured_logger as default_deduplication_grouping_logger
-from .matching import (
+from .src.helpers.logging import LogDefinitions as DeduplicationGroupingLogDefinitions, default_structured_logger as default_deduplication_grouping_logger
+from .src.helpers.matching import (
     DeduplicationGroupingHelper,
     default_deduplication_grouping_helper,
 )
-from .name_expander_resources import NameExpanderResources, default_name_expander_path
-from .models import (
+from .src.helpers.name_expander_resources import NameExpanderResources, default_name_expander_path
+from .src.schemas.models import (
     FamilyAddressBatchPlan,
     GroupingColumns,
     GroupingColumnsResult,
@@ -19,7 +19,7 @@ from .models import (
     NameSeedLookup,
     OwnershipClassMatcherPlan,
 )
-from .orchestrator import DeduplicationGroupingOrchestrator, default_block_plans, default_deduplication_grouping_orchestrator
+from .src.scripts.orchestrator import DeduplicationGroupingOrchestrator, default_block_plans, default_deduplication_grouping_orchestrator
 
 __all__ = [
     "DeduplicationGroupingHelper",

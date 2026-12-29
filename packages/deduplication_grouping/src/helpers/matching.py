@@ -10,7 +10,7 @@ from metaphone import doublemetaphone
 
 from .known_entity_resources import KnownEntityResources
 from .name_expander_resources import NameExpanderResources
-from .models import MetaphoneCodeSet, NameReductionPlan, NameSeedLookup
+from ..schemas.models import MetaphoneCodeSet, NameReductionPlan, NameSeedLookup
 
 
 def _normalize_whitespace(value: str | None) -> str:

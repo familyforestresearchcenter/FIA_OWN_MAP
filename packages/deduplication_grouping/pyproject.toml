@@ -14,13 +14,19 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["deduplication_grouping"]
+packages = [
+  "deduplication_grouping",
+  "deduplication_grouping.src",
+  "deduplication_grouping.src.helpers",
+  "deduplication_grouping.src.schemas",
+  "deduplication_grouping.src.scripts",
+]
 
 [tool.setuptools.package-dir]
 deduplication_grouping = "."
 
 [tool.setuptools.package-data]
-deduplication_grouping = ["package_data/*.json"]
+"deduplication_grouping.src" = ["resources/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
