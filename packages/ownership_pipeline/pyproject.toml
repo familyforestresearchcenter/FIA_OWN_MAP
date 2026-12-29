@@ -9,7 +9,7 @@ description = "Thin orchestration layer for refactored ownership pipeline stages
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "ownership-classifier>=0.1.0",
+  "classifier>=0.1.0",
   "deduplication-grouping>=0.1.0",
   "shared>=0.1.0",
   "input-parcels>=0.1.0",

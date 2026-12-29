@@ -13,5 +13,7 @@ if str(PACKAGES_ROOT) not in sys.path:
 
 for package_dir in sorted(path for path in PACKAGES_ROOT.iterdir() if path.is_dir() and path.name != "shared"):
     src_dir = package_dir / "src"
+    if package_dir.name == "classifier":
+        continue  # imported as `classifier.src...` from the packages root, never via its src dir
     if src_dir.is_dir() and str(src_dir) not in sys.path:
         sys.path.insert(0, str(src_dir))

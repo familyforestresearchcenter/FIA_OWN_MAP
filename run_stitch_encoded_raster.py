@@ -10,7 +10,6 @@ INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS")
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_pipeline",
-    "ownership_classifier",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root

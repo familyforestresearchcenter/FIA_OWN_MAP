@@ -9,10 +9,9 @@ PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_interpolated_enhancement",
     "ownership_pipeline",
-    "ownership_classifier",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
-sys.path.insert(0, str(PACKAGES_ROOT))  # flat packages (deduplication_grouping) import from the packages root
+sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root
 
 from ownership_interpolated_enhancement import (  # noqa: E402
     ValidationError,

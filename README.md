@@ -6,7 +6,7 @@ This repository contains the refactored ownership mapping pipeline.
 
 - `packages\input_parcels` - raw state GDB/parcel extraction and parcel table assembly
 - `packages\ownership_pipeline` - orchestration, overrides, final table, and raster outputs
-- `packages\ownership_classifier` - ownership classification
+- `packages\classifier` - ownership classification
 - `packages\deduplication_grouping` - deduplication and grouping
 - `packages\shared` - shared logging and utilities
 - `packages\configure_input_reference_data` - yearly reference-layer download (extract) and prepared-input builds (transform)

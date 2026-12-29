@@ -9,8 +9,8 @@ from ownership_pipeline import (
     apply_ownership_overrides,
     build_final_output_table,
 )
-from ownership_classifier.schemas.io import ClassificationRow
-from ownership_classifier.schemas.results import (
+from classifier.src.schemas.io import ClassificationRow
+from classifier.src.schemas.results import (
     ClassificationFeatureResult,
     ClassificationReconciliationResult,
     ClassificationResult,

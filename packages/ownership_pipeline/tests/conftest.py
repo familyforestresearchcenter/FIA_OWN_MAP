@@ -13,6 +13,8 @@ PACKAGES_ROOT = REPO_ROOT.parent
 
 for package_dir in sorted(path for path in PACKAGES_ROOT.iterdir() if path.is_dir() and path.name != "shared"):
     src_dir = package_dir / "src"
+    if package_dir.name == "classifier":
+        continue  # imported as `classifier.src...` from the packages root, never via its src dir
     if not src_dir.is_dir() and (package_dir / "__init__.py").is_file():
         src_dir = PACKAGES_ROOT  # flat layout: the package folder is itself importable
     if src_dir.is_dir() and str(src_dir) not in sys.path:
