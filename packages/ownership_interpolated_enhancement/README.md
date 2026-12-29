@@ -1,6 +1,6 @@
 # ownership-interpolated-enhancement
 
-Builds enhanced forest-ownership rasters from the stitched encoded raster (`outputs\2025\stitched\US_Final_Encoded.tif`). Additive package: it reads the encoded raster and public `ownership_pipeline` encoding resources and never modifies them.
+Builds enhanced forest-ownership rasters from the stitched encoded raster (`outputs\2025\stitched\US_Final_Encoded.tif`). Additive package: it reads the encoded raster and public `pipeline` encoding resources and never modifies them.
 
 ## Stages
 

@@ -1,6 +1,6 @@
 # ownership_huc_analysis
 
-HUC-8 watershed analysis built on top of the ownership pipeline. It is **not** part of production: `ownership_pipeline` never imports it, and it only reads pipeline inputs and outputs. It depends on `ownership_pipeline` and `shared`.
+HUC-8 watershed analysis built on top of the ownership pipeline. It is **not** part of production: `pipeline` never imports it, and it only reads pipeline inputs and outputs. It depends on `pipeline` and `shared`.
 
 Layout:
 

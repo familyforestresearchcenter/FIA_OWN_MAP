@@ -14,7 +14,7 @@ from pathlib import Path
 
 import run_aws_state_relay as relay
 from input_parcels import prepare_state_gdb
-from ownership_pipeline import LoggingSettings, StructuredLogger
+from pipeline import LoggingSettings, StructuredLogger
 
 SAMPLE_SECONDS = 30
 

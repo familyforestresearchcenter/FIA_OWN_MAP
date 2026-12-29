@@ -11,15 +11,11 @@ import rasterio
 
 REPO_ROOT = Path(__file__).resolve().parent
 PACKAGES_ROOT = REPO_ROOT / "packages"
-for package_name in (
-    "ownership_pipeline",
-):
-    sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root
 
 from configure_input_reference_data.src.helpers.reference_manifest import latest_reference_asset_path  # noqa: E402
 from input_parcels import build_parcel_table, find_gdb_skip_ranges, layer_skip_ranges, prepare_state_gdb, read_state_boundaries  # noqa: E402
-from ownership_pipeline import (  # noqa: E402
+from pipeline import (  # noqa: E402
     LoggingSettings,
     StructuredLogger,
     assert_encoded_ownership_landcover_raster_contract,

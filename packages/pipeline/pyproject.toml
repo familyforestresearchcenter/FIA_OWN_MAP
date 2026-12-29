@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipeline"
+version = "0.1.0"
+description = "Thin orchestration layer for refactored ownership pipeline stages."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "classifier>=0.1.0",
+  "deduplication-grouping>=0.1.0",
+  "shared>=0.1.0",
+  "input-parcels>=0.1.0",
+  "pandas",
+  "geopandas",
+  "shapely>=2.0",
+  "numpy",
+  "rasterio",
+]
+
+[tool.setuptools]
+packages = [
+  "pipeline",
+  "pipeline.src",
+  "pipeline.src.scripts",
+  "pipeline.src.helpers",
+  "pipeline.src.helpers.spatial",
+  "pipeline.src.helpers.tabular",
+  "pipeline.src.schemas",
+]
+
+[tool.setuptools.package-dir]
+pipeline = "."
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

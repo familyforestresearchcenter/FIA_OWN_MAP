@@ -1,0 +1,323 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from time import perf_counter
+
+from deduplication_grouping import DeduplicationGroupingOrchestrator, default_deduplication_grouping_orchestrator
+from classifier.src.helpers.keywords.keyword_resources import ClassificationKeywordResources
+from classifier.src.helpers.model.model_assets import ClassificationModelAssets
+from classifier.src.scripts.classifier import ClassificationPipelineAdapter
+from classifier.src.schemas.io import ClassificationRow
+from classifier.src.helpers.text_cleaning.normalization_resources import NormalizationResources
+
+from ..helpers.dataset import OwnershipDataset
+from ..helpers.spatial.landcover_distribution import apply_landcover_distributions
+from ..helpers.tabular.final_output import build_final_output_table
+from ..helpers.tabular.ownership_overrides import apply_ownership_overrides
+from ..helpers.logging import (
+    LogDefinitions,
+    MetricNames,
+    PACKAGE_NAME,
+    StructuredLogger,
+    dataframe_metrics,
+    default_structured_logger,
+    log_step_timing,
+)
+from shared.src.helpers.logging import assert_parcel_coverage, id_set
+from ..schemas.settings import RuntimeSettings
+
+
+@dataclass(slots=True)
+class OwnershipPipelineOrchestrator:
+    runtime: RuntimeSettings
+    classifier: ClassificationPipelineAdapter
+    deduplication_grouper: DeduplicationGroupingOrchestrator = field(default_factory=default_deduplication_grouping_orchestrator)
+    logger: StructuredLogger = field(default_factory=StructuredLogger)
+
+    def classify_dataset(
+        self,
+        dataset: OwnershipDataset,
+        *,
+        owner1_col: str = "owner1",
+        owner2_col: str = "owner2",
+        state_col: str = "state",
+        max_workers: int | None = None,
+        chunk_size: int | None = None,
+    ) -> OwnershipDataset:
+        self.logger.emit(
+            LogDefinitions.STAGE_STARTED,
+            stage_name="classification",
+            source_package=PACKAGE_NAME,
+        )
+        started = perf_counter()
+        start_ids = id_set(dataset.table, dataset.id_col)
+        context_frame = dataset.classification_context_frame(
+            owner1_col=owner1_col,
+            owner2_col=owner2_col,
+            state_col=state_col,
+        )
+        unique_context_frame = context_frame.drop_duplicates(ignore_index=True)
+        rows: list[ClassificationRow] = []
+        for index, row in enumerate(unique_context_frame.itertuples(index=False), start=1):
+            rows.append(
+                ClassificationRow(
+                    source_id=str(index),
+                    owner1=row.owner1 or None,
+                    owner2=row.owner2 or None,
+                    state=row.state or None,
+                )
+            )
+        result = self.classifier.classify_rows(
+            tuple(rows),
+            max_workers=max_workers or self.runtime.num_processes,
+            chunk_size=chunk_size or self.runtime.classification_chunk_size,
+            logger=self.logger,
+        )
+        result_by_context = {}
+        for context, classification_result in zip(
+            unique_context_frame.itertuples(index=False, name=None),
+            result.results,
+            strict=False,
+        ):
+            result_by_context[context] = classification_result
+        expanded_results = []
+        for context in context_frame.itertuples(index=False, name=None):
+            expanded_results.append(result_by_context[context])
+        classified = dataset.with_classification_results(expanded_results)
+        self._assert_coverage("classification", start_ids, classified.table, classified.id_col)
+        self._log_dataset_metrics(
+            "classification",
+            classified,
+            extra_metrics={
+                MetricNames.CLASS_DISTRIBUTION: classified.table["owncd"].value_counts(dropna=False).to_dict(),
+            },
+        )
+        log_step_timing(
+            self.logger,
+            stage_name="classification",
+            step_name="classification_total",
+            elapsed_seconds=perf_counter() - started,
+            row_count=len(classified.table),
+        )
+        self.logger.emit(
+            LogDefinitions.STAGE_COMPLETED,
+            stage_name="classification",
+            source_package=PACKAGE_NAME,
+            details={"target_stage": classified.stage},
+        )
+        self.logger.flush()
+        return classified
+
+    def match_dataset(
+        self,
+        dataset: OwnershipDataset,
+        *,
+        owncd_col: str = "owncd",
+        owner1_col: str = "owner1",
+        owner2_col: str = "owner2",
+        cleaned_owner_col: str = "cleaned_owner",
+        combined_address_col: str = "combined_address",
+        is_junior_col: str = "is_junior",
+        is_unavailable_col: str = "is_unavailable",
+        max_workers: int | None = None,
+    ) -> OwnershipDataset:
+        self.logger.emit(
+            LogDefinitions.STAGE_STARTED,
+            stage_name="deduplication_grouping",
+            source_package=PACKAGE_NAME,
+        )
+        started = perf_counter()
+        start_ids = id_set(dataset.table, dataset.id_col)
+        columns = dataset.to_grouping_columns(
+            owncd_col=owncd_col,
+            owner1_col=owner1_col,
+            owner2_col=owner2_col,
+            cleaned_owner_col=cleaned_owner_col,
+            combined_address_col=combined_address_col,
+            is_junior_col=is_junior_col,
+            is_unavailable_col=is_unavailable_col,
+        )
+        result = self.deduplication_grouper.run_columns(
+            columns,
+            max_workers=max_workers or self.runtime.num_processes,
+            logger=self.logger,
+        )
+        del columns
+        matched = dataset.with_grouping_columns(result)
+        del result
+        self._assert_coverage("deduplication_grouping", start_ids, matched.table, matched.id_col)
+        ownership_id_count = (
+            int(matched.table["ownership_id"].nunique(dropna=True)) if "ownership_id" in matched.table.columns else 0
+        )
+        self._log_dataset_metrics(
+            "deduplication_grouping",
+            matched,
+            extra_metrics={MetricNames.OWNERSHIP_ID_COUNT: ownership_id_count},
+        )
+        log_step_timing(
+            self.logger,
+            stage_name="deduplication_grouping",
+            step_name="deduplication_grouping_total",
+            elapsed_seconds=perf_counter() - started,
+            row_count=len(matched.table),
+        )
+        self.logger.emit(
+            LogDefinitions.STAGE_COMPLETED,
+            stage_name="deduplication_grouping",
+            source_package=PACKAGE_NAME,
+            details={"target_stage": matched.stage},
+        )
+        self.logger.flush()
+        return matched
+
+    def build_final_output_table(
+        self,
+        dataset: OwnershipDataset,
+    ) -> OwnershipDataset:
+        self.logger.emit(
+            LogDefinitions.STAGE_STARTED,
+            stage_name="final_output",
+            source_package=PACKAGE_NAME,
+        )
+        started = perf_counter()
+        start_ids = id_set(dataset.table, dataset.id_col)
+        final_output = build_final_output_table(dataset)
+        self._assert_coverage("final_output", start_ids, final_output.table, final_output.id_col)
+        self._log_dataset_metrics("final_output", final_output)
+        log_step_timing(
+            self.logger,
+            stage_name="final_output",
+            step_name="final_output_total",
+            elapsed_seconds=perf_counter() - started,
+            row_count=len(final_output.table),
+        )
+        self.logger.emit(
+            LogDefinitions.STAGE_COMPLETED,
+            stage_name="final_output",
+            source_package=PACKAGE_NAME,
+            details={"target_stage": final_output.stage},
+        )
+        self.logger.flush()
+        return final_output
+
+    def resolve_ownership_overrides(
+        self,
+        dataset: OwnershipDataset,
+    ) -> OwnershipDataset:
+        self.logger.emit(
+            LogDefinitions.STAGE_STARTED,
+            stage_name="ownership_overrides",
+            source_package=PACKAGE_NAME,
+        )
+        started = perf_counter()
+        start_ids = id_set(dataset.table, dataset.id_col)
+        resolved = apply_ownership_overrides(dataset)
+        self._assert_coverage("ownership_overrides", start_ids, resolved.table, resolved.id_col)
+        if "owncd" in resolved.table.columns:
+            self._log_dataset_metrics(
+                "ownership_overrides",
+                resolved,
+                extra_metrics={
+                    MetricNames.CLASS_DISTRIBUTION: resolved.table["owncd"].value_counts(dropna=False).to_dict(),
+                },
+            )
+        else:
+            self._log_dataset_metrics("ownership_overrides", resolved)
+        log_step_timing(
+            self.logger,
+            stage_name="ownership_overrides",
+            step_name="ownership_overrides_total",
+            elapsed_seconds=perf_counter() - started,
+            row_count=len(resolved.table),
+        )
+        self.logger.emit(
+            LogDefinitions.STAGE_COMPLETED,
+            stage_name="ownership_overrides",
+            source_package=PACKAGE_NAME,
+            details={"target_stage": resolved.stage},
+        )
+        self.logger.flush()
+        return resolved
+
+    def apply_landcover_distributions(
+        self,
+        dataset: OwnershipDataset,
+        *,
+        parcel_raster_path: str | Path,
+        landcover_raster_path: str | Path,
+    ) -> OwnershipDataset:
+        self.logger.emit(
+            LogDefinitions.STAGE_STARTED,
+            stage_name="landcover_distribution",
+            source_package=PACKAGE_NAME,
+        )
+        started = perf_counter()
+        start_ids = id_set(dataset.table, dataset.id_col)
+        distributed = apply_landcover_distributions(
+            dataset,
+            parcel_raster_path=parcel_raster_path,
+            landcover_raster_path=landcover_raster_path,
+        )
+        self._assert_coverage("landcover_distribution", start_ids, distributed.table, distributed.id_col)
+        self._log_dataset_metrics("landcover_distribution", distributed)
+        log_step_timing(
+            self.logger,
+            stage_name="landcover_distribution",
+            step_name="landcover_distribution_total",
+            elapsed_seconds=perf_counter() - started,
+            row_count=len(distributed.table),
+        )
+        self.logger.emit(
+            LogDefinitions.STAGE_COMPLETED,
+            stage_name="landcover_distribution",
+            source_package=PACKAGE_NAME,
+            details={"target_stage": distributed.stage},
+        )
+        self.logger.flush()
+        return distributed
+
+    def _assert_coverage(self, stage_name: str, before_ids: set[str], after_table, id_col: str) -> None:
+        assert_parcel_coverage(
+            self.logger, stage_name, before_ids, after_table, id_col, source_package=PACKAGE_NAME,
+        )
+
+    def _log_dataset_metrics(
+        self,
+        stage_name: str,
+        dataset: OwnershipDataset,
+        *,
+        extra_metrics: dict[str, object] | None = None,
+    ) -> None:
+        metrics = dataframe_metrics(dataset.table, id_col=dataset.id_col)
+        for name, value in metrics.items():
+            self.logger.metric(
+                stage_name,
+                name,
+                value,
+                source_package=PACKAGE_NAME,
+                details={"dataset_stage": dataset.stage},
+            )
+        for name, value in (extra_metrics or {}).items():
+            self.logger.metric(
+                stage_name,
+                name,
+                value,
+                source_package=PACKAGE_NAME,
+            )
+
+
+@lru_cache(maxsize=1)
+def default_ownership_pipeline_orchestrator() -> OwnershipPipelineOrchestrator:
+    runtime = RuntimeSettings.from_system()
+    classifier = ClassificationPipelineAdapter(
+        keyword_resources=ClassificationKeywordResources.from_default_json(),
+        normalization_resources=NormalizationResources.from_default_csv(),
+        model_assets=ClassificationModelAssets.from_default_bundle(),
+    )
+    return OwnershipPipelineOrchestrator(
+        runtime=runtime,
+        classifier=classifier,
+        logger=default_structured_logger(),
+    )

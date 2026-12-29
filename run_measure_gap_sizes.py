@@ -8,7 +8,6 @@ REPO_ROOT = Path(__file__).resolve().parent
 PACKAGES_ROOT = REPO_ROOT / "packages"
 for package_name in (
     "ownership_interpolated_enhancement",
-    "ownership_pipeline",
 ):
     sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
 sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root

@@ -19,7 +19,7 @@ Modules live under `packages\input_parcels\src\` (imported as `input_parcels` wi
   - `geometry.py` and `ranges.py` hold shared geometry and row-range utilities.
   - `logging.py` defines package-owned events; callers pass a `StructuredLogger`, and events flow upward with `source_package="input_parcels"`.
 
-Shared column names live in `shared.src.schemas.parcel_columns`. Dataset construction belongs to `ownership_pipeline`.
+Shared column names live in `shared.src.schemas.parcel_columns`. Dataset construction belongs to `pipeline`.
 
 ## State input preparation
 

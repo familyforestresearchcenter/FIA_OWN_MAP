@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 dependencies = [
   "geopandas",
   "pyogrio",
-  "ownership-pipeline>=0.1.0",
+  "pipeline>=0.1.0",
   "shared>=0.1.0",
 ]
 

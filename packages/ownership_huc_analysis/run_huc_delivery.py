@@ -7,8 +7,7 @@ import sys
 PACKAGE_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = PACKAGE_ROOT.parents[1]
 PACKAGES_ROOT = REPO_ROOT / "packages"
-for package_name in ("ownership_huc_analysis", "ownership_pipeline"):
-    sys.path.insert(0, str(PACKAGES_ROOT / package_name / "src"))
+sys.path.insert(0, str(PACKAGES_ROOT / "ownership_huc_analysis" / "src"))
 sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root
 
 from ownership_huc_analysis.delivery import DELIVERY_HUCS, build_delivery_package  # noqa: E402
