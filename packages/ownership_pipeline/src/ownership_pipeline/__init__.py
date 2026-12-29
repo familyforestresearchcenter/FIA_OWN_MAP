@@ -1,5 +1,5 @@
 from .dataset import OwnershipDataset, build_dataset, finalize_dataset
-from ownership_shared.schemas.raster_grid import RasterGridMetadata, read_raster_grid_metadata
+from shared.src.schemas.raster_grid import RasterGridMetadata, read_raster_grid_metadata
 from .helpers.spatial.landcover_raster import rasterize_like, write_aligned_raster
 from .helpers.spatial.ownership_landcover_raster import (
     apply_raster_source_overlays,

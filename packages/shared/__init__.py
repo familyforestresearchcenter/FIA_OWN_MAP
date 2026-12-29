@@ -1,4 +1,4 @@
-from .logging import (
+from .src.helpers.logging import (
     DEBUG,
     ERROR,
     WARN,
@@ -13,7 +13,7 @@ from .logging import (
     default_structured_logger,
     processing_rate,
 )
-from .text import join_parts, normalize_whitespace
+from .src.helpers.text import join_parts, normalize_whitespace
 
 __all__ = [
     "DEBUG",

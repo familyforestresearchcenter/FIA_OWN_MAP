@@ -22,7 +22,7 @@ from rasterio.enums import Resampling
 
 REPO_ROOT = Path(__file__).resolve().parent
 INPUTS_ROOT = Path(os.environ.get("OWNERSHIP_INPUTS_ROOT", REPO_ROOT / "INPUTS"))
-RESOURCES = REPO_ROOT / "packages" / "ownership_shared" / "src" / "ownership_shared" / "resources"
+RESOURCES = REPO_ROOT / "packages" / "shared" / "src" / "resources"
 STATE_BOUNDARIES = INPUTS_ROOT / "census_cb_2019" / "cb_2019_us_state_500k.shp"
 LEGEND_ORDER = (
     "Family Forest", "Corporate Forest", "Federal Forest", "State Forest", "Local Forest",

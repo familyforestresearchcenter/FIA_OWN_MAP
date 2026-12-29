@@ -8,7 +8,7 @@ This repository contains the refactored ownership mapping pipeline.
 - `packages\ownership_pipeline` - orchestration, overrides, final table, and raster outputs
 - `packages\ownership_classifier` - ownership classification
 - `packages\deduplication_grouping` - deduplication and grouping
-- `packages\ownership_shared` - shared logging and utilities
+- `packages\shared` - shared logging and utilities
 - `packages\configure_input_reference_data` - yearly reference-layer download (extract) and prepared-input builds (transform)
 
 ## Legacy production reference
@@ -30,7 +30,7 @@ The first `rclone` sign-in test reached Microsoft sign-in and then stopped at te
 - `monitor_pipeline_log.py <log_path> --watch 10` tails the structured log
 - `run_state_production.py` now prints local stage checkpoints and the matching `monitor_pipeline_log.py` watch command by default; use `--no-console-progress` to suppress that output
 
-Structured logging is shared across packages through `packages\ownership_shared`. Issue definitions live in `config\fixed_issues.csv`, and the smoke harness keeps strict registry validation enabled.
+Structured logging is shared across packages through `packages\shared`. Issue definitions live in `config\fixed_issues.csv`, and the smoke harness keeps strict registry validation enabled.
 
 ## HUC analysis
 
@@ -238,7 +238,7 @@ rewriting the TIFF.
 
 Renders the national encoded layer as a research map (PNG and PDF, no logos) in
 Albers (EPSG:5070) with graticule, scale bar and legend, using the curated
-symbology colors in `ownership_shared` `resources`. Defaults read
+symbology colors in `shared` `resources`. Defaults read
 `outputs\2025\stitched\US_Final_Encoded.tif` and write to
 `outputs\2025\stitched\research_map\`. State outlines come from
 `<INPUTS>\census_cb_2019\cb_2019_us_state_500k.shp`.

@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from typing import Iterator
 
-from ownership_shared.logging import (
+from shared.src.helpers.logging import (
     DEBUG,
     ERROR,
     LogDefinition,

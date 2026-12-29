@@ -11,8 +11,8 @@ from rasterio.windows import bounds as window_bounds
 from rasterio.windows import transform as window_transform
 
 from ...dataset import OwnershipDataset
-from ownership_shared.encodings import final_encoded_codes, landcover_codes, ownership_codes
-from ownership_shared.schemas.government_flag import FEDERAL_FLAG, GOV_FLAG_COL, LOCAL_FLAG, STATE_FLAG
+from shared.src.helpers.encodings import final_encoded_codes, landcover_codes, ownership_codes
+from shared.src.schemas.government_flag import FEDERAL_FLAG, GOV_FLAG_COL, LOCAL_FLAG, STATE_FLAG
 from .parcel_raster_artifacts import remap_join_index_to_owncd_raster
 
 PAD_OVERLAY_CODES = {FEDERAL_FLAG: 26, STATE_FLAG: 13, LOCAL_FLAG: 23}

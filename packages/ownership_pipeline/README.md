@@ -14,7 +14,7 @@ Pipeline orchestration: wraps prepared parcel tables in `OwnershipDataset`, runs
 
 - prefer direct helper functions over thin wrappers
 - avoid duplicate loaders and repeated lookup tables
-- keep output metadata explicit; encoding dictionaries and symbology groups live in `ownership_shared` resources
+- keep output metadata explicit; encoding dictionaries and symbology groups live in `shared` resources
 
 ## Storage direction
 

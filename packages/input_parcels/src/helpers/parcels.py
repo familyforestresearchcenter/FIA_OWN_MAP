@@ -7,7 +7,7 @@ import pyogrio
 from .logging import LogDefinitions, PACKAGE_NAME, StructuredLogger, dataframe_metrics
 from .geometry import TARGET_CRS, ensure_crs, unique_columns
 from .ranges import slice_around_skip_ranges
-from ownership_shared.schemas.parcel_columns import (
+from shared.src.schemas.parcel_columns import (
     AREA_COL,
     CENTROID_COL,
     GEOMETRY_COL,

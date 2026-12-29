@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from ...dataset import OwnershipDataset
-from ownership_shared.schemas.final_output import STATE_FIPS_TO_USPS, default_final_output_schema
+from shared.src.schemas.final_output import STATE_FIPS_TO_USPS, default_final_output_schema
 
 FOREST_PARCEL_MIN_ACRES = 0.5
 

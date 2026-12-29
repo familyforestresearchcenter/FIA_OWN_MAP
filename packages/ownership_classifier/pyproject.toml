@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
   "Metaphone>=0.6",
-  "ownership-shared>=0.1.0",
+  "shared>=0.1.0",
 ]
 
 [project.optional-dependencies]

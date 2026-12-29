@@ -11,7 +11,7 @@ TESTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TESTS_DIR.parent
 PACKAGES_ROOT = REPO_ROOT.parent
 
-for package_dir in sorted(path for path in PACKAGES_ROOT.iterdir() if path.is_dir()):
+for package_dir in sorted(path for path in PACKAGES_ROOT.iterdir() if path.is_dir() and path.name != "shared"):
     src_dir = package_dir / "src"
     if not src_dir.is_dir() and (package_dir / "__init__.py").is_file():
         src_dir = PACKAGES_ROOT  # flat layout: the package folder is itself importable

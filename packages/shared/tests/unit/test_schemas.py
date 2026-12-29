@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from ownership_shared.schemas.final_output import default_final_output_schema
+from shared.src.schemas.final_output import default_final_output_schema
 
 
 def test_final_output_schema_places_state_columns_right_after_fips() -> None:
@@ -19,7 +19,7 @@ def test_read_raster_grid_metadata_reports_reference_grid(tmp_path: Path) -> Non
     rasterio = pytest.importorskip("rasterio")
     from rasterio.transform import from_origin
 
-    from ownership_shared.schemas.raster_grid import read_raster_grid_metadata
+    from shared.src.schemas.raster_grid import read_raster_grid_metadata
 
     path = tmp_path / "reference.tif"
     with rasterio.open(

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from functools import partial
 
-from ownership_shared.logging import (
+from shared.src.helpers.logging import (
     DEBUG,
     ERROR,
     PARCEL_COVERAGE_CHANGED,

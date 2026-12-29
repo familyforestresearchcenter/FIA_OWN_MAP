@@ -5,7 +5,7 @@ from functools import lru_cache
 from time import perf_counter
 from typing import Iterable
 
-from ownership_shared.logging import StructuredLogger
+from shared.src.helpers.logging import StructuredLogger
 
 from ..features.builder import ClassificationFeatureBuilder
 from ..gating.hard_gate import evaluate_hard_gate

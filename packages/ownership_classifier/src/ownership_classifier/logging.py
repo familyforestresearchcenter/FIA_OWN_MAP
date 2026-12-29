@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from ownership_shared.logging import (
+from shared.src.helpers.logging import (
     DEBUG,
     ERROR,
     LogDefinition,

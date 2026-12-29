@@ -6,7 +6,7 @@ import geopandas as gpd
 from shapely.geometry import Polygon
 
 from input_parcels.src.helpers.pad import apply_pad_to_parcels, read_pad_footprint
-from ownership_shared import MetricNames, StructuredLogger
+from shared import MetricNames, StructuredLogger
 
 
 DATA_ROOT = Path(__file__).resolve().parents[4] / "data"

@@ -10,7 +10,7 @@ import geopandas as gpd
 import pandas as pd
 import pyogrio
 from shapely.geometry import MultiPolygon, Polygon
-from ownership_shared.logging import StructuredLogger
+from shared.src.helpers.logging import StructuredLogger
 
 from .logging import (
     PACKAGE_NAME,

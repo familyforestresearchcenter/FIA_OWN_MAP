@@ -11,7 +11,7 @@ import os
 from time import perf_counter
 from typing import Callable
 
-from ownership_shared.logging import StructuredLogger
+from shared.src.helpers.logging import StructuredLogger
 
 from .logging import log_columns_run_result, log_run_progress, log_run_start
 from .matching import default_deduplication_grouping_helper

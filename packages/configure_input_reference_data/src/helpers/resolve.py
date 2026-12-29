@@ -9,7 +9,7 @@ from .nlcd import resolve_nlcd
 from .pad import resolve_pad
 from .tcc import resolve_tcc
 from .tribal import resolve_tribal
-from ownership_shared.logging import timing_details
+from shared.src.helpers.logging import timing_details
 
 
 SUPPORTED_YEARS = range(1985, 2026)

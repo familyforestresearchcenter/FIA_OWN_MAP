@@ -8,9 +8,9 @@ import geopandas as gpd
 import pandas as pd
 import pyogrio
 
-from ownership_shared.encodings import landcover_classes, ownership_classes
-from ownership_shared.schemas.final_output import default_final_output_schema
-from ownership_shared.logging import StructuredLogger
+from shared.src.helpers.encodings import landcover_classes, ownership_classes
+from shared.src.schemas.final_output import default_final_output_schema
+from shared.src.helpers.logging import StructuredLogger
 
 from .extract import PARCEL_ID_COL, TARGET_CRS, TARGET_EPSG, _layer_name, validate_huc8
 from .logging import PACKAGE_NAME, HucFileExistsError, HucLogDefinitions, HucValueError, build_huc_logger, fail_stage, huc_stage

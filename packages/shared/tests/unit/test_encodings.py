@@ -1,4 +1,4 @@
-from ownership_shared.encodings import _named_payload, encoding_dictionary_payload
+from shared.src.helpers.encodings import _named_payload, encoding_dictionary_payload
 
 
 def _load_payload() -> dict[str, object]:

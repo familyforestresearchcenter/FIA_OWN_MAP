@@ -15,7 +15,7 @@ PACKAGE_DATA_FILES = (
 
 @lru_cache(maxsize=1)
 def _resources_dir() -> Path:
-    return Path(files("ownership_shared").joinpath("resources"))
+    return Path(files("shared.src").joinpath("resources"))
 
 
 @lru_cache(maxsize=None)

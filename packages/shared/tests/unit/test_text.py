@@ -1,4 +1,4 @@
-from ownership_shared import join_parts, normalize_whitespace
+from shared import join_parts, normalize_whitespace
 
 
 def test_normalize_whitespace_collapses_spaces_and_handles_none() -> None:

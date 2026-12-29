@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from time import perf_counter
 from typing import Iterator, NamedTuple
 
-from ownership_shared.logging import (
+from shared.src.helpers.logging import (
     DEBUG,
     ERROR,
     LogDefinition,

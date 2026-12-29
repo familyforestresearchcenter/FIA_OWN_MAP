@@ -1,6 +1,6 @@
 from functools import partial
 
-from ownership_shared.logging import (
+from shared.src.helpers.logging import (
     PARCEL_COVERAGE_CHANGED,
     STAGE_COMPLETED,
     STAGE_STARTED,

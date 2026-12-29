@@ -17,8 +17,8 @@ from ownership_pipeline import (
     assert_final_output_table_contract,
     assert_join_index_raster_contract,
 )
-from ownership_shared.encodings import final_encoded_codes
-from ownership_shared.schemas.final_output import default_final_output_schema
+from shared.src.helpers.encodings import final_encoded_codes
+from shared.src.schemas.final_output import default_final_output_schema
 
 
 def _write_raster(path: Path, array: np.ndarray, *, dtype: str, nodata: int) -> None:

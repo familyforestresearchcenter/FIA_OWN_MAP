@@ -9,7 +9,7 @@ description = "Prepares raw state parcel inputs and assembles the parcel table t
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "ownership-shared>=0.1.0",
+  "shared>=0.1.0",
   "geopandas",
   "pandas",
   "pyogrio",

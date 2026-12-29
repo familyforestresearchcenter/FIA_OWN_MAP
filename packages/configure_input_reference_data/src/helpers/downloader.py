@@ -13,7 +13,7 @@ from ..schemas.models import ReferenceBundle, ResolvedAsset
 from .fetch import USER_AGENT
 from .logging import LogDefinitions, PACKAGE_NAME
 from .manual_download import wait_for_browser_download
-from ownership_shared.logging import timing_details
+from shared.src.helpers.logging import timing_details
 
 
 Downloader = Callable[[ResolvedAsset, Path], int]

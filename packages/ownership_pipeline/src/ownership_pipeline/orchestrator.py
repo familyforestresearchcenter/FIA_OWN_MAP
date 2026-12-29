@@ -25,7 +25,7 @@ from .logging import (
     default_structured_logger,
     log_step_timing,
 )
-from ownership_shared.logging import assert_parcel_coverage, id_set
+from shared.src.helpers.logging import assert_parcel_coverage, id_set
 from .settings import RuntimeSettings
 
 

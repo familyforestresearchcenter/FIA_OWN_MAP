@@ -3,21 +3,18 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ownership-shared"
+name = "shared"
 version = "0.1.0"
 description = "Shared ownership utilities used by sibling ownership packages."
 readme = "README.md"
 requires-python = ">=3.10"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
-
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["ownership_shared*"]
+packages = ["shared", "shared.src", "shared.src.helpers", "shared.src.schemas", "shared.src.resources"]
+package-dir = {"shared" = "."}
 
 [tool.setuptools.package-data]
-ownership_shared = ["resources/*.json"]
+"shared.src.resources" = ["*.json"]
 
 [project.optional-dependencies]
 raster = [

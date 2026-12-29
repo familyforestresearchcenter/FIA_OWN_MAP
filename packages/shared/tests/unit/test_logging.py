@@ -3,8 +3,8 @@ import csv
 import pandas as pd
 import pytest
 
-from ownership_shared.logging import assert_parcel_coverage
-from ownership_shared import (
+from shared.src.helpers.logging import assert_parcel_coverage
+from shared import (
     WARN,
     IssueRegistry,
     LogDefinition,

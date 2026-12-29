@@ -5,7 +5,7 @@ from functools import lru_cache
 import re
 import unicodedata
 
-from ownership_shared import join_parts, normalize_whitespace
+from shared import join_parts, normalize_whitespace
 
 from ..keywords.keyword import Keyword
 from .name_cleaning_resources import NameCleaningResources

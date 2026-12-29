@@ -18,9 +18,9 @@ from ..helpers.logging import (
     StructuredLogger,
     log_step_timing,
 )
-from ownership_shared.logging import assert_parcel_coverage
-from ownership_shared.logging import id_set as _id_set
-from ownership_shared.schemas.parcel_columns import PARCEL_ID_COL
+from shared.src.helpers.logging import assert_parcel_coverage
+from shared.src.helpers.logging import id_set as _id_set
+from shared.src.schemas.parcel_columns import PARCEL_ID_COL
 
 
 def build_parcel_table(

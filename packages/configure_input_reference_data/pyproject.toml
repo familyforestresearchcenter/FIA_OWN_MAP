@@ -9,7 +9,7 @@ description = "Extracts and transforms reference layers into inputs for the refa
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "ownership-shared>=0.1.0",
+  "shared>=0.1.0",
   "geopandas",
   "numpy",
   "rasterio",

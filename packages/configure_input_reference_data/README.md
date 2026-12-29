@@ -88,10 +88,10 @@ To add a transform: add a helper with a function that uses `reference_asset_path
 
 ## Quick start
 
-Run from the repository root with `packages\` and `packages\ownership_shared\src` on `PYTHONPATH`.
+Run from the repository root with `packages\` on `PYTHONPATH`.
 
 ```powershell
-$env:PYTHONPATH = 'packages;packages\ownership_shared\src'
+$env:PYTHONPATH = 'packages'
 
 # 1. Extract: download the year's source files and write the manifest
 python -m configure_input_reference_data.src.scripts.cli --year 2025
