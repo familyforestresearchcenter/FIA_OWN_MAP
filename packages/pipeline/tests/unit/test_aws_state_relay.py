@@ -1,4 +1,4 @@
-import importlib.util
+import importlib
 import json
 import logging
 import shutil
@@ -13,12 +13,7 @@ from shapely.geometry import Point, box
 
 
 def _load_relay():
-    path = Path(__file__).resolve().parents[4] / "run_aws_state_relay.py"
-    spec = importlib.util.spec_from_file_location("run_aws_state_relay", path)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return importlib.import_module("pipeline.src.scripts.aws_state_relay")
 
 
 @pytest.mark.parametrize(

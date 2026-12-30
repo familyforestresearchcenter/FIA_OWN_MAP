@@ -1,4 +1,4 @@
-import importlib.util
+import importlib
 import zipfile
 from argparse import Namespace
 from pathlib import Path
@@ -38,14 +38,7 @@ def _write_raster(path: Path, array: np.ndarray, *, dtype: str, nodata: int) -> 
 
 
 def _load_run_state_production_module():
-    repo_root = Path(__file__).resolve().parents[4]
-    module_path = repo_root / "run_state_production.py"
-    spec = importlib.util.spec_from_file_location("run_state_production", module_path)
-    if spec is None or spec.loader is None:
-        raise AssertionError(f"Unable to load {module_path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return importlib.import_module("pipeline.src.scripts.state_production")
 
 
 @pytest.mark.parametrize("valid", [False, True])

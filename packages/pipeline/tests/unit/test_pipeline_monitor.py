@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-import importlib.util
+import importlib
 import json
 from pathlib import Path
 import sys
@@ -8,12 +8,7 @@ import pytest
 
 
 def _load_monitor():
-    path = Path(__file__).resolve().parents[4] / "monitor_pipeline_log.py"
-    spec = importlib.util.spec_from_file_location("monitor_pipeline_log", path)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return importlib.import_module("pipeline.src.scripts.pipeline_monitor")
 
 
 def test_relay_report_shows_state_and_batch_checkpoint_progress() -> None:

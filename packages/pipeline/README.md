@@ -5,7 +5,7 @@ Pipeline orchestration: wraps prepared parcel tables in `OwnershipDataset`, runs
 ## Layout
 
 - `__init__.py` - public exports (`from pipeline import ...`)
-- `src\scripts` - `orchestrator.py` (`OwnershipPipelineOrchestrator`)
+- `src\scripts` - `orchestrator.py` (`OwnershipPipelineOrchestrator`) and the runnable scripts `state_production.py`, `state_smoke.py`, `stitch_encoded.py`, `aws_state_relay.py`, `local_state_batch.py`, `pipeline_monitor.py`. Thin launchers with the original names (`run_state_production.py`, `run_state_smoke.py`, `run_stitch_encoded_raster.py`, `run_aws_state_relay.py`, `run_local_state_batch.py`, `monitor_pipeline_log.py`) stay at the repo root and are the documented way to run them.
 - `src\helpers` - `dataset.py`, `logging.py`, `spatial\` (raster, landcover, forest acres, stitching), `tabular\` (overrides, final output)
 - `src\schemas` - `settings.py` (`RuntimeSettings`)
 - `tests`
@@ -28,7 +28,7 @@ Run tests from `packages\`: `python -m pytest pipeline -q --no-header`
 
 ## Storage direction
 
-This package is written so runtime logic stays separate from storage connectors. The long-term source of truth is the SharePoint production library under `FFRC_PROJ/Shared Documents/OWNERSHIP_MAP_VH/PRODUCTION`, but the current production bridge is still the root-level `..\..\run_aws_state_relay.py` script while SharePoint auth remains blocked.
+This package is written so runtime logic stays separate from storage connectors. The long-term source of truth is the SharePoint production library under `FFRC_PROJ/Shared Documents/OWNERSHIP_MAP_VH/PRODUCTION`, but the current production bridge is still the root-level `..\..\run_aws_state_relay.py` launcher (implementation in `src\scripts\aws_state_relay.py`) while SharePoint auth remains blocked.
 
 ## Final deliverable contract
 

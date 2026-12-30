@@ -1,5 +1,5 @@
+import importlib
 from pathlib import Path
-import runpy
 
 import geopandas as gpd
 import numpy as np
@@ -239,9 +239,9 @@ def test_stitch_runner_loads_county_boundaries_and_masks_sources(tmp_path: Path,
             "--output-path", str(output_path),
         ],
     )
-    runner = runpy.run_path(str(Path(__file__).resolve().parents[6] / "run_stitch_encoded_raster.py"))
+    runner = importlib.import_module("pipeline.src.scripts.stitch_encoded")
 
-    assert runner["main"]() == 0
+    assert runner.main() == 0
 
     expected = np.array([[low_code, high_code], [low_code, high_code]], dtype=np.uint8)
     with rasterio.open(output_path) as source:

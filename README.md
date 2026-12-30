@@ -25,6 +25,8 @@ The first `rclone` sign-in test reached Microsoft sign-in and then stopped at te
 
 ## Smoke runs
 
+Each root `run_*.py` / `monitor_pipeline_log.py` below is a thin launcher; the implementation lives in `packages\pipeline\src\scripts\`.
+
 - `run_state_smoke.py --state <STATE>` runs the shared full-state smoke harness
 - outputs default to `data\<STATE>_smoke_test\`
 - `monitor_pipeline_log.py <log_path> --watch 10` tails the structured log

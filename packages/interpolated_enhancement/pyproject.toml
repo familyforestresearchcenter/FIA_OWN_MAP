@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interpolated_enhancement"
+version = "0.1.0"
+description = "Collapsed forest class raster and interpolated enhancement stages built from the stitched encoded ownership raster."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "rasterio",
+  "pipeline>=0.1.0",
+  "shared>=0.1.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+packages = [
+  "interpolated_enhancement",
+  "interpolated_enhancement.src",
+  "interpolated_enhancement.src.scripts",
+  "interpolated_enhancement.src.helpers",
+  "interpolated_enhancement.src.schemas",
+]
+
+[tool.setuptools.package-dir]
+interpolated_enhancement = "."
+
+[tool.setuptools.package-data]
+"interpolated_enhancement.src" = ["resources/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

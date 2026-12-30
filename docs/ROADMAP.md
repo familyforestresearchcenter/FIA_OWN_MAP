@@ -13,14 +13,14 @@ Carried over from the former `pipeline_todo.py`. Items marked "confirm" look par
 - Add per-class state sampling outputs suitable for review and QA.
 - Scope an error-analysis method for the collapsed national layer.
 - Estimate accuracy for interpolated pixels: mask known pixels as unknown, interpolate, cross-validate against true labels, and report a global value and a per-code value.
-- Interpolated unknown-area national layer, kept separate from the unknown-aware output (confirm: `run_interpolate_unknown_forest.py` and the interpolation report exist).
+- Interpolated unknown-area national layer, kept separate from the unknown-aware output (confirm: `interpolate_unknown_forest.py` and the interpolation report exist).
 
 ## Documentation and presentation
 
 - Refresh package and project READMEs for the raster, uncertainty and download work (confirm).
 - Write an end-to-end pipeline README listing every input dataset and where it enters the workflow.
 - Create a symbology-group reference with hex colors.
-- Sum pixels by ownership class once 2025 completes (in progress: `run_state_class_counts.py` is WIP).
+- Sum pixels by ownership class once 2025 completes (in progress: `state_class_counts.py` is WIP).
 - Add a technical-report step after national stitching: ingest state and stitch logs; cover warnings and errors, per-state estimates, final layer metrics, and runtimes per state and cumulative, with graphs.
 
 ## Classifier
