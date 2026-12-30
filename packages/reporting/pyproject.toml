@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reporting"
+version = "0.1.0"
+description = "Map and figure generation from the pipeline's encoded ownership outputs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "geopandas",
+  "matplotlib",
+  "numpy",
+  "rasterio",
+  "pyproj",
+  "shared>=0.1.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+packages = [
+  "reporting",
+  "reporting.src",
+  "reporting.src.scripts",
+  "reporting.src.helpers",
+  "reporting.src.schemas",
+]
+
+[tool.setuptools.package-dir]
+reporting = "."
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
