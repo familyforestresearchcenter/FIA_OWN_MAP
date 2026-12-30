@@ -86,7 +86,6 @@ def test_points_spatial_table_skips_known_bad_ranges_without_reading_them(monkey
         base_dir=tmp_path,
         debug=True,
         console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
     )
 
     result = read_points(
@@ -113,7 +112,6 @@ def test_points_read_failure_logs_error_type_only(monkeypatch, tmp_path: Path) -
     logger = default_structured_logger(
         base_dir=tmp_path,
         console_output=False,
-        issue_registry_path=Path(__file__).resolve().parents[4] / "config" / "fixed_issues.csv",
     )
 
     with pytest.raises(RuntimeError, match="Unable to read property-point layer"):

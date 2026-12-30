@@ -116,8 +116,6 @@ def main() -> int:
             json_path=paths["log_path"],
             debug_enabled=True,
             console_output=False,
-            issue_registry_path=REPO_ROOT / "config" / "fixed_issues.csv",
-            fail_on_unknown_issue_code=True,
         ),
     )
     paths["gdb_path"] = prepare_state_gdb(

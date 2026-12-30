@@ -13,7 +13,7 @@ sys.path.insert(0, str(PACKAGES_ROOT / "ownership_huc_analysis" / "src"))
 sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root
 
 from ownership_huc_analysis.extract import extract_huc_gdb  # noqa: E402
-from ownership_huc_analysis.logging import ISSUE_REGISTRY_PATH, build_huc_logger  # noqa: E402
+from ownership_huc_analysis.logging import build_huc_logger  # noqa: E402
 
 DEFAULT_HUC8S = ("04300108", "06010105", "07070002")
 
@@ -33,7 +33,7 @@ def main() -> int:
     if not state_gdbs:
         raise FileNotFoundError(f"No state GDBs found in {args.state_gdb_dir}")
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    logger = build_huc_logger(args.output_dir / "huc_extract_log.json", ISSUE_REGISTRY_PATH)
+    logger = build_huc_logger(args.output_dir / "huc_extract_log.json")
     for huc8 in args.huc8:
         print(f"[started] {huc8}", flush=True)
         manifest = extract_huc_gdb(huc8, args.huc_json, state_gdbs, args.output_dir, logger)

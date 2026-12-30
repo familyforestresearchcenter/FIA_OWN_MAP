@@ -150,8 +150,6 @@ def prepare_local_states(
                 state_or_region=state,
                 settings=LoggingSettings(
                     json_path=input_log, debug_enabled=True, console_output=True,
-                    issue_registry_path=REPO_ROOT / "config" / "fixed_issues.csv",
-                    fail_on_unknown_issue_code=True,
                 ),
             )
             prep_logger.flush()
@@ -322,8 +320,6 @@ def main() -> int:
                     settings=LoggingSettings(
                         json_path=local_state_root / f"{state}_input_{datetime.now(timezone.utc):%Y%m%dT%H%M%S%fZ}.json",
                         debug_enabled=True, console_output=True,
-                        issue_registry_path=REPO_ROOT / "config" / "fixed_issues.csv",
-                        fail_on_unknown_issue_code=True,
                     ),
                 )
                 logger.info("[%s] prepare", state)

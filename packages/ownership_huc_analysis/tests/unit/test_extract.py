@@ -8,7 +8,7 @@ from shapely.geometry import MultiPolygon, Point, Polygon, box
 
 from ownership_huc_analysis import logging as huc_logging
 from ownership_huc_analysis import extract as huc_extract
-from ownership_huc_analysis.logging import ISSUE_REGISTRY_PATH as REGISTRY_PATH, build_huc_logger, huc_stage
+from ownership_huc_analysis.logging import build_huc_logger, huc_stage
 from ownership_huc_analysis.extract import (
     build_huc_gdb,
     read_huc_polygon,
@@ -86,7 +86,7 @@ def test_select_state_parcels_dissolves_repeated_ids_into_one_row(tmp_path) -> N
 def test_build_huc_gdb_rejects_parcel_ids_repeated_across_states(tmp_path) -> None:
     for state in ("AA", "BB"):
         _write_state_gdb(tmp_path / f"{state}.gdb", {"same": (1, 1, 2, 2)}, ["same"])
-    logger = build_huc_logger(None, REGISTRY_PATH)
+    logger = build_huc_logger(None)
 
     with pytest.raises(ValueError, match="repeat across states"):
         build_huc_gdb(
@@ -114,7 +114,7 @@ def test_build_huc_gdb_keeps_preexisting_staging_gdb(tmp_path) -> None:
 
 def test_build_huc_gdb_rejects_when_no_parcels_intersect(tmp_path) -> None:
     _write_state_gdb(tmp_path / "AA.gdb", {"far": (8, 1, 9, 2)}, ["far"])
-    logger = build_huc_logger(None, REGISTRY_PATH)
+    logger = build_huc_logger(None)
 
     with pytest.raises(ValueError, match="No parcels intersect"):
         build_huc_gdb("00000001", box(0, 0, 4, 4), {"AA": tmp_path / "AA.gdb"}, tmp_path / "out", logger)
@@ -125,7 +125,7 @@ def test_build_huc_gdb_rejects_when_no_parcels_intersect(tmp_path) -> None:
 
 def test_select_state_parcels_rejects_wrong_crs(tmp_path) -> None:
     _write_state_gdb(tmp_path / "AA.gdb", {"a": (1, 1, 2, 2)}, ["a"], crs="EPSG:4326")
-    logger = build_huc_logger(None, REGISTRY_PATH)
+    logger = build_huc_logger(None)
 
     with pytest.raises(ValueError, match="CRS"):
         select_state_parcels(tmp_path / "AA.gdb", box(0, 0, 4, 4), logger)
@@ -136,7 +136,7 @@ def test_select_state_parcels_rejects_wrong_crs(tmp_path) -> None:
 @pytest.mark.parametrize("bad_huc8", ["1234567", "123456789", "1234567a", "12345678' OR '1'='1", ""])
 @pytest.mark.parametrize("entry", ["read_huc_polygon", "build_huc_gdb"])
 def test_huc8_must_be_exactly_eight_digits(tmp_path, entry, bad_huc8) -> None:
-    logger = build_huc_logger(None, REGISTRY_PATH)
+    logger = build_huc_logger(None)
 
     with pytest.raises(ValueError, match="8 digits"):
         if entry == "read_huc_polygon":
@@ -176,7 +176,7 @@ def test_build_huc_gdb_handles_layer_with_zero_points(tmp_path) -> None:
 
 
 def test_huc_stage_logs_type_only_for_unexpected_errors() -> None:
-    logger = build_huc_logger(None, REGISTRY_PATH)
+    logger = build_huc_logger(None)
 
     with pytest.raises(ValueError):
         with huc_stage(logger, "huc_extract"):
@@ -189,7 +189,7 @@ def test_huc_stage_logs_type_only_for_unexpected_errors() -> None:
 
 
 def test_fail_stage_truncates_messages_of_huc_errors() -> None:
-    logger = build_huc_logger(None, REGISTRY_PATH)
+    logger = build_huc_logger(None)
     exc = huc_logging.HucValueError("x" * 1000)
 
     huc_logging.fail_stage(logger, "huc_extract", huc_extract.HucLogDefinitions.HUC_INPUT_INVALID, exc)

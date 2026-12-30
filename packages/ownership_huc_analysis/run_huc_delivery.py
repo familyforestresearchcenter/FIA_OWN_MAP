@@ -11,7 +11,7 @@ sys.path.insert(0, str(PACKAGES_ROOT / "ownership_huc_analysis" / "src"))
 sys.path.insert(0, str(PACKAGES_ROOT))  # packages are imported from the packages root
 
 from ownership_huc_analysis.delivery import DELIVERY_HUCS, build_delivery_package  # noqa: E402
-from ownership_huc_analysis.logging import ISSUE_REGISTRY_PATH, build_huc_logger  # noqa: E402
+from ownership_huc_analysis.logging import build_huc_logger  # noqa: E402
 
 DFF_ROOT = REPO_ROOT / "outputs" / "DFF"
 
@@ -28,7 +28,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    logger = build_huc_logger(args.output_dir.parent / "huc_delivery_log.json", ISSUE_REGISTRY_PATH)
+    logger = build_huc_logger(args.output_dir.parent / "huc_delivery_log.json")
     for huc8 in [args.huc] if args.huc else sorted(DELIVERY_HUCS):
         print(f"[started] {huc8}", flush=True)
         run_dir = args.dff_dir / f"{huc8}_{DELIVERY_HUCS[huc8]}"

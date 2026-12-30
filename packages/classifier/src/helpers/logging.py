@@ -62,8 +62,6 @@ def default_structured_logger(
     debug: bool | None = None,
     debug_enabled: bool = False,
     console_output: bool = True,
-    issue_registry_path=None,
-    fail_on_unknown_issue_code: bool = False,
 ) -> StructuredLogger:
     return default_shared_structured_logger(
         log_name=PACKAGE_NAME,
@@ -71,8 +69,6 @@ def default_structured_logger(
         debug=debug,
         debug_enabled=debug_enabled,
         console_output=console_output,
-        issue_registry_path=issue_registry_path,
-        fail_on_unknown_issue_code=fail_on_unknown_issue_code,
     )
 
 

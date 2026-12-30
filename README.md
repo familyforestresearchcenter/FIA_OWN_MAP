@@ -10,6 +10,7 @@ This repository contains the refactored ownership mapping pipeline.
 - `packages\deduplication_grouping` - deduplication and grouping
 - `packages\shared` - shared logging and utilities
 - `packages\configure_input_reference_data` - yearly reference-layer download (extract) and prepared-input builds (transform)
+- `packages\reporting` - map and figure generation (research map)
 
 ## Legacy production reference
 
@@ -32,7 +33,7 @@ Each root `run_*.py` / `monitor_pipeline_log.py` below is a thin launcher; the i
 - `monitor_pipeline_log.py <log_path> --watch 10` tails the structured log
 - `run_state_production.py` now prints local stage checkpoints and the matching `monitor_pipeline_log.py` watch command by default; use `--no-console-progress` to suppress that output
 
-Structured logging is shared across packages through `packages\shared`. Issue definitions live in `config\fixed_issues.csv`, and the smoke harness keeps strict registry validation enabled.
+Structured logging is shared across packages through `packages\shared`. Issue definitions live in each package's `logging.py`.
 
 ## HUC analysis
 
@@ -237,6 +238,8 @@ rewriting the TIFF.
 ## Research map
 
 `python make_research_map.py [--raster <US_Final_Encoded.tif>] [--output-dir <dir>] [--dpi 1000]`
+
+Thin root launcher; the implementation lives in `packages\reporting` (`python -m reporting.src.scripts.research_map` from `packages\`).
 
 Renders the national encoded layer as a research map (PNG and PDF, no logos) in
 Albers (EPSG:5070) with graticule, scale bar and legend, using the curated

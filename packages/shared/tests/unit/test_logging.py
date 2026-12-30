@@ -1,12 +1,9 @@
-import csv
-
 import pandas as pd
 import pytest
 
 from shared.src.helpers.logging import assert_parcel_coverage
 from shared import (
     WARN,
-    IssueRegistry,
     LogDefinition,
     LoggingSettings,
     MetricNames,
@@ -48,66 +45,18 @@ def test_assert_parcel_coverage_raises_when_ids_change() -> None:
         assert_parcel_coverage(logger, "stage", {"a", "b"}, pd.DataFrame({"id": ["a", "c"]}), "id", source_package="pkg")
 
 
-def test_issue_registry_enriches_targeted_issue_events(tmp_path) -> None:
-    registry_path = tmp_path / "fixed_issues.csv"
-    with registry_path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(
-            handle,
-            fieldnames=("issue_code", "issue_text", "severity", "resolution", "is_fixed", "notes"),
-        )
-        writer.writeheader()
-        writer.writerow(
-            {
-                "issue_code": "TARGETED_ISSUE",
-                "issue_text": "Targeted diagnostic.",
-                "severity": "WARNING",
-                "resolution": "Inspect the named input.",
-                "is_fixed": "true",
-                "notes": "Test registry entry.",
-            }
-        )
-
-    logger = StructuredLogger(
-        settings=LoggingSettings(
-            issue_registry_path=registry_path,
-            fail_on_unknown_issue_code=True,
-            console_output=False,
-        )
-    )
+def test_issue_event_carries_definition_fields_without_registry_keys() -> None:
+    logger = StructuredLogger(settings=LoggingSettings(console_output=False))
     logger.emit(
-        LogDefinition("TARGETED_ISSUE", WARN, "issue", "Fallback text."),
+        LogDefinition("TARGETED_ISSUE", WARN, "issue", "Targeted diagnostic."),
         stage_name="test",
         details={"input_path": "example.gdb"},
     )
 
     event = logger.issues["stage"][0]
+    assert event["issue_code"] == "TARGETED_ISSUE"
     assert event["issue_text"] == "Targeted diagnostic."
-    assert event["issue_resolution"] == "Inspect the named input."
-    assert event["issue_is_fixed"] is True
+    assert event["message"] == "Targeted diagnostic."
+    assert event["level"] == WARN
     assert event["details"]["input_path"] == "example.gdb"
-
-
-def test_strict_issue_registry_rejects_unknown_issue_codes(tmp_path) -> None:
-    registry_path = tmp_path / "fixed_issues.csv"
-    registry_path.write_text("issue_code\nKNOWN_ISSUE\n", encoding="utf-8")
-    logger = StructuredLogger(
-        settings=LoggingSettings(
-            issue_registry_path=registry_path,
-            fail_on_unknown_issue_code=True,
-            console_output=False,
-        )
-    )
-
-    with pytest.raises(KeyError, match="Unknown issue code"):
-        logger.emit(
-            LogDefinition("UNKNOWN_ISSUE", WARN, "issue", "Unknown."),
-            stage_name="test",
-        )
-
-
-def test_issue_registry_rejects_blank_codes(tmp_path) -> None:
-    registry_path = tmp_path / "fixed_issues.csv"
-    registry_path.write_text("issue_code,issue_text\n,Missing code\n", encoding="utf-8")
-
-    with pytest.raises(ValueError, match="missing issue_code"):
-        IssueRegistry.from_csv(registry_path)
+    assert {"issue_resolution", "issue_is_fixed", "issue_notes"}.isdisjoint(event)

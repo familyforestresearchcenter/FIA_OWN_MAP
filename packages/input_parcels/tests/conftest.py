@@ -26,7 +26,5 @@ def prep_logger(tmp_path: Path):
         state_or_region="AZ",
         settings=LoggingSettings(
             json_path=tmp_path / "input_log.json", debug_enabled=True, console_output=False,
-            issue_registry_path=Path(__file__).resolve().parents[3] / "config" / "fixed_issues.csv",
-            fail_on_unknown_issue_code=True,
         ),
     )

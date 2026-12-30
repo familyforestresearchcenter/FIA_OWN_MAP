@@ -8,7 +8,6 @@ Builds enhanced forest-ownership rasters from the stitched encoded raster (`outp
 - `src\helpers` - `collapse_forest.py`, `gap_sizes.py`, `idw.py`, `evaluate.py`, `state_counts.py`, `validation_raster.py`, `validation_common.py`, `logging.py`
 - `src\resources` - packaged JSON (`collapsed_forest_classes.json`, `default_gap_size_distribution.json`, `validation_classes.json`)
 - `src\schemas` - empty (no data contracts yet)
-- `config` - `issues.csv` issue registry
 - `docs`, `tests`
 - Entry points live in `src\scripts` (`collapse_forest_raster.py`, `measure_gap_sizes.py`, `make_validation_raster.py`, `interpolate_unknown_forest.py`, `state_class_counts.py`). Run from `packages\`: `python -m interpolated_enhancement.src.scripts.<name> [args]`. Relative default paths resolve against the repo root. No root launchers.
 
@@ -70,7 +69,7 @@ Tuning, additional candidate models and their comparison are scoped in `docs\v1_
 
 ## Logging
 
-Event definitions, metric names, and the issue registry (`config\issues.csv`, strict unknown-code failure) are owned by this package in `logging.py`. `config\issues.csv` is resolved from the source tree, so only source-tree or editable installs are supported (it is not packaged into wheels).
+Event definitions, issue definitions (code, level, message), and metric names are owned by this package in `logging.py`.
 
 ## Tests
 

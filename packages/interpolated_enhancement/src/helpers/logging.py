@@ -17,7 +17,6 @@ from shared.src.helpers.logging import (
 
 
 PACKAGE_NAME = "interpolated_enhancement"
-ISSUE_REGISTRY_PATH = Path(__file__).resolve().parents[2] / "config" / "issues.csv"
 PERSIST_EVERY_N_RECORDS = 500
 
 
@@ -45,34 +44,39 @@ class LogDefinitions:
         "COLLAPSE_CLASS_MAP_INVALID",
         ERROR,
         "issue",
-        "Final encoded code payload cannot be mapped to collapsed forest classes.",
+        "Final encoded code payload cannot be mapped to collapsed forest classes. Raised while building the lookup table.",
     )
     COLLAPSE_INPUT_INVALID = LogDefinition(
-        "COLLAPSE_INPUT_INVALID", ERROR, "issue", "Collapse input raster does not satisfy the encoded raster contract."
+        "COLLAPSE_INPUT_INVALID", ERROR, "issue",
+        "Collapse input raster does not satisfy the encoded raster contract. Includes a missing input and an input equal to the output.",
     )
     COLLAPSE_OUTPUT_EXISTS = LogDefinition(
-        "COLLAPSE_OUTPUT_EXISTS", ERROR, "issue", "Collapse output already exists."
+        "COLLAPSE_OUTPUT_EXISTS", ERROR, "issue",
+        "Collapse output already exists. Existing outputs are never replaced implicitly.",
     )
     COLLAPSE_UNMAPPED_VALUES = LogDefinition(
-        "COLLAPSE_UNMAPPED_VALUES", ERROR, "issue", "Input raster contains nonzero values with no collapsed class."
+        "COLLAPSE_UNMAPPED_VALUES", ERROR, "issue",
+        "Input raster contains nonzero values with no collapsed class. Details list the offending values and pixel counts.",
     )
     COLLAPSE_COUNT_MISMATCH = LogDefinition(
         "COLLAPSE_COUNT_MISMATCH",
         ERROR,
         "issue",
-        "Collapsed output counts differ from input counts aggregated by class.",
+        "Collapsed output counts differ from input counts aggregated by class. The partial output is removed.",
     )
     COLLAPSE_NODATA_MISMATCH = LogDefinition(
-        "COLLAPSE_NODATA_MISMATCH", ERROR, "issue", "Collapsed output nodata differs from input nodata."
+        "COLLAPSE_NODATA_MISMATCH", ERROR, "issue",
+        "Collapsed output nodata differs from input nodata. The partial output is removed.",
     )
     COLLAPSE_STAGE_FAILED = LogDefinition(
-        "COLLAPSE_STAGE_FAILED", ERROR, "issue", "Collapse stage failed with an unexpected error."
+        "COLLAPSE_STAGE_FAILED", ERROR, "issue",
+        "Collapse stage failed with an unexpected error. Used when no more specific issue code applies.",
     )
     COLLAPSE_PARTIAL_OUTPUT_REMOVED = LogDefinition(
         "COLLAPSE_PARTIAL_OUTPUT_REMOVED",
         WARN,
         "issue",
-        "Incomplete collapse output was removed after a failure.",
+        "Incomplete collapse output was removed after a failure. The final output path is only written after verification passes.",
     )
     GAP_SIZES_PROGRESS = LogDefinition(
         "GAP_SIZES_PROGRESS", DEBUG, "trace", "Unknown gap size measurement progress captured."
@@ -81,41 +85,50 @@ class LogDefinitions:
         "VALIDATION_PROGRESS", DEBUG, "trace", "Validation raster tile progress captured."
     )
     GAP_SIZES_STAGE_FAILED = LogDefinition(
-        "GAP_SIZES_STAGE_FAILED", ERROR, "issue", "Unknown gap size measurement failed with an unexpected error."
+        "GAP_SIZES_STAGE_FAILED", ERROR, "issue",
+        "Unknown gap size measurement failed with an unexpected error. Used when no more specific issue code applies.",
     )
     VALIDATION_STAGE_FAILED = LogDefinition(
-        "VALIDATION_STAGE_FAILED", ERROR, "issue", "Validation raster stage failed with an unexpected error."
+        "VALIDATION_STAGE_FAILED", ERROR, "issue",
+        "Validation raster stage failed with an unexpected error. Used when no more specific issue code applies.",
     )
-    IDW_STAGE_FAILED = LogDefinition("IDW_STAGE_FAILED", ERROR, "issue", "IDW fill stage failed with an unexpected error.")
+    IDW_STAGE_FAILED = LogDefinition(
+        "IDW_STAGE_FAILED", ERROR, "issue",
+        "IDW fill stage failed with an unexpected error. Used when no more specific issue code applies.",
+    )
     VALIDATION_INPUT_INVALID = LogDefinition(
         "VALIDATION_INPUT_INVALID",
         ERROR,
         "issue",
-        "Collapsed raster, window, or size distribution does not satisfy the validation stage contract.",
+        "Collapsed raster, window, or size distribution does not satisfy the validation stage contract."
+        " Includes a missing input and an input equal to an output.",
     )
     VALIDATION_PARAMETERS_INVALID = LogDefinition(
-        "VALIDATION_PARAMETERS_INVALID", ERROR, "issue", "Validation stage parameters are out of range."
+        "VALIDATION_PARAMETERS_INVALID", ERROR, "issue",
+        "Validation stage parameters are out of range. Raised before any output is written.",
     )
     VALIDATION_OUTPUT_EXISTS = LogDefinition(
-        "VALIDATION_OUTPUT_EXISTS", ERROR, "issue", "Validation stage output already exists."
+        "VALIDATION_OUTPUT_EXISTS", ERROR, "issue",
+        "Validation stage output already exists. Existing outputs are never replaced implicitly.",
     )
     VALIDATION_INTEGRITY_FAILED = LogDefinition(
         "VALIDATION_INTEGRITY_FAILED",
         ERROR,
         "issue",
-        "Validation raster, truth raster, or manifest failed the post-write integrity check.",
+        "Validation raster, truth raster, or manifest failed the post-write integrity check. Partial outputs are removed.",
     )
     VALIDATION_UNDERFILLED = LogDefinition(
         "VALIDATION_UNDERFILLED",
         WARN,
         "issue",
-        "Achieved held-out fraction is below the tolerated share of the target fraction.",
+        "Achieved held-out fraction is below the tolerated share of the target fraction."
+        " Outputs passed integrity checks and scores use the achieved fraction.",
     )
     VALIDATION_PARTIAL_OUTPUT_REMOVED = LogDefinition(
         "VALIDATION_PARTIAL_OUTPUT_REMOVED",
         WARN,
         "issue",
-        "Incomplete validation output was removed after a failure.",
+        "Incomplete validation output was removed after a failure. Final output paths are only written after verification passes.",
     )
 
 
@@ -125,8 +138,6 @@ def build_logging_settings(json_path: Path | None, *, console_output: bool = Fal
         debug_enabled=True,
         console_output=console_output,
         persist_every_n_records=PERSIST_EVERY_N_RECORDS,
-        issue_registry_path=ISSUE_REGISTRY_PATH,
-        fail_on_unknown_issue_code=True,
     )
 
 

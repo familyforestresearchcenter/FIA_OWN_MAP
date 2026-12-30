@@ -48,8 +48,6 @@ def main() -> int:
             json_path=log_path,
             debug_enabled=True,
             console_output=False,
-            issue_registry_path=REPO_ROOT / "config" / "fixed_issues.csv",
-            fail_on_unknown_issue_code=True,
         ),
     )
     raster_paths = discover_state_encoded_rasters(args.input_dir)

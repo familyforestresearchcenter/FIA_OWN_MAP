@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field, is_dataclass
 from datetime import datetime, timezone
-import csv
 import json
 import os
 from pathlib import Path
@@ -72,67 +71,11 @@ class LogDefinition:
 
 
 @dataclass(frozen=True, slots=True)
-class IssueDefinition:
-    issue_code: str
-    issue_text: str
-    severity: str = ERROR
-    resolution: str | None = None
-    is_fixed: bool = False
-    notes: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class IssueRegistry:
-    issues: dict[str, IssueDefinition] = field(default_factory=dict)
-    source_path: Path | None = None
-
-    @classmethod
-    def empty(cls) -> "IssueRegistry":
-        return cls()
-
-    @classmethod
-    def from_csv(cls, path: str | Path) -> "IssueRegistry":
-        source_path = Path(path)
-        if not source_path.exists():
-            raise FileNotFoundError(f"Issue registry does not exist: {source_path}")
-
-        issues: dict[str, IssueDefinition] = {}
-        with source_path.open("r", encoding="utf-8-sig", newline="") as handle:
-            reader = csv.DictReader(handle)
-            if reader.fieldnames is None:
-                raise ValueError(f"Issue registry is missing a header row: {source_path}")
-            for line_number, row in enumerate(reader, start=2):
-                issue_code = str(row.get("issue_code") or "").strip()
-                if not issue_code:
-                    raise ValueError(
-                        f"Issue registry row {line_number} is missing issue_code: {source_path}"
-                    )
-                if issue_code in issues:
-                    raise ValueError(
-                        f"Issue registry contains duplicate issue_code {issue_code!r}: {source_path}"
-                    )
-                issues[issue_code] = IssueDefinition(
-                    issue_code=issue_code,
-                    issue_text=str(row.get("issue_text") or issue_code).strip(),
-                    severity=_normalize_level(str(row.get("severity") or ERROR)),
-                    resolution=str(row.get("resolution") or "").strip() or None,
-                    is_fixed=_parse_bool(row.get("is_fixed")),
-                    notes=str(row.get("notes") or "").strip() or None,
-                )
-        return cls(issues=issues, source_path=source_path)
-
-    def lookup(self, issue_code: str) -> IssueDefinition | None:
-        return self.issues.get(issue_code)
-
-
-@dataclass(frozen=True, slots=True)
 class LoggingSettings:
     json_path: Path | None = None
     debug_enabled: bool = False
     console_output: bool = True
     persist_every_n_records: int = 1
-    issue_registry_path: Path | None = None
-    fail_on_unknown_issue_code: bool = False
 
 
 @dataclass(slots=True)
@@ -147,15 +90,7 @@ class StructuredLogger:
     event_count_by_level: dict[str, int] = field(default_factory=_empty_event_counts)
     metric_count_by_stage: dict[str, int] = field(default_factory=dict)
     issues: dict[str, list[dict[str, Any]]] = field(default_factory=_empty_issues)
-    issue_registry: IssueRegistry = field(init=False)
     _pending_persist_count: int = field(default=0, init=False, repr=False)
-
-    def __post_init__(self) -> None:
-        self.issue_registry = (
-            IssueRegistry.from_csv(self.settings.issue_registry_path)
-            if self.settings.issue_registry_path is not None
-            else IssueRegistry.empty()
-        )
 
     def emit(
         self,
@@ -170,14 +105,7 @@ class StructuredLogger:
         details: dict[str, Any] | None = None,
     ) -> None:
         normalized_scope = _normalize_scope(scope)
-        issue = self.issue_registry.lookup(definition.code) if definition.event_type == "issue" else None
-        if (
-            definition.event_type == "issue"
-            and issue is None
-            and self.settings.fail_on_unknown_issue_code
-        ):
-            raise KeyError(f"Unknown issue code: {definition.code}")
-        level = issue.severity if issue is not None else _normalize_level(definition.level)
+        level = _normalize_level(definition.level)
         if level == DEBUG and not self.settings.debug_enabled:
             return
         event = {
@@ -192,11 +120,8 @@ class StructuredLogger:
             "PRCLDMPID": prcldmpid,
             "source_package": source_package,
             "issue_code": definition.code,
-            "issue_text": issue.issue_text if issue is not None else definition.note,
-            "issue_resolution": issue.resolution if issue is not None else None,
-            "issue_is_fixed": issue.is_fixed if issue is not None else None,
-            "issue_notes": issue.notes if issue is not None else None,
-            "message": issue.issue_text if issue is not None else definition.note,
+            "issue_text": definition.note,
+            "message": definition.note,
             "details": _json_safe(details or {}),
         }
         self.events.append(event)
@@ -311,8 +236,6 @@ def default_structured_logger(
     debug_enabled: bool = False,
     console_output: bool = True,
     persist_every_n_records: int = 25,
-    issue_registry_path: str | Path | None = None,
-    fail_on_unknown_issue_code: bool = False,
 ) -> StructuredLogger:
     root = Path(base_dir) if base_dir is not None else Path.cwd()
     json_path = root / "logs" / f"{log_name}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.json"
@@ -323,8 +246,6 @@ def default_structured_logger(
             debug_enabled=resolved_debug_enabled,
             console_output=console_output,
             persist_every_n_records=persist_every_n_records,
-            issue_registry_path=Path(issue_registry_path) if issue_registry_path is not None else None,
-            fail_on_unknown_issue_code=fail_on_unknown_issue_code,
         )
     )
 
@@ -387,7 +308,8 @@ STAGE_STARTED = LogDefinition("STAGE_STARTED", DEBUG, "stage_start", "Stage exec
 STAGE_COMPLETED = LogDefinition("STAGE_COMPLETED", DEBUG, "stage_complete", "Stage execution completed.")
 STEP_TIMING_CAPTURED = LogDefinition("STEP_TIMING_CAPTURED", DEBUG, "timing", "Step processing time captured.")
 PARCEL_COVERAGE_CHANGED = LogDefinition(
-    "PARCEL_COVERAGE_CHANGED", ERROR, "issue", "Parcel coverage changed during a parcel-preserving step.",
+    "PARCEL_COVERAGE_CHANGED", ERROR, "issue",
+    "Parcel coverage changed during a parcel-preserving step. This condition aborts the active stage.",
 )
 
 
@@ -467,10 +389,6 @@ def _normalize_level(value: str) -> str:
     if normalized not in {DEBUG, WARN, ERROR}:
         raise ValueError(f"Unsupported log level: {value}")
     return normalized
-
-
-def _parse_bool(value: Any) -> bool:
-    return str(value or "").strip().lower() in {"1", "true", "yes", "y"}
 
 
 def _normalize_scope(value: str) -> str:

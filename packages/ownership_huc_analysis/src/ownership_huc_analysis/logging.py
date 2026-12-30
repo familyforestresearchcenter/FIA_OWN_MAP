@@ -16,7 +16,6 @@ from shared.src.helpers.logging import (
 )
 
 PACKAGE_NAME = "ownership_huc_analysis"
-ISSUE_REGISTRY_PATH = Path(__file__).resolve().parents[2] / "config" / "issues.csv"
 MAX_SAFE_MESSAGE_CHARS = 200
 
 
@@ -27,21 +26,30 @@ class LogDefinitions:
 
 
 class HucLogDefinitions:
-    """Issue and event codes for HUC analysis; issue codes are registered in this package's config\\issues.csv."""
+    """Issue and event codes for HUC analysis."""
 
     HUC_STATE_COMPLETED = LogDefinition(
         "HUC_STATE_COMPLETED", DEBUG, "trace", "One state source was selected into the HUC geodatabase.",
     )
-    HUC_OUTPUT_EXISTS = LogDefinition("HUC_OUTPUT_EXISTS", ERROR, "issue", "HUC output path already exists.")
-    HUC_PARCEL_IDS_REPEAT_ACROSS_STATES = LogDefinition(
-        "HUC_PARCEL_IDS_REPEAT_ACROSS_STATES", ERROR, "issue", "Parcel IDs repeat across state sources within one HUC.",
+    HUC_OUTPUT_EXISTS = LogDefinition(
+        "HUC_OUTPUT_EXISTS", ERROR, "issue",
+        "HUC output path already exists. Existing outputs are never overwritten.",
     )
-    HUC_NO_PARCELS = LogDefinition("HUC_NO_PARCELS", ERROR, "issue", "No parcels intersect the HUC.")
+    HUC_PARCEL_IDS_REPEAT_ACROSS_STATES = LogDefinition(
+        "HUC_PARCEL_IDS_REPEAT_ACROSS_STATES", ERROR, "issue",
+        "Parcel IDs repeat across state sources within one HUC. Logs the state and repeated ID count only.",
+    )
+    HUC_NO_PARCELS = LogDefinition(
+        "HUC_NO_PARCELS", ERROR, "issue", "No parcels intersect the HUC. No HUC GDB is published.",
+    )
     HUC_INPUT_INVALID = LogDefinition(
-        "HUC_INPUT_INVALID", ERROR, "issue", "HUC extraction input does not satisfy its contract.",
+        "HUC_INPUT_INVALID", ERROR, "issue",
+        "HUC extraction input does not satisfy its contract."
+        " Details hold counts, column names, or a fixed reason code, never owner names or addresses.",
     )
     HUC_STAGE_FAILED = LogDefinition(
-        "HUC_STAGE_FAILED", ERROR, "issue", "HUC stage failed with an unexpected error.",
+        "HUC_STAGE_FAILED", ERROR, "issue",
+        "HUC stage failed with an unexpected error. Used when no more specific issue code applies; logs the exception type only.",
     )
 
 
@@ -97,16 +105,13 @@ class HucFileExistsError(HucError, FileExistsError):
     pass
 
 
-def build_huc_logger(json_path: Path | None, registry_path: Path | None = None) -> StructuredLogger:
-    """`registry_path` selects the issue registry; pass ISSUE_REGISTRY_PATH for the package's own."""
+def build_huc_logger(json_path: Path | None) -> StructuredLogger:
     return StructuredLogger(
         state_or_region="HUC",
         settings=LoggingSettings(
             json_path=json_path,
             debug_enabled=True,
             console_output=False,
-            issue_registry_path=registry_path,
-            fail_on_unknown_issue_code=registry_path is not None,
         ),
     )
 

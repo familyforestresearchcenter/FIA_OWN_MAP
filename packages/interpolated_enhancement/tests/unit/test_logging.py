@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 from interpolated_enhancement.src.helpers.logging import (
-    ISSUE_REGISTRY_PATH,
+    ERROR,
+    WARN,
     LogDefinition,
     LogDefinitions,
     build_structured_logger,
@@ -15,28 +16,17 @@ from interpolated_enhancement.src.helpers.logging import (
 )
 
 
-def test_every_issue_definition_is_in_registry_with_matching_severity() -> None:
-    logger = build_structured_logger(None)
+def test_every_issue_definition_has_warn_or_error_level_and_a_note() -> None:
     issue_definitions = [
         value
-        for name, value in vars(LogDefinitions).items()
+        for value in vars(LogDefinitions).values()
         if isinstance(value, LogDefinition) and value.event_type == "issue"
     ]
 
-    got = {d.code: logger.issue_registry.lookup(d.code).severity for d in issue_definitions}
+    got = {d.code: d.level for d in issue_definitions if d.level not in {WARN, ERROR} or not d.note}
 
-    expected = {d.code: d.level for d in issue_definitions}
-    assert ISSUE_REGISTRY_PATH.is_file()
-    assert expected == got
-
-
-def test_unknown_issue_code_fails_strictly() -> None:
-    logger = build_structured_logger(None)
-    unknown = LogDefinition("NOT_REGISTERED", "ERROR", "issue", "x")
-
-    with pytest.raises(KeyError):
-        logger.emit(unknown, stage_name="s")
-
+    assert {} == got
+    assert issue_definitions
 
 def test_stage_and_operation_timers_record_elapsed_and_failure(tmp_path: Path) -> None:
     log_path = tmp_path / "log.json"

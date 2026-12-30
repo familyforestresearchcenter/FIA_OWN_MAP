@@ -7,7 +7,6 @@ Layout:
 - `src\ownership_huc_analysis\extract.py`: HUC parcel and point extraction.
 - `src\ownership_huc_analysis\delivery.py`: per-HUC delivery package.
 - `src\ownership_huc_analysis\logging.py`: package-owned log definitions and helpers.
-- `config\issues.csv`: this package's issue registry (`HUC_*` codes); the shared `config\fixed_issues.csv` does not hold them.
 - `run_huc_extract.py`, `run_huc_preview.py`, `run_huc_delivery.py`: thin CLIs, run from any directory.
 - Tests: `python -m pytest packages\ownership_huc_analysis`.
 
